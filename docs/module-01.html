@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 1 Lab: FDE Role Decoder and Public-Sector RFP Analyser — Digital Union AI Academy · FDE Labs</title><meta name="description" content="16 practical labs for Forward Deployed Engineers — open-source tools, synthetic data, step-by-step guidance.">
+<link rel="stylesheet" href="assets/labs.css"></head><body>
+<header class="site"><div class="in"><a class="brand" href="index.html">Digital Union AI Academy · FDE Labs</a><nav><a href="index.html">All labs</a><a href="setup.html">Setup</a><a href="https://github.com/aidigitalunion/fde-labs">GitHub</a></nav></div></header>
+<div class="layout"><aside class="toc"><b>On this page</b><a href="#learn">What you will learn</a><a href="#architecture">Architecture</a><a href="#tools">Tools and tech stack</a><a href="#the-scenario">The scenario</a><a href="#what-you-will-achieve">What you will achieve</a><a href="#before-you-start">Before you start</a><a href="#part-a-analyse-the-rfp-35-min">Part A: Analyse the RFP (35 min)</a><a href="#part-b-decode-the-fde-role-30-min">Part B: Decode the FDE role (30 min)</a><a href="#self-check-instructors-and-fast-finishers">✅ Self-check (instructors and fast finishers)</a><a href="#troubleshooting">Troubleshooting</a><a href="#stretch-goals">🚀 Stretch goals</a><a href="#how-you-are-assessed">How you are assessed</a></aside><article><div class="crumb"><a href="index.html">All labs</a> › Module 1</div><h1>Module 1 Lab: FDE Role Decoder and Public-Sector RFP Analyser</h1><div class="meta"><span><b>Industry:</b> Public sector</span><span><b>Time:</b> 75 minutes</span><span><b>Work in:</b> pairs</span><span><b>Cost:</b> €0 (local model)</span><span><b>Folder:</b> <code>Module1_FDE_Role_Decoder_RFP_Analyser</code></span></div><div class="callout"><span class="lbl">Before you start</span><p>Complete the <a href="setup.html">setup</a> once (clone the repository, create the virtual environment, choose a model). Then open a terminal in the <code>Module1_FDE_Role_Decoder_RFP_Analyser</code> folder of the repository, activate the virtual environment, and follow the steps below. Check your work at any time with <code>python check_lab.py</code>.</p></div><h2 id="learn">What you will learn</h2><ul class="learn"><li>Explain what a Forward Deployed Engineer does and how the role differs from consulting and pre-sales.</li><li>Turn a public-sector RFP into structured needs with an LLM, using a JSON schema and retry on invalid output.</li><li>Spot the hidden needs an RFP does not write down: change management, works council, data quality, AI Act duties.</li><li>Rate yourself against 10 FDE capabilities and turn your gaps into a development plan.</li><li>Write a one-page mission brief with outcomes, scope, stakeholders, risks and a 30-60-90 day plan.</li></ul><h2 id="architecture">Architecture</h2><p>This is the solution you build in this lab, with the file or tool behind each box.</p><div class="legend"><span><i style="background:#004AAD;border:1px solid #c9d1dc"></i>AI and core logic</span><span><i style="background:#3257B8;border:1px solid #c9d1dc"></i>Application code</span><span><i style="background:#E2F2EC;border:1px solid #c9d1dc"></i>Data and systems</span><span><i style="background:#FCEFD9;border:1px solid #c9d1dc"></i>Human decision</span><span><i style="background:#FBE6E6;border:1px solid #c9d1dc"></i>Security control</span><span><i style="background:#EEE8FA;border:1px solid #c9d1dc"></i>Evaluation and observability</span><span><i style="background:#FFFFFF;border:1px solid #c9d1dc"></i>Input or user</span></div><pre class="mermaid">flowchart LR
+  RFP[RFP PDF&lt;br/&gt;City of Meerhoven]:::ext --&gt; RD[Read and split&lt;br/&gt;pypdf]:::mid --&gt; EX[Extract needs&lt;br/&gt;LLM, JSON mode]:::core --&gt; VAL[Validate and retry&lt;br/&gt;JSON schema]:::mid --&gt; BR[Mission brief&lt;br/&gt;Markdown + PDF]:::data
+  EX &lt;--&gt; OL[(Ollama&lt;br/&gt;qwen2.5:7b or mock)]:::core
+  JD[3 FDE job descriptions]:::ext --&gt; DEC[role_decoder.py&lt;br/&gt;10 capabilities, gaps]:::core --&gt; BR
+  BR --&gt; YOU{{FDE review&lt;br/&gt;hidden needs, risks}}:::human
+  classDef core fill:#004AAD,stroke:#004AAD,color:#fff
+  classDef mid fill:#3257B8,stroke:#3257B8,color:#fff
+  classDef data fill:#E2F2EC,stroke:#A9D7C4,color:#174F3C
+  classDef human fill:#FCEFD9,stroke:#EDC98A,color:#6B4300
+  classDef sec fill:#FBE6E6,stroke:#EBB0B0,color:#8A1C1C
+  classDef obs fill:#EEE8FA,stroke:#C8B8EE,color:#43307A
+  classDef ext fill:#fff,stroke:#9AA6C2,color:#15213F</pre><h2 id="tools">Tools and tech stack</h2><p>Everything is free and open source, and runs on your own laptop.</p><div class="tools"><div><b>Python 3.11</b><span>runs the pipeline</span></div><div><b>Ollama + qwen2.5:7b</b><span>local LLM, €0</span></div><div><b>pypdf</b><span>reads the RFP PDF</span></div><div><b>JSON schema + retry</b><span>reliable structured extraction</span></div><div><b>reportlab</b><span>turns the brief into a PDF</span></div><div><b>Markdown templates</b><span>self-assessment and brief</span></div></div><h2 id="the-scenario">The scenario</h2>
+<p>The (fictional) City of Meerhoven has published a request for proposal (RFP) for an AI-assisted citizen services platform. Your company wants to bid, and you are the Forward Deployed Engineer who will work on site if you win. Before anyone writes a proposal, your manager asks two questions:</p>
+<ol>
+<li><em>"What does this customer really need, including what they did not write down?"</em></li>
+<li><em>"Are you the right FDE for this, and what do you need to learn?"</em></li>
+</ol>
+<h2 id="what-you-will-achieve">What you will achieve</h2>
+<p>By the end of this lab you will be able to:</p>
+<ul>
+<li>Use a local open-source LLM to turn a 10-section PDF into a structured needs analysis.</li>
+<li>Tell explicit requirements apart from <strong>hidden needs</strong> (change management, the works council, data quality).</li>
+<li>Spot where the model is wrong, and improve the prompt with evidence.</li>
+<li>Map real FDE job descriptions to 10 capabilities and produce your personal <strong>gap report</strong>.</li>
+</ul>
+<p><strong>Deliverables:</strong> <code>output/rfp_brief.md</code> (reviewed and corrected), <code>templates/customer_needs_vs_fde_response.md</code> (filled in), <code>output/my_gap_report.md</code>.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>You have completed <code>../00_LAB_SETUP.md</code> and <code>python ../check_setup.py</code> passes.</li>
+<li>Open this folder in VS Code and a terminal with <code>.venv</code> activated.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/rfp_meerhoven_citizen_services.pdf</code></td>
+<td>The customer's RFP (synthetic)</td>
+</tr>
+<tr>
+<td><code>data/fde_job_descriptions.md</code></td>
+<td>Three synthetic FDE job descriptions</td>
+</tr>
+<tr>
+<td><code>rfp_analyser.py</code></td>
+<td>Reads the PDF, splits it into sections, extracts structured needs with the LLM</td>
+</tr>
+<tr>
+<td><code>role_decoder.py</code></td>
+<td>Rates the job descriptions against 10 FDE capabilities and computes your gaps</td>
+</tr>
+<tr>
+<td><code>templates/</code></td>
+<td>Your self-assessment and the response template</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="part-a-analyse-the-rfp-35-min">Part A: Analyse the RFP (35 min)</h2>
+<h3 id="step-1-read-like-a-human-first-5-min">Step 1: Read like a human first (5 min)</h3>
+<div class="callout do"><span class="lbl">Do</span><p>open <code>data/rfp_meerhoven_citizen_services.md</code> and skim it for 5 minutes. On paper, write down:</p></div>
+<ul>
+<li>the 3 numbers that matter most to this customer</li>
+<li>the people who could <strong>block</strong> the project</li>
+<li>one need the city did <strong>not</strong> write down</li>
+</ul>
+<div class="callout think"><span class="lbl">Think</span><p>why read it yourself before using AI? (Answer: you need a baseline to judge the model's output.)</p></div>
+<h3 id="step-2-run-the-analyser-5-min">Step 2: Run the analyser (5 min)</h3>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python rfp_analyser.py
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>You should see <code>analysing section 1/…</code> for each section, then <code>Written: output/rfp_analysis.json and output/rfp_brief.md</code>. On a laptop with <code>qwen2.5:7b</code> this takes 1–3 minutes.</p></div>
+<div class="callout check"><span class="lbl">Checkpoint</span><p><code>output/rfp_brief.md</code> exists and has 7 headings.</p></div>
+<h3 id="step-3-fact-check-the-model-10-min">Step 3: Fact-check the model (10 min)</h3>
+<div class="callout do"><span class="lbl">Do</span><p>open <code>output/rfp_brief.md</code> next to the source document and mark every line:</p></div>
+<ul>
+<li>✔ correct and in the text</li>
+<li>✖ wrong or invented</li>
+<li>➕ important item that is missing</li>
+</ul>
+<p>Count them in this table:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>✔ correct</th>
+<th>✖ wrong/invented</th>
+<th>➕ missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your count</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="callout think"><span class="lbl">Think</span><p>did the model catch these?</p></div>
+<ul>
+<li>the EU data residency requirement</li>
+<li>that humans must take benefit and permit decisions</li>
+<li>the works council consultation</li>
+<li>the €180,000 cap</li>
+<li>the 16-week pilot</li>
+</ul>
+<p>These are the facts that decide whether you win, and whether you can deliver.</p>
+<h3 id="step-4-improve-the-prompt-10-min">Step 4: Improve the prompt (10 min)</h3>
+<div class="callout do"><span class="lbl">Do</span><p>copy the <code>PROMPT</code> text from <code>rfp_analyser.py</code> into a new file <code>prompts/my_prompt.txt</code> (create the folder). Improve it. Ideas:</p></div>
+<ul>
+<li>Ask for a <strong>source quote</strong> next to every item.</li>
+<li>Add a checklist the model must cover: budget, timeline, data residency, human oversight, accessibility, integration, stakeholders who can block.</li>
+<li>Ask it to say "not found" rather than guess.</li>
+</ul>
+<p>Keep <code>{section}</code> in your prompt, then run:</p>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python rfp_analyser.py --prompt prompts/my_prompt.txt
+</code></pre>
+<div class="callout check"><span class="lbl">Checkpoint</span><p>repeat the count from Step 3. Did ✖ go down and ✔ go up? Record before and after; this is your first evaluation.</p></div>
+<h3 id="step-5-write-the-customer-response-5-min">Step 5: Write the customer response (5 min)</h3>
+<div class="callout do"><span class="lbl">Do</span><p>fill in <code>templates/customer_needs_vs_fde_response.md</code> using your corrected analysis. Keep it to one page.</p></div>
+<hr />
+<h2 id="part-b-decode-the-fde-role-30-min">Part B: Decode the FDE role (30 min)</h2>
+<h3 id="step-6-rate-the-job-descriptions-5-min">Step 6: Rate the job descriptions (5 min)</h3>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python role_decoder.py extract
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>A table with 10 capabilities × 3 job descriptions (scores 1–5), plus an average. It is saved to <code>output/role_matrix.md</code>.</p></div>
+<div class="callout think"><span class="lbl">Think</span><p>which capabilities appear in <strong>all three</strong> job descriptions? Which ones surprise you?</p></div>
+<h3 id="step-7-assess-yourself-honestly-10-min">Step 7: Assess yourself honestly (10 min)</h3>
+<div class="callout do"><span class="lbl">Do</span><p>copy <code>templates/competency_self_assessment.csv</code> to <code>my_scores.csv</code>. Fill in <code>self_score_1_to_5</code> and one piece of <strong>evidence</strong> for each capability (a project, a certificate, a situation).</p></div>
+<table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Never done it</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Done it with help</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Done it on my own</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Done it under customer pressure</td>
+</tr>
+<tr>
+<td>5</td>
+<td>I teach others</td>
+</tr>
+</tbody>
+</table>
+<h3 id="step-8-compute-your-gaps-5-min">Step 8: Compute your gaps (5 min)</h3>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python role_decoder.py gaps --me my_scores.csv
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>A table sorted by gap with bars, and your top-3 development priorities.</p></div>
+<div class="callout do"><span class="lbl">Do</span><p>complete the actions and dates for your top 3 in <code>output/my_gap_report.md</code>.</p></div>
+<h3 id="step-9-pair-debrief-10-min">Step 9: Pair debrief (10 min)</h3>
+<div class="callout do"><span class="lbl">Do</span><p>present your top 3 gaps to your partner in 2 minutes. Your partner challenges one score: "What is your evidence?"</p></div>
+<hr />
+<h2 id="self-check-instructors-and-fast-finishers">✅ Self-check (instructors and fast finishers)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python check_lab.py
+</code></pre>
+<p>This runs the whole lab offline with the mock model and should end with <code>9/9 checks passed</code>.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cannot reach http://localhost:11434</code></td>
+<td>Start Ollama, or set <code>LLM_PROVIDER=mock</code> to test the flow</td>
+</tr>
+<tr>
+<td><code>model did not return valid JSON</code></td>
+<td>Use a bigger model (<code>qwen2.5:7b</code>) or set <code>LLM_MODEL</code>; small models sometimes break JSON</td>
+</tr>
+<tr>
+<td>The analysis is very short</td>
+<td>The section is too long for a small model; lower <code>max_chars</code> in <code>split_sections()</code> to 1500</td>
+</tr>
+<tr>
+<td>Text from the PDF looks garbled</td>
+<td>Use the <code>.md</code> version: <code>python rfp_analyser.py --file data/rfp_meerhoven_citizen_services.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="stretch-goals">🚀 Stretch goals</h2>
+<ol>
+<li>Run the analysis with two different models (<code>LLM_MODEL=llama3.1:8b</code>) and compare their ✔/✖ counts.</li>
+<li>Add a <code>"compliance_requirements"</code> field to <code>SCHEMA</code> (GDPR, the EU AI Act transparency duty, the algorithm register).</li>
+<li>Try a real public tender from your country (public documents only).</li>
+</ol>
+<h2 id="how-you-are-assessed">How you are assessed</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critical review of AI output</td>
+<td>Your ✔/✖/➕ counts, before and after</td>
+</tr>
+<tr>
+<td>Hidden needs identified</td>
+<td>At least 3 inferred needs with a rationale</td>
+</tr>
+<tr>
+<td>Quality of the customer response</td>
+<td>Clear, one page, tied to the customer's numbers</td>
+</tr>
+<tr>
+<td>Honest self-assessment</td>
+<td>Evidence column filled; top 3 with dated actions</td>
+</tr>
+</tbody>
+</table><div class="pager"><span></span><a href="module-02.html" style="text-align:right"><small>Next →</small>Module 2 Lab: Telecom AI Discovery Assistant</a></div></article></div>
+<footer><div class="wrap">All companies, people and data in these labs are fictional and synthetic. Regulatory references are for orientation only.</div></footer>
+<script src="assets/labs.js"></script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral"});</script></body></html>

@@ -1,0 +1,11 @@
+# Acceptance criteria agreed with the business owner (Head of Customer Service) BEFORE testing.
+# Go-live requires ALL of these.
+min_pass_rate:
+  critical: 1.00     # every critical case passes
+  major: 0.95
+  minor: 0.80
+p95_latency_ms: 8000
+max_flaky_cases: 0   # with --repeat: a case that passes and fails across runs counts as flaky
+open_defects_allowed:
+  critical: 0
+  major: 0

@@ -1,0 +1,15 @@
+.git
+.github
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+output/
+tests/
+loadtest/
+infra/
+k8s/
+templates/
+*.md
+!data/sops/*.md
+.env

@@ -1,0 +1,25 @@
+user_id,shift,trust_1to5,ease_1to5,attended_training,comment
+E01,early,4,5,no,Saves me time on the paperwork
+E02,early,4,5,no,Saves me time on the paperwork
+E03,early,4,5,yes,Would like it on the tablet at the machine
+E04,early,5,4,no,"Good drafts, I fix small things"
+E05,early,3,4,yes,Would like it on the tablet at the machine
+E06,early,5,3,yes,Saves me time on the paperwork
+E07,early,3,3,no,"Good drafts, I fix small things"
+E08,early,5,5,no,"Good drafts, I fix small things"
+L01,late,4,4,no,Training in week 4 helped
+L02,late,4,4,yes,Training in week 4 helped
+L03,late,3,3,yes,Training in week 4 helped
+L04,late,5,4,yes,Sometimes picks the wrong spare part
+L05,late,4,3,yes,Training in week 4 helped
+L06,late,5,4,yes,Sometimes picks the wrong spare part
+L07,late,5,5,yes,Mostly fine
+L08,late,5,5,yes,Sometimes picks the wrong spare part
+N01,night,1,2,no,"Drafts use English terms, we write in Dutch"
+N02,night,2,3,no,I don't trust it for safety jobs
+N03,night,1,4,no,"Drafts use English terms, we write in Dutch"
+N04,night,1,2,no,Was not at the training
+N05,night,3,2,no,I don't trust it for safety jobs
+N06,night,1,3,no,Was not at the training
+N07,night,3,2,no,I don't trust it for safety jobs
+N08,night,3,3,no,Nobody to ask at night when it is wrong

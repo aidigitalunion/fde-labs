@@ -1,0 +1,1223 @@
+wo_id,week,date,line,shift,user_id,role,mode,outcome,reject_reason,edit_chars,minutes_spent,safety_related,autonomy_level
+WO00001,1,2026-09-13,L1,late,L02,technician,manual,manual,,0,33.9,False,L0_manual
+WO00002,1,2026-09-12,L1,night,N06,technician,manual,manual,,0,39.0,False,L0_manual
+WO00003,1,2026-09-11,L1,early,E01,technician,manual,manual,,0,13.3,False,L0_manual
+WO00004,1,2026-09-09,L1,late,L06,technician,manual,manual,,0,15.4,False,L0_manual
+WO00005,1,2026-09-09,L1,night,N02,technician,manual,manual,,0,33.0,False,L0_manual
+WO00006,1,2026-09-13,L1,night,N05,technician,manual,manual,,0,19.3,True,L0_manual
+WO00007,1,2026-09-08,L1,late,L07,shift_lead,manual,manual,,0,15.1,False,L0_manual
+WO00008,1,2026-09-11,L1,night,N02,technician,assisted,edited,,163,4.9,False,L2_human_approves
+WO00009,1,2026-09-11,L1,late,L05,technician,manual,manual,,0,14.0,False,L0_manual
+WO00010,1,2026-09-10,L1,early,E07,shift_lead,assisted,approved,,0,9.1,False,L2_human_approves
+WO00011,1,2026-09-08,L1,night,N08,shift_lead,manual,manual,,0,30.3,False,L0_manual
+WO00012,1,2026-09-09,L1,early,E06,technician,manual,manual,,0,13.3,False,L0_manual
+WO00013,1,2026-09-08,L1,early,E05,technician,manual,manual,,0,20.5,False,L0_manual
+WO00014,1,2026-09-07,L1,night,N04,technician,manual,manual,,0,12.7,True,L0_manual
+WO00015,1,2026-09-13,L1,late,L03,technician,assisted,approved,,0,3.9,False,L2_human_approves
+WO00016,1,2026-09-13,L1,early,E03,technician,assisted,approved,,0,3.1,False,L2_human_approves
+WO00017,1,2026-09-08,L1,late,L03,technician,assisted,approved,,0,3.8,False,L2_human_approves
+WO00018,1,2026-09-10,L1,late,L01,technician,manual,manual,,0,18.9,False,L0_manual
+WO00019,1,2026-09-10,L1,early,E02,technician,assisted,approved,,0,6.2,True,L1_human_decides
+WO00020,1,2026-09-07,L1,early,E08,shift_lead,assisted,edited,,94,6.5,False,L2_human_approves
+WO00021,1,2026-09-08,L1,late,L01,technician,manual,manual,,0,12.2,False,L0_manual
+WO00022,1,2026-09-10,L1,late,L04,technician,manual,manual,,0,13.1,False,L0_manual
+WO00023,1,2026-09-07,L1,early,E02,technician,assisted,approved,,0,6.9,False,L2_human_approves
+WO00024,1,2026-09-07,L1,late,L08,shift_lead,assisted,edited,,46,5.2,False,L2_human_approves
+WO00025,1,2026-09-09,L1,early,E04,technician,assisted,edited,,85,5.1,False,L2_human_approves
+WO00026,1,2026-09-11,L1,early,E04,technician,assisted,approved,,0,2.8,False,L2_human_approves
+WO00027,1,2026-09-08,L1,early,E05,technician,assisted,approved,,0,5.7,False,L2_human_approves
+WO00028,1,2026-09-12,L1,early,E01,technician,manual,manual,,0,11.5,False,L0_manual
+WO00029,1,2026-09-13,L1,late,L04,technician,assisted,edited,,142,8.6,True,L1_human_decides
+WO00030,1,2026-09-08,L1,night,N01,technician,manual,manual,,0,19.4,False,L0_manual
+WO00031,1,2026-09-08,L1,night,N02,technician,assisted,approved,,0,7.3,False,L2_human_approves
+WO00032,1,2026-09-09,L1,late,L05,technician,manual,manual,,0,13.7,False,L0_manual
+WO00033,1,2026-09-11,L1,early,E01,technician,assisted,approved,,0,7.9,False,L2_human_approves
+WO00034,1,2026-09-12,L1,night,N04,technician,manual,manual,,0,10.2,False,L0_manual
+WO00035,1,2026-09-10,L1,early,E04,technician,assisted,approved,,0,2.6,True,L1_human_decides
+WO00036,1,2026-09-11,L1,late,L07,shift_lead,assisted,edited,,267,8.3,False,L2_human_approves
+WO00037,1,2026-09-11,L1,late,L06,technician,assisted,approved,,0,10.4,False,L2_human_approves
+WO00038,1,2026-09-10,L1,early,E07,shift_lead,manual,manual,,0,21.9,True,L0_manual
+WO00039,1,2026-09-10,L2,early,E01,technician,assisted,approved,,0,6.4,False,L2_human_approves
+WO00040,1,2026-09-10,L2,night,N07,shift_lead,manual,manual,,0,9.4,False,L0_manual
+WO00041,1,2026-09-08,L2,night,N06,technician,manual,manual,,0,24.2,False,L0_manual
+WO00042,1,2026-09-10,L2,late,L06,technician,assisted,rejected,missing spare part,0,15.8,False,L2_human_approves
+WO00043,1,2026-09-09,L2,early,E01,technician,manual,manual,,0,21.9,False,L0_manual
+WO00044,1,2026-09-11,L2,night,N01,technician,manual,manual,,0,20.3,False,L0_manual
+WO00045,1,2026-09-13,L2,early,E05,technician,manual,manual,,0,12.4,False,L0_manual
+WO00046,1,2026-09-09,L2,early,E08,shift_lead,assisted,approved,,0,4.0,False,L2_human_approves
+WO00047,1,2026-09-11,L2,early,E04,technician,manual,manual,,0,16.7,True,L0_manual
+WO00048,1,2026-09-11,L2,night,N03,technician,manual,manual,,0,17.4,False,L0_manual
+WO00049,1,2026-09-10,L2,late,L07,shift_lead,assisted,approved,,0,5.0,False,L2_human_approves
+WO00050,1,2026-09-13,L2,late,L08,shift_lead,assisted,rejected,duplicate of open WO,0,17.2,False,L2_human_approves
+WO00051,1,2026-09-09,L2,night,N03,technician,assisted,edited,,173,3.8,False,L2_human_approves
+WO00052,1,2026-09-09,L2,night,N01,technician,manual,manual,,0,18.9,False,L0_manual
+WO00053,1,2026-09-12,L2,late,L03,technician,assisted,edited,,111,3.2,False,L2_human_approves
+WO00054,1,2026-09-07,L2,night,N06,technician,manual,manual,,0,20.1,False,L0_manual
+WO00055,1,2026-09-07,L2,night,N01,technician,manual,manual,,0,21.5,False,L0_manual
+WO00056,1,2026-09-13,L2,late,L06,technician,assisted,approved,,0,8.1,False,L2_human_approves
+WO00057,1,2026-09-13,L2,late,L01,technician,assisted,approved,,0,8.4,False,L2_human_approves
+WO00058,1,2026-09-10,L2,early,E08,shift_lead,assisted,approved,,0,6.0,False,L2_human_approves
+WO00059,1,2026-09-13,L2,night,N07,shift_lead,manual,manual,,0,24.4,False,L0_manual
+WO00060,1,2026-09-12,L2,late,L06,technician,manual,manual,,0,17.6,False,L0_manual
+WO00061,1,2026-09-09,L2,early,E05,technician,assisted,edited,,74,10.8,False,L2_human_approves
+WO00062,1,2026-09-12,L2,early,E05,technician,assisted,approved,,0,5.2,False,L2_human_approves
+WO00063,1,2026-09-11,L2,late,L06,technician,manual,manual,,0,15.6,False,L0_manual
+WO00064,1,2026-09-08,L2,late,L06,technician,assisted,edited,,305,9.6,False,L2_human_approves
+WO00065,1,2026-09-11,L2,early,E02,technician,assisted,approved,,0,5.6,False,L2_human_approves
+WO00066,1,2026-09-11,L2,early,E05,technician,assisted,approved,,0,3.6,False,L2_human_approves
+WO00067,1,2026-09-12,L2,late,L06,technician,assisted,approved,,0,4.6,True,L1_human_decides
+WO00068,1,2026-09-11,L2,late,L07,shift_lead,assisted,edited,,359,5.0,False,L2_human_approves
+WO00069,1,2026-09-08,L2,night,N08,shift_lead,manual,manual,,0,15.4,False,L0_manual
+WO00070,1,2026-09-11,L2,night,N04,technician,manual,manual,,0,19.0,False,L0_manual
+WO00071,1,2026-09-07,L2,night,N02,technician,manual,manual,,0,22.2,False,L0_manual
+WO00072,1,2026-09-10,L2,early,E06,technician,assisted,approved,,0,5.8,False,L2_human_approves
+WO00073,1,2026-09-08,L2,late,L08,shift_lead,manual,manual,,0,8.8,True,L0_manual
+WO00074,1,2026-09-12,L3,early,E05,technician,manual,manual,,0,17.0,False,L0_manual
+WO00075,1,2026-09-07,L3,late,L08,shift_lead,manual,manual,,0,16.9,True,L0_manual
+WO00076,1,2026-09-12,L3,night,N08,shift_lead,manual,manual,,0,11.1,False,L0_manual
+WO00077,1,2026-09-08,L3,early,E02,technician,assisted,edited,,188,12.5,False,L2_human_approves
+WO00078,1,2026-09-13,L3,early,E05,technician,assisted,rejected,wrong machine/asset,0,15.8,False,L2_human_approves
+WO00079,1,2026-09-07,L3,night,N07,shift_lead,manual,manual,,0,17.4,False,L0_manual
+WO00080,1,2026-09-13,L3,early,E06,technician,assisted,rejected,wrong machine/asset,0,18.6,False,L2_human_approves
+WO00081,1,2026-09-13,L3,late,L07,shift_lead,manual,manual,,0,22.4,False,L0_manual
+WO00082,1,2026-09-11,L3,night,N08,shift_lead,manual,manual,,0,12.9,False,L0_manual
+WO00083,1,2026-09-13,L3,night,N07,shift_lead,assisted,approved,,0,3.7,False,L2_human_approves
+WO00084,1,2026-09-07,L3,late,L07,shift_lead,assisted,rejected,cause not plausible,0,19.6,True,L1_human_decides
+WO00085,1,2026-09-10,L3,night,N03,technician,manual,manual,,0,17.4,False,L0_manual
+WO00086,1,2026-09-09,L3,night,N04,technician,manual,manual,,0,11.3,False,L0_manual
+WO00087,1,2026-09-11,L3,late,L06,technician,manual,manual,,0,13.3,False,L0_manual
+WO00088,1,2026-09-11,L3,early,E04,technician,assisted,rejected,wrong machine/asset,0,21.1,False,L2_human_approves
+WO00089,1,2026-09-11,L3,early,E07,shift_lead,assisted,rejected,wrong machine/asset,0,17.2,False,L2_human_approves
+WO00090,1,2026-09-09,L3,late,L06,technician,assisted,rejected,wrong machine/asset,0,19.0,False,L2_human_approves
+WO00091,1,2026-09-12,L3,early,E01,technician,assisted,rejected,wrong machine/asset,0,24.1,False,L2_human_approves
+WO00092,1,2026-09-10,L3,night,N08,shift_lead,assisted,rejected,missing spare part,0,16.9,False,L2_human_approves
+WO00093,1,2026-09-08,L3,late,L04,technician,manual,manual,,0,11.2,False,L0_manual
+WO00094,1,2026-09-08,L3,late,L08,shift_lead,assisted,rejected,wrong machine/asset,0,14.2,False,L2_human_approves
+WO00095,1,2026-09-07,L3,late,L05,technician,manual,manual,,0,21.3,False,L0_manual
+WO00096,1,2026-09-08,L3,early,E03,technician,assisted,rejected,cause not plausible,0,19.5,False,L2_human_approves
+WO00097,1,2026-09-12,L3,late,L01,technician,assisted,rejected,wrong machine/asset,0,17.4,True,L1_human_decides
+WO00098,1,2026-09-08,L3,early,E03,technician,assisted,edited,,146,9.0,False,L2_human_approves
+WO00099,1,2026-09-07,L3,early,E07,shift_lead,assisted,edited,,235,10.0,False,L2_human_approves
+WO00100,1,2026-09-10,L3,late,L05,technician,assisted,edited,,212,2.6,False,L2_human_approves
+WO00101,1,2026-09-13,L3,late,L08,shift_lead,assisted,rejected,wrong machine/asset,0,16.5,False,L2_human_approves
+WO00102,1,2026-09-08,L3,late,L06,technician,assisted,rejected,wrong machine/asset,0,16.8,False,L2_human_approves
+WO00103,1,2026-09-07,L3,night,N01,technician,manual,manual,,0,25.7,False,L0_manual
+WO00104,1,2026-09-13,L3,late,L07,shift_lead,manual,manual,,0,7.8,True,L0_manual
+WO00105,1,2026-09-09,L3,early,E06,technician,assisted,approved,,0,15.6,False,L2_human_approves
+WO00106,1,2026-09-08,L3,early,E02,technician,assisted,approved,,0,8.1,False,L2_human_approves
+WO00107,1,2026-09-10,L3,late,L08,shift_lead,manual,manual,,0,15.5,True,L0_manual
+WO00108,1,2026-09-11,L3,early,E06,technician,assisted,approved,,0,5.6,False,L2_human_approves
+WO00109,1,2026-09-13,L3,night,N03,technician,manual,manual,,0,15.0,False,L0_manual
+WO00110,1,2026-09-10,L3,early,E04,technician,assisted,rejected,wrong machine/asset,0,18.1,False,L2_human_approves
+WO00111,1,2026-09-11,L3,late,L08,shift_lead,manual,manual,,0,13.2,False,L0_manual
+WO00112,1,2026-09-10,L3,late,L06,technician,manual,manual,,0,17.9,False,L0_manual
+WO00113,1,2026-09-11,L3,early,E07,shift_lead,manual,manual,,0,13.9,False,L0_manual
+WO00114,1,2026-09-07,L3,early,E07,shift_lead,manual,manual,,0,22.5,False,L0_manual
+WO00115,1,2026-09-09,L3,night,N03,technician,manual,manual,,0,12.7,False,L0_manual
+WO00116,1,2026-09-12,L4,night,N02,technician,manual,manual,,0,21.5,True,L0_manual
+WO00117,1,2026-09-10,L4,night,N02,technician,assisted,approved,,0,5.5,False,L2_human_approves
+WO00118,1,2026-09-12,L4,late,L02,technician,manual,manual,,0,15.6,True,L0_manual
+WO00119,1,2026-09-07,L4,early,E04,technician,assisted,approved,,0,5.2,False,L2_human_approves
+WO00120,1,2026-09-07,L4,late,L08,shift_lead,assisted,rejected,cause not plausible,0,17.7,False,L2_human_approves
+WO00121,1,2026-09-12,L4,late,L01,technician,assisted,approved,,0,4.9,False,L2_human_approves
+WO00122,1,2026-09-07,L4,late,L02,technician,assisted,edited,,292,7.3,False,L2_human_approves
+WO00123,1,2026-09-10,L4,early,E07,shift_lead,manual,manual,,0,29.0,False,L0_manual
+WO00124,1,2026-09-12,L4,late,L01,technician,assisted,approved,,0,2.5,True,L1_human_decides
+WO00125,1,2026-09-10,L4,night,N07,shift_lead,manual,manual,,0,18.7,False,L0_manual
+WO00126,1,2026-09-09,L4,night,N01,technician,manual,manual,,0,14.6,False,L0_manual
+WO00127,1,2026-09-13,L4,late,L05,technician,assisted,approved,,0,2.8,False,L2_human_approves
+WO00128,1,2026-09-12,L4,early,E05,technician,assisted,edited,,320,2.9,True,L1_human_decides
+WO00129,1,2026-09-11,L4,night,N07,shift_lead,manual,manual,,0,16.1,False,L0_manual
+WO00130,1,2026-09-07,L4,early,E05,technician,manual,manual,,0,20.6,False,L0_manual
+WO00131,1,2026-09-07,L4,late,L03,technician,assisted,approved,,0,12.7,False,L2_human_approves
+WO00132,1,2026-09-12,L4,late,L06,technician,manual,manual,,0,32.8,False,L0_manual
+WO00133,1,2026-09-07,L4,night,N01,technician,manual,manual,,0,16.2,False,L0_manual
+WO00134,1,2026-09-11,L4,early,E08,shift_lead,assisted,edited,,231,6.2,False,L2_human_approves
+WO00135,1,2026-09-07,L4,night,N05,technician,manual,manual,,0,23.2,False,L0_manual
+WO00136,1,2026-09-13,L4,night,N05,technician,manual,manual,,0,27.8,False,L0_manual
+WO00137,1,2026-09-11,L4,early,E07,shift_lead,assisted,edited,,380,4.8,False,L2_human_approves
+WO00138,1,2026-09-10,L4,late,L05,technician,manual,manual,,0,10.1,False,L0_manual
+WO00139,1,2026-09-13,L4,late,L08,shift_lead,assisted,rejected,duplicate of open WO,0,17.2,False,L2_human_approves
+WO00140,1,2026-09-13,L4,late,L06,technician,assisted,approved,,0,3.7,False,L2_human_approves
+WO00141,1,2026-09-09,L4,early,E02,technician,assisted,approved,,0,7.3,False,L2_human_approves
+WO00142,1,2026-09-11,L4,night,N03,technician,manual,manual,,0,23.7,False,L0_manual
+WO00143,1,2026-09-12,L4,early,E05,technician,assisted,approved,,0,3.6,False,L2_human_approves
+WO00144,1,2026-09-10,L4,night,N01,technician,manual,manual,,0,19.3,False,L0_manual
+WO00145,1,2026-09-08,L4,late,L04,technician,manual,manual,,0,15.3,True,L0_manual
+WO00146,1,2026-09-13,L4,night,N01,technician,manual,manual,,0,22.3,False,L0_manual
+WO00147,1,2026-09-07,L4,night,N06,technician,manual,manual,,0,11.8,True,L0_manual
+WO00148,1,2026-09-09,L4,late,L06,technician,assisted,approved,,0,5.3,False,L2_human_approves
+WO00149,1,2026-09-07,L4,night,N03,technician,manual,manual,,0,19.1,True,L0_manual
+WO00150,1,2026-09-09,L4,early,E07,shift_lead,assisted,edited,,84,6.7,False,L2_human_approves
+WO00151,2,2026-09-19,L1,night,N02,technician,manual,manual,,0,11.2,False,L0_manual
+WO00152,2,2026-09-17,L1,early,E04,technician,assisted,approved,,0,5.2,False,L2_human_approves
+WO00153,2,2026-09-17,L1,night,N06,technician,assisted,approved,,0,5.3,True,L1_human_decides
+WO00154,2,2026-09-17,L1,late,L01,technician,assisted,edited,,321,6.2,False,L2_human_approves
+WO00155,2,2026-09-20,L1,early,E08,shift_lead,manual,manual,,0,22.8,False,L0_manual
+WO00156,2,2026-09-18,L1,early,E07,shift_lead,assisted,rejected,cause not plausible,0,18.4,False,L2_human_approves
+WO00157,2,2026-09-18,L1,early,E07,shift_lead,manual,manual,,0,17.1,False,L0_manual
+WO00158,2,2026-09-19,L1,late,L02,technician,assisted,edited,,189,7.1,False,L2_human_approves
+WO00159,2,2026-09-17,L1,early,E03,technician,assisted,approved,,0,4.0,False,L2_human_approves
+WO00160,2,2026-09-15,L1,night,N01,technician,assisted,approved,,0,5.3,False,L2_human_approves
+WO00161,2,2026-09-18,L1,late,L04,technician,assisted,edited,,42,2.3,False,L2_human_approves
+WO00162,2,2026-09-19,L1,night,N06,technician,manual,manual,,0,14.2,False,L0_manual
+WO00163,2,2026-09-19,L1,late,L07,shift_lead,manual,manual,,0,17.8,False,L0_manual
+WO00164,2,2026-09-15,L1,night,N02,technician,manual,manual,,0,13.1,False,L0_manual
+WO00165,2,2026-09-15,L1,early,E03,technician,assisted,approved,,0,4.5,False,L2_human_approves
+WO00166,2,2026-09-19,L1,night,N05,technician,manual,manual,,0,16.9,False,L0_manual
+WO00167,2,2026-09-14,L1,early,E02,technician,manual,manual,,0,16.8,False,L0_manual
+WO00168,2,2026-09-17,L1,early,E05,technician,manual,manual,,0,13.8,False,L0_manual
+WO00169,2,2026-09-16,L1,night,N08,shift_lead,assisted,approved,,0,15.1,False,L2_human_approves
+WO00170,2,2026-09-20,L1,night,N06,technician,manual,manual,,0,28.8,False,L0_manual
+WO00171,2,2026-09-16,L1,night,N04,technician,manual,manual,,0,13.4,True,L0_manual
+WO00172,2,2026-09-18,L1,early,E03,technician,assisted,approved,,0,4.6,True,L1_human_decides
+WO00173,2,2026-09-20,L1,early,E01,technician,assisted,approved,,0,14.0,False,L2_human_approves
+WO00174,2,2026-09-19,L1,late,L04,technician,assisted,edited,,327,4.7,False,L2_human_approves
+WO00175,2,2026-09-15,L1,late,L05,technician,assisted,approved,,0,7.7,False,L2_human_approves
+WO00176,2,2026-09-14,L1,early,E02,technician,assisted,rejected,duplicate of open WO,0,15.6,False,L2_human_approves
+WO00177,2,2026-09-18,L1,night,N03,technician,manual,manual,,0,24.3,False,L0_manual
+WO00178,2,2026-09-20,L1,late,L08,shift_lead,assisted,approved,,0,6.9,False,L2_human_approves
+WO00179,2,2026-09-14,L1,night,N03,technician,assisted,approved,,0,12.4,False,L2_human_approves
+WO00180,2,2026-09-17,L1,early,E04,technician,assisted,approved,,0,4.4,True,L1_human_decides
+WO00181,2,2026-09-16,L1,night,N01,technician,manual,manual,,0,18.4,False,L0_manual
+WO00182,2,2026-09-16,L1,early,E08,shift_lead,assisted,approved,,0,6.4,False,L2_human_approves
+WO00183,2,2026-09-18,L1,late,L06,technician,manual,manual,,0,12.6,False,L0_manual
+WO00184,2,2026-09-16,L1,early,E01,technician,assisted,edited,,376,5.6,False,L2_human_approves
+WO00185,2,2026-09-18,L1,early,E07,shift_lead,assisted,approved,,0,6.6,False,L2_human_approves
+WO00186,2,2026-09-15,L1,early,E02,technician,assisted,edited,,61,7.4,False,L2_human_approves
+WO00187,2,2026-09-18,L1,late,L02,technician,assisted,approved,,0,3.9,True,L1_human_decides
+WO00188,2,2026-09-18,L1,night,N05,technician,manual,manual,,0,12.7,False,L0_manual
+WO00189,2,2026-09-19,L1,early,E04,technician,manual,manual,,0,13.4,False,L0_manual
+WO00190,2,2026-09-19,L2,night,N01,technician,manual,manual,,0,11.6,True,L0_manual
+WO00191,2,2026-09-18,L2,late,L06,technician,assisted,approved,,0,2.4,False,L2_human_approves
+WO00192,2,2026-09-18,L2,night,N08,shift_lead,assisted,edited,,307,9.0,True,L1_human_decides
+WO00193,2,2026-09-20,L2,early,E06,technician,assisted,approved,,0,4.2,False,L2_human_approves
+WO00194,2,2026-09-16,L2,night,N02,technician,assisted,edited,,207,3.3,False,L2_human_approves
+WO00195,2,2026-09-17,L2,late,L01,technician,manual,manual,,0,12.9,True,L0_manual
+WO00196,2,2026-09-19,L2,early,E03,technician,assisted,approved,,0,4.9,False,L2_human_approves
+WO00197,2,2026-09-16,L2,night,N08,shift_lead,manual,manual,,0,12.1,False,L0_manual
+WO00198,2,2026-09-18,L2,early,E08,shift_lead,assisted,approved,,0,9.7,False,L2_human_approves
+WO00199,2,2026-09-16,L2,night,N02,technician,manual,manual,,0,12.8,False,L0_manual
+WO00200,2,2026-09-16,L2,night,N07,shift_lead,assisted,approved,,0,4.5,True,L1_human_decides
+WO00201,2,2026-09-14,L2,early,E02,technician,manual,manual,,0,20.6,False,L0_manual
+WO00202,2,2026-09-20,L2,night,N06,technician,manual,manual,,0,32.7,False,L0_manual
+WO00203,2,2026-09-18,L2,late,L06,technician,assisted,edited,,61,5.1,False,L2_human_approves
+WO00204,2,2026-09-15,L2,early,E01,technician,assisted,rejected,cause not plausible,0,16.5,False,L2_human_approves
+WO00205,2,2026-09-15,L2,night,N08,shift_lead,manual,manual,,0,16.6,False,L0_manual
+WO00206,2,2026-09-18,L2,late,L06,technician,assisted,edited,,56,7.8,False,L2_human_approves
+WO00207,2,2026-09-19,L2,early,E06,technician,assisted,approved,,0,4.8,False,L2_human_approves
+WO00208,2,2026-09-16,L2,late,L06,technician,assisted,approved,,0,9.7,False,L2_human_approves
+WO00209,2,2026-09-20,L2,night,N02,technician,assisted,approved,,0,9.7,False,L2_human_approves
+WO00210,2,2026-09-19,L2,night,N02,technician,manual,manual,,0,17.5,False,L0_manual
+WO00211,2,2026-09-16,L2,late,L02,technician,manual,manual,,0,28.7,False,L0_manual
+WO00212,2,2026-09-18,L2,early,E08,shift_lead,manual,manual,,0,21.1,False,L0_manual
+WO00213,2,2026-09-17,L2,late,L01,technician,manual,manual,,0,27.9,False,L0_manual
+WO00214,2,2026-09-18,L2,late,L08,shift_lead,assisted,approved,,0,6.1,False,L2_human_approves
+WO00215,2,2026-09-17,L2,early,E07,shift_lead,manual,manual,,0,19.4,False,L0_manual
+WO00216,2,2026-09-20,L2,night,N07,shift_lead,manual,manual,,0,8.7,False,L0_manual
+WO00217,2,2026-09-14,L2,night,N02,technician,manual,manual,,0,8.8,False,L0_manual
+WO00218,2,2026-09-20,L2,early,E04,technician,assisted,edited,,338,6.5,False,L2_human_approves
+WO00219,2,2026-09-17,L2,late,L02,technician,manual,manual,,0,14.1,True,L0_manual
+WO00220,2,2026-09-20,L2,early,E04,technician,assisted,approved,,0,5.5,False,L2_human_approves
+WO00221,2,2026-09-15,L2,night,N08,shift_lead,manual,manual,,0,21.7,True,L0_manual
+WO00222,2,2026-09-18,L2,early,E05,technician,assisted,approved,,0,10.1,False,L2_human_approves
+WO00223,2,2026-09-17,L2,night,N02,technician,assisted,approved,,0,4.4,False,L2_human_approves
+WO00224,2,2026-09-16,L2,early,E06,technician,assisted,rejected,duplicate of open WO,0,18.5,False,L2_human_approves
+WO00225,2,2026-09-19,L2,late,L08,shift_lead,manual,manual,,0,14.9,False,L0_manual
+WO00226,2,2026-09-14,L3,early,E04,technician,assisted,edited,,86,4.9,False,L2_human_approves
+WO00227,2,2026-09-15,L3,early,E03,technician,assisted,edited,,202,3.8,False,L2_human_approves
+WO00228,2,2026-09-20,L3,late,L01,technician,manual,manual,,0,16.8,False,L0_manual
+WO00229,2,2026-09-15,L3,night,N07,shift_lead,assisted,approved,,0,5.2,False,L2_human_approves
+WO00230,2,2026-09-16,L3,late,L06,technician,manual,manual,,0,15.5,False,L0_manual
+WO00231,2,2026-09-20,L3,night,N06,technician,manual,manual,,0,27.8,False,L0_manual
+WO00232,2,2026-09-16,L3,late,L08,shift_lead,assisted,edited,,201,4.0,False,L2_human_approves
+WO00233,2,2026-09-20,L3,night,N08,shift_lead,manual,manual,,0,19.6,False,L0_manual
+WO00234,2,2026-09-18,L3,night,N02,technician,manual,manual,,0,11.4,False,L0_manual
+WO00235,2,2026-09-19,L3,late,L03,technician,assisted,rejected,cause not plausible,0,18.5,False,L2_human_approves
+WO00236,2,2026-09-17,L3,night,N05,technician,manual,manual,,0,23.5,False,L0_manual
+WO00237,2,2026-09-20,L3,early,E03,technician,assisted,edited,,239,7.0,False,L2_human_approves
+WO00238,2,2026-09-19,L3,early,E03,technician,manual,manual,,0,15.0,False,L0_manual
+WO00239,2,2026-09-18,L3,early,E06,technician,assisted,rejected,wrong machine/asset,0,16.3,False,L2_human_approves
+WO00240,2,2026-09-20,L3,late,L03,technician,assisted,rejected,cause not plausible,0,17.7,False,L2_human_approves
+WO00241,2,2026-09-20,L3,early,E08,shift_lead,assisted,approved,,0,4.4,False,L2_human_approves
+WO00242,2,2026-09-18,L3,night,N02,technician,assisted,edited,,197,5.9,True,L1_human_decides
+WO00243,2,2026-09-19,L3,night,N08,shift_lead,manual,manual,,0,20.4,False,L0_manual
+WO00244,2,2026-09-19,L3,night,N03,technician,manual,manual,,0,17.0,False,L0_manual
+WO00245,2,2026-09-18,L3,night,N05,technician,manual,manual,,0,25.4,False,L0_manual
+WO00246,2,2026-09-14,L3,night,N07,shift_lead,manual,manual,,0,26.8,False,L0_manual
+WO00247,2,2026-09-18,L3,early,E07,shift_lead,manual,manual,,0,20.8,False,L0_manual
+WO00248,2,2026-09-14,L3,early,E06,technician,assisted,edited,,273,4.5,False,L2_human_approves
+WO00249,2,2026-09-20,L3,night,N05,technician,assisted,rejected,wrong machine/asset,0,17.7,False,L2_human_approves
+WO00250,2,2026-09-16,L3,night,N08,shift_lead,manual,manual,,0,9.0,False,L0_manual
+WO00251,2,2026-09-19,L3,early,E07,shift_lead,assisted,edited,,197,4.1,False,L2_human_approves
+WO00252,2,2026-09-19,L3,early,E02,technician,assisted,edited,,373,8.1,True,L1_human_decides
+WO00253,2,2026-09-15,L3,night,N08,shift_lead,manual,manual,,0,22.5,False,L0_manual
+WO00254,2,2026-09-16,L3,early,E02,technician,assisted,rejected,wrong machine/asset,0,14.3,False,L2_human_approves
+WO00255,2,2026-09-14,L3,night,N05,technician,assisted,rejected,missing spare part,0,15.4,False,L2_human_approves
+WO00256,2,2026-09-16,L3,early,E06,technician,assisted,approved,,0,3.5,False,L2_human_approves
+WO00257,2,2026-09-14,L3,night,N08,shift_lead,manual,manual,,0,19.3,False,L0_manual
+WO00258,2,2026-09-20,L3,night,N04,technician,assisted,rejected,wrong machine/asset,0,22.0,False,L2_human_approves
+WO00259,2,2026-09-18,L3,early,E06,technician,manual,manual,,0,14.6,False,L0_manual
+WO00260,2,2026-09-16,L3,late,L05,technician,assisted,edited,,362,4.9,False,L2_human_approves
+WO00261,2,2026-09-20,L3,early,E05,technician,assisted,approved,,0,6.9,False,L2_human_approves
+WO00262,2,2026-09-15,L3,late,L01,technician,assisted,edited,,301,4.6,False,L2_human_approves
+WO00263,2,2026-09-20,L3,night,N06,technician,manual,manual,,0,12.0,False,L0_manual
+WO00264,2,2026-09-18,L3,late,L04,technician,assisted,rejected,wrong machine/asset,0,17.5,False,L2_human_approves
+WO00265,2,2026-09-16,L4,early,E08,shift_lead,assisted,approved,,0,12.7,True,L1_human_decides
+WO00266,2,2026-09-20,L4,late,L08,shift_lead,manual,manual,,0,11.1,False,L0_manual
+WO00267,2,2026-09-15,L4,late,L03,technician,manual,manual,,0,16.1,False,L0_manual
+WO00268,2,2026-09-18,L4,late,L04,technician,manual,manual,,0,21.2,False,L0_manual
+WO00269,2,2026-09-20,L4,late,L01,technician,assisted,approved,,0,8.3,False,L2_human_approves
+WO00270,2,2026-09-15,L4,late,L06,technician,manual,manual,,0,31.1,False,L0_manual
+WO00271,2,2026-09-19,L4,early,E08,shift_lead,manual,manual,,0,27.0,False,L0_manual
+WO00272,2,2026-09-16,L4,early,E06,technician,assisted,edited,,258,4.3,False,L2_human_approves
+WO00273,2,2026-09-15,L4,early,E04,technician,assisted,rejected,missing spare part,0,18.9,False,L2_human_approves
+WO00274,2,2026-09-14,L4,early,E07,shift_lead,manual,manual,,0,13.9,False,L0_manual
+WO00275,2,2026-09-15,L4,night,N03,technician,manual,manual,,0,16.2,False,L0_manual
+WO00276,2,2026-09-17,L4,late,L07,shift_lead,assisted,approved,,0,8.2,False,L2_human_approves
+WO00277,2,2026-09-14,L4,early,E08,shift_lead,manual,manual,,0,12.2,False,L0_manual
+WO00278,2,2026-09-20,L4,late,L08,shift_lead,manual,manual,,0,8.1,False,L0_manual
+WO00279,2,2026-09-19,L4,late,L05,technician,assisted,approved,,0,6.2,False,L2_human_approves
+WO00280,2,2026-09-20,L4,night,N06,technician,manual,manual,,0,9.9,False,L0_manual
+WO00281,2,2026-09-16,L4,early,E07,shift_lead,assisted,approved,,0,3.4,False,L2_human_approves
+WO00282,2,2026-09-15,L4,night,N07,shift_lead,manual,manual,,0,15.4,False,L0_manual
+WO00283,2,2026-09-20,L4,night,N02,technician,manual,manual,,0,14.5,False,L0_manual
+WO00284,2,2026-09-20,L4,early,E01,technician,assisted,approved,,0,5.5,True,L1_human_decides
+WO00285,2,2026-09-20,L4,night,N03,technician,manual,manual,,0,14.7,False,L0_manual
+WO00286,2,2026-09-15,L4,early,E04,technician,manual,manual,,0,15.6,False,L0_manual
+WO00287,2,2026-09-16,L4,late,L02,technician,assisted,rejected,missing spare part,0,14.8,False,L2_human_approves
+WO00288,2,2026-09-15,L4,late,L04,technician,manual,manual,,0,20.0,False,L0_manual
+WO00289,2,2026-09-14,L4,night,N02,technician,assisted,approved,,0,4.1,True,L1_human_decides
+WO00290,2,2026-09-15,L4,night,N05,technician,assisted,rejected,cause not plausible,0,18.1,False,L2_human_approves
+WO00291,2,2026-09-17,L4,night,N05,technician,manual,manual,,0,13.2,False,L0_manual
+WO00292,2,2026-09-20,L4,early,E01,technician,assisted,edited,,171,6.1,False,L2_human_approves
+WO00293,2,2026-09-16,L4,late,L02,technician,assisted,approved,,0,3.6,False,L2_human_approves
+WO00294,2,2026-09-18,L4,late,L04,technician,manual,manual,,0,13.6,False,L0_manual
+WO00295,2,2026-09-14,L4,early,E08,shift_lead,manual,manual,,0,11.1,False,L0_manual
+WO00296,2,2026-09-20,L4,early,E03,technician,assisted,approved,,0,2.3,False,L2_human_approves
+WO00297,2,2026-09-14,L4,early,E01,technician,assisted,edited,,169,5.4,False,L2_human_approves
+WO00298,2,2026-09-15,L4,late,L03,technician,manual,manual,,0,8.3,False,L0_manual
+WO00299,2,2026-09-17,L4,night,N07,shift_lead,manual,manual,,0,20.8,False,L0_manual
+WO00300,2,2026-09-14,L4,early,E03,technician,assisted,approved,,0,3.9,False,L2_human_approves
+WO00301,2,2026-09-15,L4,early,E07,shift_lead,assisted,edited,,388,6.9,False,L2_human_approves
+WO00302,3,2026-09-25,L1,late,L01,technician,assisted,edited,,233,8.2,False,L2_human_approves
+WO00303,3,2026-09-24,L1,night,N01,technician,manual,manual,,0,31.8,False,L0_manual
+WO00304,3,2026-09-22,L1,early,E01,technician,manual,manual,,0,21.0,False,L0_manual
+WO00305,3,2026-09-21,L1,late,L08,shift_lead,assisted,approved,,0,5.0,False,L2_human_approves
+WO00306,3,2026-09-25,L1,night,N03,technician,manual,manual,,0,19.8,False,L0_manual
+WO00307,3,2026-09-25,L1,night,N05,technician,manual,manual,,0,17.0,False,L0_manual
+WO00308,3,2026-09-26,L1,late,L01,technician,assisted,edited,,343,10.0,True,L1_human_decides
+WO00309,3,2026-09-26,L1,night,N08,shift_lead,assisted,edited,,141,3.9,False,L2_human_approves
+WO00310,3,2026-09-23,L1,early,E02,technician,assisted,edited,,93,4.6,True,L1_human_decides
+WO00311,3,2026-09-26,L1,late,L01,technician,manual,manual,,0,13.4,False,L0_manual
+WO00312,3,2026-09-26,L1,night,N08,shift_lead,manual,manual,,0,18.5,False,L0_manual
+WO00313,3,2026-09-26,L1,late,L04,technician,assisted,approved,,0,4.5,True,L1_human_decides
+WO00314,3,2026-09-22,L1,night,N02,technician,manual,manual,,0,38.1,False,L0_manual
+WO00315,3,2026-09-22,L1,early,E07,shift_lead,assisted,approved,,0,7.5,True,L1_human_decides
+WO00316,3,2026-09-22,L1,early,E03,technician,assisted,approved,,0,9.1,False,L2_human_approves
+WO00317,3,2026-09-26,L1,night,N06,technician,manual,manual,,0,31.2,False,L0_manual
+WO00318,3,2026-09-23,L1,late,L01,technician,assisted,approved,,0,9.1,False,L2_human_approves
+WO00319,3,2026-09-26,L1,early,E01,technician,assisted,edited,,134,3.7,False,L2_human_approves
+WO00320,3,2026-09-22,L1,early,E07,shift_lead,manual,manual,,0,18.1,False,L0_manual
+WO00321,3,2026-09-27,L1,early,E01,technician,manual,manual,,0,19.0,False,L0_manual
+WO00322,3,2026-09-23,L1,early,E03,technician,assisted,approved,,0,3.8,True,L1_human_decides
+WO00323,3,2026-09-25,L1,early,E04,technician,assisted,approved,,0,5.1,False,L2_human_approves
+WO00324,3,2026-09-21,L1,early,E04,technician,assisted,edited,,152,4.4,False,L2_human_approves
+WO00325,3,2026-09-26,L1,night,N01,technician,manual,manual,,0,19.9,False,L0_manual
+WO00326,3,2026-09-25,L1,early,E04,technician,manual,manual,,0,17.3,False,L0_manual
+WO00327,3,2026-09-25,L1,early,E05,technician,assisted,approved,,0,4.3,False,L2_human_approves
+WO00328,3,2026-09-24,L1,early,E02,technician,manual,manual,,0,20.9,False,L0_manual
+WO00329,3,2026-09-22,L1,night,N06,technician,manual,manual,,0,44.3,False,L0_manual
+WO00330,3,2026-09-26,L1,early,E03,technician,assisted,approved,,0,8.9,False,L2_human_approves
+WO00331,3,2026-09-27,L1,late,L04,technician,assisted,approved,,0,7.1,True,L1_human_decides
+WO00332,3,2026-09-26,L1,early,E07,shift_lead,assisted,approved,,0,10.5,False,L2_human_approves
+WO00333,3,2026-09-24,L1,late,L03,technician,assisted,approved,,0,7.0,False,L2_human_approves
+WO00334,3,2026-09-22,L1,night,N08,shift_lead,manual,manual,,0,11.1,False,L0_manual
+WO00335,3,2026-09-25,L1,night,N07,shift_lead,assisted,approved,,0,5.0,False,L2_human_approves
+WO00336,3,2026-09-24,L1,late,L05,technician,assisted,rejected,missing spare part,0,15.6,True,L1_human_decides
+WO00337,3,2026-09-24,L1,early,E05,technician,assisted,edited,,29,5.0,False,L2_human_approves
+WO00338,3,2026-09-24,L1,night,N04,technician,manual,manual,,0,18.0,False,L0_manual
+WO00339,3,2026-09-27,L2,early,E04,technician,manual,manual,,0,17.3,True,L0_manual
+WO00340,3,2026-09-26,L2,early,E01,technician,manual,manual,,0,20.1,False,L0_manual
+WO00341,3,2026-09-23,L2,early,E05,technician,assisted,edited,,26,6.7,False,L2_human_approves
+WO00342,3,2026-09-26,L2,early,E06,technician,assisted,approved,,0,9.4,True,L1_human_decides
+WO00343,3,2026-09-27,L2,night,N08,shift_lead,assisted,approved,,0,5.7,False,L2_human_approves
+WO00344,3,2026-09-27,L2,night,N04,technician,assisted,approved,,0,4.5,False,L2_human_approves
+WO00345,3,2026-09-27,L2,late,L04,technician,assisted,edited,,355,5.0,False,L2_human_approves
+WO00346,3,2026-09-25,L2,late,L02,technician,assisted,approved,,0,5.6,True,L1_human_decides
+WO00347,3,2026-09-24,L2,late,L03,technician,manual,manual,,0,15.6,False,L0_manual
+WO00348,3,2026-09-21,L2,early,E08,shift_lead,assisted,edited,,99,9.8,False,L2_human_approves
+WO00349,3,2026-09-22,L2,late,L04,technician,manual,manual,,0,7.9,False,L0_manual
+WO00350,3,2026-09-24,L2,night,N04,technician,assisted,edited,,253,7.3,False,L2_human_approves
+WO00351,3,2026-09-23,L2,night,N04,technician,assisted,approved,,0,4.8,False,L2_human_approves
+WO00352,3,2026-09-24,L2,early,E05,technician,assisted,approved,,0,3.0,False,L2_human_approves
+WO00353,3,2026-09-23,L2,late,L03,technician,assisted,edited,,142,5.6,False,L2_human_approves
+WO00354,3,2026-09-24,L2,night,N04,technician,manual,manual,,0,12.2,True,L0_manual
+WO00355,3,2026-09-24,L2,late,L05,technician,assisted,rejected,cause not plausible,0,18.4,False,L2_human_approves
+WO00356,3,2026-09-23,L2,night,N03,technician,manual,manual,,0,11.7,True,L0_manual
+WO00357,3,2026-09-23,L2,early,E07,shift_lead,assisted,approved,,0,10.1,True,L1_human_decides
+WO00358,3,2026-09-24,L2,night,N01,technician,manual,manual,,0,19.5,False,L0_manual
+WO00359,3,2026-09-21,L2,early,E01,technician,manual,manual,,0,22.7,False,L0_manual
+WO00360,3,2026-09-23,L2,early,E03,technician,assisted,approved,,0,3.0,False,L2_human_approves
+WO00361,3,2026-09-27,L2,late,L03,technician,assisted,approved,,0,8.2,False,L2_human_approves
+WO00362,3,2026-09-24,L2,night,N01,technician,assisted,rejected,missing spare part,0,20.5,False,L2_human_approves
+WO00363,3,2026-09-21,L2,night,N06,technician,manual,manual,,0,13.8,False,L0_manual
+WO00364,3,2026-09-23,L2,night,N01,technician,assisted,approved,,0,2.9,False,L2_human_approves
+WO00365,3,2026-09-23,L2,night,N03,technician,assisted,edited,,388,7.4,False,L2_human_approves
+WO00366,3,2026-09-21,L2,night,N04,technician,manual,manual,,0,25.8,False,L0_manual
+WO00367,3,2026-09-22,L2,night,N05,technician,manual,manual,,0,34.5,False,L0_manual
+WO00368,3,2026-09-23,L2,early,E06,technician,assisted,approved,,0,5.6,False,L2_human_approves
+WO00369,3,2026-09-27,L2,night,N04,technician,manual,manual,,0,14.6,False,L0_manual
+WO00370,3,2026-09-22,L2,late,L07,shift_lead,assisted,edited,,120,4.7,True,L1_human_decides
+WO00371,3,2026-09-24,L2,early,E05,technician,assisted,approved,,0,4.3,False,L2_human_approves
+WO00372,3,2026-09-23,L2,night,N08,shift_lead,manual,manual,,0,28.0,False,L0_manual
+WO00373,3,2026-09-25,L2,late,L03,technician,manual,manual,,0,16.9,False,L0_manual
+WO00374,3,2026-09-22,L2,late,L05,technician,assisted,approved,,0,3.9,False,L2_human_approves
+WO00375,3,2026-09-21,L2,night,N01,technician,assisted,approved,,0,6.8,True,L1_human_decides
+WO00376,3,2026-09-21,L2,early,E02,technician,assisted,edited,,150,11.1,False,L2_human_approves
+WO00377,3,2026-09-26,L2,early,E02,technician,assisted,edited,,36,4.1,False,L2_human_approves
+WO00378,3,2026-09-23,L2,night,N02,technician,assisted,approved,,0,3.6,False,L2_human_approves
+WO00379,3,2026-09-27,L2,late,L03,technician,assisted,approved,,0,3.3,False,L2_human_approves
+WO00380,3,2026-09-23,L2,late,L06,technician,assisted,approved,,0,4.7,False,L2_human_approves
+WO00381,3,2026-09-22,L3,late,L03,technician,assisted,rejected,missing spare part,0,15.8,False,L2_human_approves
+WO00382,3,2026-09-25,L3,late,L06,technician,assisted,rejected,wrong machine/asset,0,16.9,True,L1_human_decides
+WO00383,3,2026-09-23,L3,late,L01,technician,manual,manual,,0,17.0,False,L0_manual
+WO00384,3,2026-09-27,L3,late,L04,technician,manual,manual,,0,12.5,False,L0_manual
+WO00385,3,2026-09-24,L3,night,N02,technician,manual,manual,,0,17.9,False,L0_manual
+WO00386,3,2026-09-22,L3,night,N02,technician,manual,manual,,0,16.0,False,L0_manual
+WO00387,3,2026-09-24,L3,night,N07,shift_lead,assisted,approved,,0,5.5,True,L1_human_decides
+WO00388,3,2026-09-23,L3,early,E04,technician,manual,manual,,0,20.3,False,L0_manual
+WO00389,3,2026-09-26,L3,late,L06,technician,assisted,rejected,wrong machine/asset,0,15.0,False,L2_human_approves
+WO00390,3,2026-09-21,L3,early,E04,technician,manual,manual,,0,20.2,False,L0_manual
+WO00391,3,2026-09-24,L3,night,N02,technician,manual,manual,,0,27.9,False,L0_manual
+WO00392,3,2026-09-23,L3,early,E06,technician,assisted,edited,,168,5.3,False,L2_human_approves
+WO00393,3,2026-09-26,L3,late,L02,technician,assisted,rejected,wrong machine/asset,0,17.7,False,L2_human_approves
+WO00394,3,2026-09-27,L3,early,E08,shift_lead,assisted,rejected,duplicate of open WO,0,17.1,False,L2_human_approves
+WO00395,3,2026-09-23,L3,night,N07,shift_lead,manual,manual,,0,28.7,False,L0_manual
+WO00396,3,2026-09-23,L3,early,E02,technician,assisted,edited,,301,5.1,False,L2_human_approves
+WO00397,3,2026-09-23,L3,night,N07,shift_lead,assisted,rejected,wrong machine/asset,0,23.7,False,L2_human_approves
+WO00398,3,2026-09-25,L3,late,L08,shift_lead,assisted,rejected,wrong machine/asset,0,20.1,False,L2_human_approves
+WO00399,3,2026-09-25,L3,night,N04,technician,manual,manual,,0,22.6,True,L0_manual
+WO00400,3,2026-09-23,L3,early,E07,shift_lead,assisted,approved,,0,4.7,False,L2_human_approves
+WO00401,3,2026-09-26,L3,night,N06,technician,manual,manual,,0,13.7,False,L0_manual
+WO00402,3,2026-09-27,L3,late,L08,shift_lead,assisted,rejected,wrong machine/asset,0,18.0,False,L2_human_approves
+WO00403,3,2026-09-23,L3,early,E03,technician,assisted,rejected,wrong machine/asset,0,18.8,False,L2_human_approves
+WO00404,3,2026-09-23,L3,late,L08,shift_lead,assisted,approved,,0,4.4,False,L2_human_approves
+WO00405,3,2026-09-25,L3,night,N02,technician,manual,manual,,0,20.7,False,L0_manual
+WO00406,3,2026-09-23,L3,night,N01,technician,assisted,edited,,136,10.0,False,L2_human_approves
+WO00407,3,2026-09-27,L3,night,N04,technician,assisted,edited,,311,6.9,False,L2_human_approves
+WO00408,3,2026-09-21,L3,late,L01,technician,assisted,edited,,143,4.6,False,L2_human_approves
+WO00409,3,2026-09-27,L3,early,E01,technician,manual,manual,,0,11.0,False,L0_manual
+WO00410,3,2026-09-23,L3,late,L05,technician,assisted,edited,,60,5.6,False,L2_human_approves
+WO00411,3,2026-09-22,L3,late,L04,technician,assisted,edited,,205,5.7,False,L2_human_approves
+WO00412,3,2026-09-25,L3,early,E03,technician,assisted,rejected,wrong machine/asset,0,17.8,False,L2_human_approves
+WO00413,3,2026-09-27,L3,early,E07,shift_lead,assisted,rejected,cause not plausible,0,16.6,False,L2_human_approves
+WO00414,3,2026-09-22,L3,early,E05,technician,assisted,rejected,wrong machine/asset,0,18.9,False,L2_human_approves
+WO00415,3,2026-09-24,L3,early,E08,shift_lead,assisted,edited,,294,5.1,False,L2_human_approves
+WO00416,3,2026-09-23,L3,early,E08,shift_lead,assisted,edited,,210,4.3,False,L2_human_approves
+WO00417,3,2026-09-25,L3,late,L08,shift_lead,manual,manual,,0,17.7,True,L0_manual
+WO00418,3,2026-09-23,L3,night,N06,technician,manual,manual,,0,11.9,False,L0_manual
+WO00419,3,2026-09-21,L3,night,N07,shift_lead,manual,manual,,0,17.9,False,L0_manual
+WO00420,3,2026-09-27,L3,early,E05,technician,assisted,rejected,missing spare part,0,19.1,False,L2_human_approves
+WO00421,3,2026-09-22,L3,night,N08,shift_lead,manual,manual,,0,11.9,False,L0_manual
+WO00422,3,2026-09-22,L3,night,N06,technician,manual,manual,,0,19.0,False,L0_manual
+WO00423,3,2026-09-27,L4,night,N02,technician,assisted,rejected,missing spare part,0,16.6,False,L2_human_approves
+WO00424,3,2026-09-22,L4,night,N02,technician,manual,manual,,0,16.3,False,L0_manual
+WO00425,3,2026-09-23,L4,night,N08,shift_lead,manual,manual,,0,13.8,False,L0_manual
+WO00426,3,2026-09-26,L4,late,L07,shift_lead,assisted,approved,,0,7.3,False,L2_human_approves
+WO00427,3,2026-09-21,L4,early,E07,shift_lead,assisted,approved,,0,2.3,False,L2_human_approves
+WO00428,3,2026-09-23,L4,late,L07,shift_lead,manual,manual,,0,22.9,False,L0_manual
+WO00429,3,2026-09-24,L4,early,E02,technician,manual,manual,,0,13.4,False,L0_manual
+WO00430,3,2026-09-25,L4,late,L03,technician,manual,manual,,0,23.1,False,L0_manual
+WO00431,3,2026-09-22,L4,night,N03,technician,manual,manual,,0,26.2,False,L0_manual
+WO00432,3,2026-09-27,L4,night,N04,technician,manual,manual,,0,18.7,False,L0_manual
+WO00433,3,2026-09-21,L4,night,N04,technician,assisted,approved,,0,5.6,False,L2_human_approves
+WO00434,3,2026-09-22,L4,early,E08,shift_lead,manual,manual,,0,18.2,False,L0_manual
+WO00435,3,2026-09-24,L4,early,E04,technician,manual,manual,,0,21.4,False,L0_manual
+WO00436,3,2026-09-23,L4,late,L08,shift_lead,manual,manual,,0,13.8,False,L0_manual
+WO00437,3,2026-09-23,L4,night,N02,technician,assisted,edited,,339,5.1,False,L2_human_approves
+WO00438,3,2026-09-21,L4,late,L04,technician,assisted,approved,,0,6.7,False,L2_human_approves
+WO00439,3,2026-09-22,L4,late,L01,technician,manual,manual,,0,12.8,False,L0_manual
+WO00440,3,2026-09-23,L4,late,L04,technician,assisted,edited,,163,3.2,False,L2_human_approves
+WO00441,3,2026-09-25,L4,late,L02,technician,manual,manual,,0,28.0,False,L0_manual
+WO00442,3,2026-09-24,L4,early,E05,technician,manual,manual,,0,18.1,False,L0_manual
+WO00443,3,2026-09-22,L4,late,L05,technician,assisted,rejected,cause not plausible,0,18.8,False,L2_human_approves
+WO00444,3,2026-09-21,L4,early,E08,shift_lead,assisted,approved,,0,7.4,False,L2_human_approves
+WO00445,3,2026-09-21,L4,late,L08,shift_lead,manual,manual,,0,16.9,False,L0_manual
+WO00446,3,2026-09-22,L4,late,L06,technician,manual,manual,,0,36.3,False,L0_manual
+WO00447,3,2026-09-27,L4,late,L04,technician,manual,manual,,0,21.6,False,L0_manual
+WO00448,3,2026-09-26,L4,early,E04,technician,assisted,approved,,0,5.3,False,L2_human_approves
+WO00449,3,2026-09-23,L4,late,L05,technician,manual,manual,,0,18.3,False,L0_manual
+WO00450,3,2026-09-24,L4,night,N05,technician,manual,manual,,0,21.8,False,L0_manual
+WO00451,3,2026-09-27,L4,night,N05,technician,manual,manual,,0,19.5,False,L0_manual
+WO00452,3,2026-09-26,L4,early,E03,technician,assisted,approved,,0,5.7,False,L2_human_approves
+WO00453,3,2026-09-21,L4,early,E07,shift_lead,assisted,edited,,111,5.3,False,L2_human_approves
+WO00454,3,2026-09-25,L4,night,N04,technician,assisted,approved,,0,5.8,False,L2_human_approves
+WO00455,3,2026-09-23,L4,night,N02,technician,assisted,approved,,0,3.5,False,L2_human_approves
+WO00456,3,2026-09-25,L4,night,N03,technician,manual,manual,,0,17.6,False,L0_manual
+WO00457,3,2026-09-24,L4,early,E08,shift_lead,manual,manual,,0,20.4,False,L0_manual
+WO00458,3,2026-09-23,L4,night,N02,technician,manual,manual,,0,17.8,False,L0_manual
+WO00459,3,2026-09-21,L4,night,N08,shift_lead,manual,manual,,0,17.6,False,L0_manual
+WO00460,3,2026-09-23,L4,night,N03,technician,manual,manual,,0,15.9,False,L0_manual
+WO00461,3,2026-09-26,L4,early,E01,technician,assisted,approved,,0,4.6,False,L2_human_approves
+WO00462,3,2026-09-26,L4,late,L01,technician,assisted,edited,,88,7.2,False,L2_human_approves
+WO00463,4,2026-10-04,L1,night,N05,technician,manual,manual,,0,36.0,False,L0_manual
+WO00464,4,2026-09-30,L1,late,L07,shift_lead,assisted,approved,,0,8.9,False,L2_human_approves
+WO00465,4,2026-10-03,L1,late,L03,technician,assisted,edited,,277,11.5,False,L2_human_approves
+WO00466,4,2026-09-28,L1,night,N01,technician,assisted,approved,,0,4.5,False,L2_human_approves
+WO00467,4,2026-10-03,L1,late,L01,technician,assisted,approved,,0,3.4,False,L2_human_approves
+WO00468,4,2026-10-02,L1,night,N02,technician,assisted,edited,,298,4.1,False,L2_human_approves
+WO00469,4,2026-09-28,L1,late,L01,technician,assisted,approved,,0,16.2,False,L2_human_approves
+WO00470,4,2026-10-04,L1,early,E03,technician,assisted,edited,,67,7.7,False,L2_human_approves
+WO00471,4,2026-09-30,L1,early,E05,technician,assisted,approved,,0,5.8,False,L2_human_approves
+WO00472,4,2026-10-01,L1,early,E04,technician,assisted,approved,,0,6.2,False,L2_human_approves
+WO00473,4,2026-10-03,L1,late,L06,technician,assisted,edited,,309,8.8,False,L2_human_approves
+WO00474,4,2026-09-28,L1,early,E05,technician,manual,manual,,0,11.6,False,L0_manual
+WO00475,4,2026-10-01,L1,night,N07,shift_lead,assisted,rejected,duplicate of open WO,0,17.7,False,L2_human_approves
+WO00476,4,2026-10-04,L1,early,E03,technician,assisted,rejected,missing spare part,0,18.2,True,L1_human_decides
+WO00477,4,2026-09-29,L1,early,E01,technician,assisted,approved,,0,3.4,False,L2_human_approves
+WO00478,4,2026-09-29,L1,late,L02,technician,assisted,approved,,0,5.0,False,L2_human_approves
+WO00479,4,2026-09-30,L1,night,N08,shift_lead,manual,manual,,0,8.6,False,L0_manual
+WO00480,4,2026-10-01,L1,late,L04,technician,manual,manual,,0,19.4,True,L0_manual
+WO00481,4,2026-09-28,L1,early,E01,technician,assisted,approved,,0,6.8,False,L2_human_approves
+WO00482,4,2026-10-02,L1,late,L02,technician,manual,manual,,0,14.3,True,L0_manual
+WO00483,4,2026-09-30,L1,early,E06,technician,assisted,approved,,0,3.5,False,L2_human_approves
+WO00484,4,2026-10-01,L1,night,N06,technician,manual,manual,,0,13.9,False,L0_manual
+WO00485,4,2026-09-29,L1,early,E01,technician,assisted,rejected,cause not plausible,0,18.0,False,L2_human_approves
+WO00486,4,2026-09-30,L1,early,E08,shift_lead,assisted,rejected,cause not plausible,0,16.8,False,L2_human_approves
+WO00487,4,2026-10-02,L1,late,L01,technician,manual,manual,,0,15.2,False,L0_manual
+WO00488,4,2026-10-02,L1,night,N01,technician,manual,manual,,0,18.2,False,L0_manual
+WO00489,4,2026-10-01,L1,late,L06,technician,assisted,approved,,0,5.5,False,L2_human_approves
+WO00490,4,2026-10-04,L1,early,E07,shift_lead,assisted,approved,,0,4.5,True,L1_human_decides
+WO00491,4,2026-10-03,L1,late,L05,technician,assisted,approved,,0,8.7,False,L2_human_approves
+WO00492,4,2026-10-04,L1,late,L07,shift_lead,assisted,approved,,0,8.1,True,L1_human_decides
+WO00493,4,2026-10-01,L1,night,N04,technician,manual,manual,,0,20.8,True,L0_manual
+WO00494,4,2026-10-04,L1,early,E04,technician,assisted,rejected,cause not plausible,0,17.1,False,L2_human_approves
+WO00495,4,2026-09-28,L1,early,E04,technician,assisted,approved,,0,6.3,False,L2_human_approves
+WO00496,4,2026-10-04,L1,early,E03,technician,assisted,approved,,0,5.3,False,L2_human_approves
+WO00497,4,2026-10-03,L1,late,L07,shift_lead,assisted,edited,,274,6.5,False,L2_human_approves
+WO00498,4,2026-10-01,L1,late,L02,technician,assisted,edited,,94,6.3,False,L2_human_approves
+WO00499,4,2026-09-28,L2,late,L06,technician,assisted,approved,,0,6.6,False,L2_human_approves
+WO00500,4,2026-09-30,L2,late,L07,shift_lead,assisted,approved,,0,3.7,False,L2_human_approves
+WO00501,4,2026-10-01,L2,night,N06,technician,manual,manual,,0,10.1,False,L0_manual
+WO00502,4,2026-10-02,L2,night,N01,technician,assisted,rejected,missing spare part,0,22.5,False,L2_human_approves
+WO00503,4,2026-09-28,L2,night,N02,technician,manual,manual,,0,15.3,False,L0_manual
+WO00504,4,2026-10-02,L2,night,N08,shift_lead,manual,manual,,0,10.8,False,L0_manual
+WO00505,4,2026-09-28,L2,early,E03,technician,assisted,approved,,0,3.8,True,L1_human_decides
+WO00506,4,2026-10-03,L2,early,E01,technician,assisted,approved,,0,4.0,True,L1_human_decides
+WO00507,4,2026-10-01,L2,late,L05,technician,assisted,edited,,382,4.6,False,L2_human_approves
+WO00508,4,2026-10-04,L2,night,N05,technician,manual,manual,,0,14.0,False,L0_manual
+WO00509,4,2026-09-30,L2,night,N08,shift_lead,manual,manual,,0,27.5,False,L0_manual
+WO00510,4,2026-09-30,L2,late,L02,technician,assisted,edited,,23,4.7,False,L2_human_approves
+WO00511,4,2026-09-30,L2,late,L03,technician,assisted,edited,,48,8.2,False,L2_human_approves
+WO00512,4,2026-10-01,L2,night,N04,technician,manual,manual,,0,16.9,False,L0_manual
+WO00513,4,2026-10-03,L2,early,E03,technician,assisted,approved,,0,7.6,True,L1_human_decides
+WO00514,4,2026-09-29,L2,night,N07,shift_lead,assisted,approved,,0,3.8,False,L2_human_approves
+WO00515,4,2026-09-30,L2,night,N08,shift_lead,manual,manual,,0,14.3,False,L0_manual
+WO00516,4,2026-10-02,L2,late,L07,shift_lead,assisted,approved,,0,6.8,False,L2_human_approves
+WO00517,4,2026-09-30,L2,late,L01,technician,assisted,edited,,301,4.6,False,L2_human_approves
+WO00518,4,2026-09-30,L2,early,E07,shift_lead,assisted,edited,,125,6.9,False,L2_human_approves
+WO00519,4,2026-09-28,L2,night,N03,technician,manual,manual,,0,17.2,True,L0_manual
+WO00520,4,2026-10-04,L2,night,N07,shift_lead,manual,manual,,0,12.6,True,L0_manual
+WO00521,4,2026-10-04,L2,late,L01,technician,assisted,approved,,0,6.7,False,L2_human_approves
+WO00522,4,2026-10-02,L2,early,E04,technician,assisted,approved,,0,10.2,False,L2_human_approves
+WO00523,4,2026-09-30,L2,late,L01,technician,assisted,approved,,0,13.8,False,L2_human_approves
+WO00524,4,2026-10-04,L2,late,L07,shift_lead,assisted,approved,,0,4.0,True,L1_human_decides
+WO00525,4,2026-10-03,L2,night,N07,shift_lead,manual,manual,,0,26.0,False,L0_manual
+WO00526,4,2026-09-28,L2,late,L06,technician,assisted,edited,,305,5.8,False,L2_human_approves
+WO00527,4,2026-09-30,L2,early,E08,shift_lead,assisted,rejected,missing spare part,0,16.6,False,L2_human_approves
+WO00528,4,2026-10-01,L2,night,N07,shift_lead,manual,manual,,0,15.0,False,L0_manual
+WO00529,4,2026-09-28,L2,early,E03,technician,assisted,approved,,0,9.0,False,L2_human_approves
+WO00530,4,2026-09-29,L2,early,E08,shift_lead,assisted,edited,,191,6.3,False,L2_human_approves
+WO00531,4,2026-09-29,L2,night,N02,technician,assisted,approved,,0,6.1,False,L2_human_approves
+WO00532,4,2026-10-04,L2,late,L01,technician,manual,manual,,0,17.6,True,L0_manual
+WO00533,4,2026-10-04,L2,early,E03,technician,assisted,edited,,353,4.2,False,L2_human_approves
+WO00534,4,2026-09-29,L2,night,N03,technician,assisted,rejected,missing spare part,0,16.1,False,L2_human_approves
+WO00535,4,2026-10-01,L2,late,L03,technician,assisted,approved,,0,3.3,False,L2_human_approves
+WO00536,4,2026-10-01,L2,early,E01,technician,assisted,approved,,0,4.0,False,L2_human_approves
+WO00537,4,2026-10-02,L2,late,L05,technician,assisted,approved,,0,4.6,False,L2_human_approves
+WO00538,4,2026-10-03,L2,late,L04,technician,assisted,rejected,duplicate of open WO,0,20.8,False,L2_human_approves
+WO00539,4,2026-10-01,L3,night,N02,technician,manual,manual,,0,16.8,False,L0_manual
+WO00540,4,2026-09-30,L3,early,E08,shift_lead,assisted,edited,,373,6.1,False,L2_human_approves
+WO00541,4,2026-10-02,L3,night,N04,technician,manual,manual,,0,15.0,True,L0_manual
+WO00542,4,2026-10-02,L3,early,E02,technician,assisted,rejected,wrong machine/asset,0,19.6,False,L2_human_approves
+WO00543,4,2026-10-02,L3,early,E01,technician,assisted,rejected,wrong machine/asset,0,15.4,False,L2_human_approves
+WO00544,4,2026-10-04,L3,early,E08,shift_lead,assisted,edited,,51,3.8,False,L2_human_approves
+WO00545,4,2026-09-28,L3,night,N03,technician,manual,manual,,0,13.6,False,L0_manual
+WO00546,4,2026-09-28,L3,night,N04,technician,manual,manual,,0,25.0,False,L0_manual
+WO00547,4,2026-09-30,L3,early,E04,technician,assisted,rejected,wrong machine/asset,0,18.3,False,L2_human_approves
+WO00548,4,2026-10-01,L3,night,N05,technician,assisted,edited,,97,6.5,False,L2_human_approves
+WO00549,4,2026-10-02,L3,night,N06,technician,manual,manual,,0,23.0,False,L0_manual
+WO00550,4,2026-09-30,L3,night,N04,technician,assisted,edited,,234,4.9,False,L2_human_approves
+WO00551,4,2026-10-04,L3,early,E03,technician,assisted,rejected,wrong machine/asset,0,15.9,False,L2_human_approves
+WO00552,4,2026-09-30,L3,night,N04,technician,manual,manual,,0,11.0,False,L0_manual
+WO00553,4,2026-10-01,L3,late,L05,technician,assisted,edited,,178,16.3,False,L2_human_approves
+WO00554,4,2026-09-28,L3,late,L08,shift_lead,assisted,rejected,wrong machine/asset,0,20.3,True,L1_human_decides
+WO00555,4,2026-09-29,L3,night,N02,technician,assisted,edited,,133,4.8,False,L2_human_approves
+WO00556,4,2026-09-29,L3,night,N07,shift_lead,manual,manual,,0,17.9,False,L0_manual
+WO00557,4,2026-10-01,L3,early,E06,technician,assisted,approved,,0,2.5,False,L2_human_approves
+WO00558,4,2026-09-29,L3,early,E05,technician,assisted,edited,,88,6.3,False,L2_human_approves
+WO00559,4,2026-10-01,L3,night,N07,shift_lead,manual,manual,,0,31.3,False,L0_manual
+WO00560,4,2026-10-02,L3,early,E06,technician,assisted,edited,,57,5.2,False,L2_human_approves
+WO00561,4,2026-10-04,L3,night,N05,technician,assisted,rejected,language/terminology,0,17.3,False,L2_human_approves
+WO00562,4,2026-10-04,L3,night,N07,shift_lead,manual,manual,,0,17.6,False,L0_manual
+WO00563,4,2026-09-29,L3,night,N08,shift_lead,manual,manual,,0,12.0,True,L0_manual
+WO00564,4,2026-10-01,L3,early,E03,technician,assisted,approved,,0,10.9,False,L2_human_approves
+WO00565,4,2026-09-28,L3,night,N03,technician,assisted,rejected,duplicate of open WO,0,21.5,False,L2_human_approves
+WO00566,4,2026-10-02,L3,night,N04,technician,manual,manual,,0,14.5,False,L0_manual
+WO00567,4,2026-10-01,L3,night,N02,technician,manual,manual,,0,14.6,False,L0_manual
+WO00568,4,2026-10-01,L3,night,N06,technician,assisted,rejected,wrong machine/asset,0,16.3,False,L2_human_approves
+WO00569,4,2026-10-02,L3,night,N05,technician,assisted,edited,,264,5.0,False,L2_human_approves
+WO00570,4,2026-09-29,L3,night,N03,technician,manual,manual,,0,31.6,False,L0_manual
+WO00571,4,2026-10-04,L3,late,L01,technician,assisted,approved,,0,5.5,False,L2_human_approves
+WO00572,4,2026-09-30,L3,late,L05,technician,manual,manual,,0,8.4,False,L0_manual
+WO00573,4,2026-10-03,L3,late,L06,technician,assisted,rejected,duplicate of open WO,0,18.7,False,L2_human_approves
+WO00574,4,2026-10-01,L3,late,L06,technician,assisted,edited,,260,6.9,False,L2_human_approves
+WO00575,4,2026-10-04,L3,early,E08,shift_lead,assisted,rejected,wrong machine/asset,0,14.6,False,L2_human_approves
+WO00576,4,2026-10-03,L3,early,E06,technician,assisted,approved,,0,11.2,False,L2_human_approves
+WO00577,4,2026-09-28,L3,early,E01,technician,manual,manual,,0,20.5,True,L0_manual
+WO00578,4,2026-10-04,L4,early,E07,shift_lead,assisted,approved,,0,4.2,False,L2_human_approves
+WO00579,4,2026-09-29,L4,night,N02,technician,manual,manual,,0,20.1,False,L0_manual
+WO00580,4,2026-09-28,L4,night,N08,shift_lead,manual,manual,,0,21.6,False,L0_manual
+WO00581,4,2026-09-28,L4,late,L02,technician,assisted,approved,,0,9.0,False,L2_human_approves
+WO00582,4,2026-10-04,L4,early,E06,technician,assisted,approved,,0,7.8,False,L2_human_approves
+WO00583,4,2026-09-30,L4,night,N06,technician,manual,manual,,0,15.3,False,L0_manual
+WO00584,4,2026-10-04,L4,early,E08,shift_lead,assisted,approved,,0,5.9,False,L2_human_approves
+WO00585,4,2026-10-04,L4,late,L04,technician,manual,manual,,0,14.9,False,L0_manual
+WO00586,4,2026-09-30,L4,late,L07,shift_lead,assisted,approved,,0,4.8,False,L2_human_approves
+WO00587,4,2026-10-04,L4,early,E03,technician,assisted,edited,,147,3.7,False,L2_human_approves
+WO00588,4,2026-10-03,L4,early,E04,technician,assisted,approved,,0,7.3,False,L2_human_approves
+WO00589,4,2026-09-28,L4,early,E08,shift_lead,manual,manual,,0,31.0,False,L0_manual
+WO00590,4,2026-09-29,L4,night,N05,technician,manual,manual,,0,24.6,False,L0_manual
+WO00591,4,2026-09-30,L4,early,E06,technician,assisted,approved,,0,6.2,False,L2_human_approves
+WO00592,4,2026-09-30,L4,early,E07,shift_lead,assisted,approved,,0,4.0,False,L2_human_approves
+WO00593,4,2026-10-02,L4,night,N06,technician,manual,manual,,0,13.8,False,L0_manual
+WO00594,4,2026-09-29,L4,late,L03,technician,manual,manual,,0,44.4,True,L0_manual
+WO00595,4,2026-09-28,L4,late,L08,shift_lead,manual,manual,,0,12.1,True,L0_manual
+WO00596,4,2026-10-03,L4,late,L08,shift_lead,assisted,approved,,0,6.8,True,L1_human_decides
+WO00597,4,2026-10-02,L4,night,N08,shift_lead,manual,manual,,0,11.2,False,L0_manual
+WO00598,4,2026-09-28,L4,night,N01,technician,manual,manual,,0,18.2,False,L0_manual
+WO00599,4,2026-10-01,L4,night,N04,technician,assisted,approved,,0,7.4,True,L1_human_decides
+WO00600,4,2026-09-30,L4,late,L07,shift_lead,assisted,approved,,0,3.9,False,L2_human_approves
+WO00601,4,2026-09-30,L4,night,N02,technician,manual,manual,,0,16.3,False,L0_manual
+WO00602,4,2026-09-30,L4,late,L01,technician,assisted,edited,,127,6.3,False,L2_human_approves
+WO00603,4,2026-09-29,L4,late,L02,technician,manual,manual,,0,11.5,False,L0_manual
+WO00604,4,2026-10-01,L4,early,E03,technician,assisted,rejected,duplicate of open WO,0,15.8,False,L2_human_approves
+WO00605,4,2026-09-29,L4,late,L06,technician,assisted,approved,,0,6.0,False,L2_human_approves
+WO00606,4,2026-10-02,L4,early,E02,technician,manual,manual,,0,12.5,False,L0_manual
+WO00607,4,2026-10-04,L4,early,E04,technician,assisted,approved,,0,3.6,False,L2_human_approves
+WO00608,4,2026-09-30,L4,early,E07,shift_lead,assisted,approved,,0,4.6,False,L2_human_approves
+WO00609,4,2026-10-03,L4,early,E05,technician,manual,manual,,0,18.8,False,L0_manual
+WO00610,4,2026-09-28,L4,night,N08,shift_lead,assisted,edited,,352,6.4,False,L2_human_approves
+WO00611,4,2026-09-30,L4,early,E04,technician,assisted,approved,,0,4.8,False,L2_human_approves
+WO00612,4,2026-09-28,L4,night,N07,shift_lead,manual,manual,,0,20.0,False,L0_manual
+WO00613,4,2026-10-02,L4,early,E04,technician,assisted,approved,,0,5.3,False,L2_human_approves
+WO00614,4,2026-09-28,L4,early,E06,technician,assisted,approved,,0,5.0,False,L2_human_approves
+WO00615,5,2026-10-06,L1,night,N01,technician,assisted,rejected,missing spare part,0,18.1,False,L2_human_approves
+WO00616,5,2026-10-07,L1,night,N07,shift_lead,assisted,approved,,0,6.0,False,L2_human_approves
+WO00617,5,2026-10-05,L1,night,N06,technician,manual,manual,,0,11.7,False,L0_manual
+WO00618,5,2026-10-05,L1,late,L05,technician,assisted,approved,,0,6.0,False,L2_human_approves
+WO00619,5,2026-10-05,L1,early,E04,technician,manual,manual,,0,16.7,False,L0_manual
+WO00620,5,2026-10-07,L1,late,L05,technician,assisted,approved,,0,4.4,False,L2_human_approves
+WO00621,5,2026-10-11,L1,early,E01,technician,assisted,rejected,missing spare part,0,21.6,False,L2_human_approves
+WO00622,5,2026-10-06,L1,late,L03,technician,assisted,edited,,392,4.8,False,L2_human_approves
+WO00623,5,2026-10-05,L1,late,L01,technician,assisted,rejected,duplicate of open WO,0,17.8,True,L1_human_decides
+WO00624,5,2026-10-06,L1,early,E07,shift_lead,assisted,edited,,224,4.2,True,L1_human_decides
+WO00625,5,2026-10-06,L1,early,E05,technician,assisted,rejected,cause not plausible,0,15.5,False,L2_human_approves
+WO00626,5,2026-10-11,L1,late,L05,technician,assisted,approved,,0,5.8,False,L2_human_approves
+WO00627,5,2026-10-06,L1,late,L07,shift_lead,assisted,edited,,116,10.8,False,L2_human_approves
+WO00628,5,2026-10-11,L1,early,E08,shift_lead,assisted,edited,,86,2.7,False,L2_human_approves
+WO00629,5,2026-10-08,L1,night,N01,technician,manual,manual,,0,12.5,False,L0_manual
+WO00630,5,2026-10-06,L1,late,L03,technician,assisted,edited,,236,5.6,False,L2_human_approves
+WO00631,5,2026-10-11,L1,night,N01,technician,assisted,approved,,0,7.3,False,L2_human_approves
+WO00632,5,2026-10-08,L1,early,E04,technician,manual,manual,,0,23.6,False,L0_manual
+WO00633,5,2026-10-05,L1,early,E04,technician,assisted,edited,,205,7.0,False,L2_human_approves
+WO00634,5,2026-10-06,L1,early,E05,technician,assisted,rejected,duplicate of open WO,0,16.3,False,L2_human_approves
+WO00635,5,2026-10-11,L1,early,E08,shift_lead,assisted,approved,,0,13.5,False,L2_human_approves
+WO00636,5,2026-10-11,L1,late,L01,technician,assisted,approved,,0,6.8,False,L2_human_approves
+WO00637,5,2026-10-06,L1,early,E03,technician,assisted,approved,,0,5.9,True,L1_human_decides
+WO00638,5,2026-10-10,L1,late,L02,technician,manual,manual,,0,21.2,True,L0_manual
+WO00639,5,2026-10-05,L1,night,N02,technician,manual,manual,,0,12.6,False,L0_manual
+WO00640,5,2026-10-07,L1,early,E07,shift_lead,assisted,rejected,missing spare part,0,15.5,True,L1_human_decides
+WO00641,5,2026-10-06,L1,late,L05,technician,assisted,approved,,0,4.1,False,L2_human_approves
+WO00642,5,2026-10-06,L1,night,N05,technician,manual,manual,,0,19.0,False,L0_manual
+WO00643,5,2026-10-07,L1,early,E07,shift_lead,manual,manual,,0,13.3,False,L0_manual
+WO00644,5,2026-10-06,L1,night,N07,shift_lead,manual,manual,,0,27.2,False,L0_manual
+WO00645,5,2026-10-11,L1,early,E08,shift_lead,assisted,approved,,0,5.7,False,L2_human_approves
+WO00646,5,2026-10-05,L1,late,L04,technician,assisted,approved,,0,2.8,False,L2_human_approves
+WO00647,5,2026-10-07,L1,night,N02,technician,manual,manual,,0,18.0,True,L0_manual
+WO00648,5,2026-10-07,L1,late,L06,technician,assisted,edited,,244,5.1,True,L1_human_decides
+WO00649,5,2026-10-11,L1,night,N02,technician,manual,manual,,0,14.0,True,L0_manual
+WO00650,5,2026-10-05,L1,late,L05,technician,assisted,approved,,0,6.4,True,L1_human_decides
+WO00651,5,2026-10-11,L1,night,N07,shift_lead,manual,manual,,0,15.8,False,L0_manual
+WO00652,5,2026-10-09,L1,night,N05,technician,assisted,approved,,0,8.3,False,L2_human_approves
+WO00653,5,2026-10-09,L1,early,E01,technician,assisted,approved,,0,7.2,False,L2_human_approves
+WO00654,5,2026-10-08,L1,early,E06,technician,assisted,approved,,0,4.6,False,L2_human_approves
+WO00655,5,2026-10-05,L1,night,N06,technician,manual,manual,,0,15.9,False,L0_manual
+WO00656,5,2026-10-05,L2,night,N01,technician,manual,manual,,0,17.8,False,L0_manual
+WO00657,5,2026-10-06,L2,early,E08,shift_lead,assisted,rejected,missing spare part,0,14.8,False,L2_human_approves
+WO00658,5,2026-10-05,L2,late,L05,technician,assisted,approved,,0,5.1,False,L2_human_approves
+WO00659,5,2026-10-05,L2,night,N08,shift_lead,manual,manual,,0,23.2,False,L0_manual
+WO00660,5,2026-10-09,L2,early,E02,technician,manual,manual,,0,12.7,False,L0_manual
+WO00661,5,2026-10-11,L2,late,L01,technician,manual,manual,,0,27.8,False,L0_manual
+WO00662,5,2026-10-06,L2,late,L08,shift_lead,manual,manual,,0,7.1,False,L0_manual
+WO00663,5,2026-10-08,L2,early,E07,shift_lead,assisted,approved,,0,6.5,False,L2_human_approves
+WO00664,5,2026-10-06,L2,late,L02,technician,assisted,edited,,40,13.4,False,L2_human_approves
+WO00665,5,2026-10-07,L2,late,L03,technician,assisted,approved,,0,5.1,False,L2_human_approves
+WO00666,5,2026-10-05,L2,late,L05,technician,assisted,rejected,cause not plausible,0,16.7,False,L2_human_approves
+WO00667,5,2026-10-06,L2,early,E01,technician,assisted,rejected,cause not plausible,0,18.4,False,L2_human_approves
+WO00668,5,2026-10-09,L2,night,N08,shift_lead,manual,manual,,0,10.6,False,L0_manual
+WO00669,5,2026-10-09,L2,late,L03,technician,manual,manual,,0,19.4,False,L0_manual
+WO00670,5,2026-10-07,L2,early,E01,technician,assisted,approved,,0,5.7,False,L2_human_approves
+WO00671,5,2026-10-10,L2,early,E07,shift_lead,assisted,approved,,0,7.3,False,L2_human_approves
+WO00672,5,2026-10-10,L2,early,E04,technician,assisted,edited,,225,6.0,False,L2_human_approves
+WO00673,5,2026-10-11,L2,early,E07,shift_lead,assisted,approved,,0,3.8,False,L2_human_approves
+WO00674,5,2026-10-05,L2,night,N05,technician,manual,manual,,0,14.1,True,L0_manual
+WO00675,5,2026-10-09,L2,night,N04,technician,manual,manual,,0,9.3,False,L0_manual
+WO00676,5,2026-10-11,L2,night,N03,technician,manual,manual,,0,19.4,False,L0_manual
+WO00677,5,2026-10-05,L2,late,L02,technician,assisted,edited,,282,4.3,False,L2_human_approves
+WO00678,5,2026-10-08,L2,early,E08,shift_lead,assisted,rejected,cause not plausible,0,17.0,False,L2_human_approves
+WO00679,5,2026-10-07,L2,early,E02,technician,assisted,edited,,213,6.1,False,L2_human_approves
+WO00680,5,2026-10-08,L2,late,L05,technician,assisted,approved,,0,4.9,False,L2_human_approves
+WO00681,5,2026-10-06,L2,early,E05,technician,assisted,approved,,0,3.6,False,L2_human_approves
+WO00682,5,2026-10-07,L2,late,L06,technician,assisted,edited,,305,5.2,True,L1_human_decides
+WO00683,5,2026-10-07,L2,late,L07,shift_lead,assisted,edited,,345,6.2,False,L2_human_approves
+WO00684,5,2026-10-06,L2,night,N04,technician,manual,manual,,0,17.3,False,L0_manual
+WO00685,5,2026-10-11,L2,early,E05,technician,manual,manual,,0,19.6,False,L0_manual
+WO00686,5,2026-10-10,L2,early,E04,technician,assisted,approved,,0,4.1,False,L2_human_approves
+WO00687,5,2026-10-06,L2,late,L04,technician,assisted,approved,,0,3.0,False,L2_human_approves
+WO00688,5,2026-10-05,L2,late,L01,technician,assisted,approved,,0,3.9,False,L2_human_approves
+WO00689,5,2026-10-09,L2,late,L07,shift_lead,assisted,edited,,299,4.8,False,L2_human_approves
+WO00690,5,2026-10-05,L3,early,E04,technician,assisted,edited,,341,5.7,False,L2_human_approves
+WO00691,5,2026-10-11,L3,night,N06,technician,manual,manual,,0,22.0,False,L0_manual
+WO00692,5,2026-10-10,L3,early,E03,technician,assisted,rejected,wrong machine/asset,0,17.9,False,L2_human_approves
+WO00693,5,2026-10-08,L3,night,N05,technician,assisted,rejected,wrong machine/asset,0,16.5,False,L2_human_approves
+WO00694,5,2026-10-05,L3,late,L05,technician,assisted,approved,,0,7.4,False,L2_human_approves
+WO00695,5,2026-10-09,L3,early,E03,technician,assisted,rejected,wrong machine/asset,0,17.9,False,L2_human_approves
+WO00696,5,2026-10-05,L3,night,N01,technician,manual,manual,,0,13.7,False,L0_manual
+WO00697,5,2026-10-11,L3,late,L07,shift_lead,assisted,rejected,wrong machine/asset,0,18.7,False,L2_human_approves
+WO00698,5,2026-10-06,L3,night,N04,technician,assisted,approved,,0,4.5,False,L2_human_approves
+WO00699,5,2026-10-09,L3,late,L02,technician,manual,manual,,0,14.1,False,L0_manual
+WO00700,5,2026-10-09,L3,late,L05,technician,assisted,approved,,0,5.2,False,L2_human_approves
+WO00701,5,2026-10-05,L3,early,E01,technician,assisted,rejected,wrong machine/asset,0,17.5,False,L2_human_approves
+WO00702,5,2026-10-09,L3,early,E01,technician,manual,manual,,0,9.6,True,L0_manual
+WO00703,5,2026-10-10,L3,early,E02,technician,assisted,rejected,wrong machine/asset,0,15.0,False,L2_human_approves
+WO00704,5,2026-10-05,L3,early,E07,shift_lead,assisted,rejected,wrong machine/asset,0,17.0,False,L2_human_approves
+WO00705,5,2026-10-10,L3,night,N06,technician,manual,manual,,0,12.0,False,L0_manual
+WO00706,5,2026-10-08,L3,night,N02,technician,manual,manual,,0,14.2,True,L0_manual
+WO00707,5,2026-10-07,L3,early,E07,shift_lead,assisted,edited,,95,3.5,False,L2_human_approves
+WO00708,5,2026-10-06,L3,night,N08,shift_lead,assisted,edited,,280,7.6,False,L2_human_approves
+WO00709,5,2026-10-09,L3,late,L04,technician,assisted,rejected,wrong machine/asset,0,15.6,True,L1_human_decides
+WO00710,5,2026-10-07,L3,early,E08,shift_lead,assisted,rejected,wrong machine/asset,0,19.1,False,L2_human_approves
+WO00711,5,2026-10-07,L3,early,E05,technician,assisted,edited,,61,10.3,False,L2_human_approves
+WO00712,5,2026-10-08,L3,late,L02,technician,assisted,edited,,48,3.4,False,L2_human_approves
+WO00713,5,2026-10-07,L3,late,L04,technician,assisted,rejected,wrong machine/asset,0,16.9,False,L2_human_approves
+WO00714,5,2026-10-09,L3,early,E06,technician,manual,manual,,0,17.9,False,L0_manual
+WO00715,5,2026-10-08,L3,night,N05,technician,manual,manual,,0,17.4,False,L0_manual
+WO00716,5,2026-10-05,L3,night,N07,shift_lead,manual,manual,,0,9.3,False,L0_manual
+WO00717,5,2026-10-10,L3,night,N07,shift_lead,assisted,approved,,0,6.5,False,L2_human_approves
+WO00718,5,2026-10-11,L3,early,E01,technician,assisted,approved,,0,7.5,False,L2_human_approves
+WO00719,5,2026-10-08,L3,night,N02,technician,manual,manual,,0,17.9,False,L0_manual
+WO00720,5,2026-10-07,L3,late,L02,technician,manual,manual,,0,20.6,False,L0_manual
+WO00721,5,2026-10-06,L3,night,N04,technician,assisted,rejected,wrong machine/asset,0,24.6,False,L2_human_approves
+WO00722,5,2026-10-06,L3,early,E06,technician,assisted,approved,,0,3.2,False,L2_human_approves
+WO00723,5,2026-10-09,L3,night,N06,technician,assisted,edited,,380,8.7,False,L2_human_approves
+WO00724,5,2026-10-07,L4,night,N08,shift_lead,assisted,approved,,0,6.4,False,L2_human_approves
+WO00725,5,2026-10-05,L4,early,E01,technician,assisted,approved,,0,8.7,False,L2_human_approves
+WO00726,5,2026-10-06,L4,late,L01,technician,manual,manual,,0,21.1,False,L0_manual
+WO00727,5,2026-10-11,L4,late,L06,technician,manual,manual,,0,29.3,False,L0_manual
+WO00728,5,2026-10-07,L4,late,L07,shift_lead,assisted,rejected,cause not plausible,0,18.0,True,L1_human_decides
+WO00729,5,2026-10-07,L4,late,L06,technician,assisted,edited,,64,7.7,False,L2_human_approves
+WO00730,5,2026-10-11,L4,late,L02,technician,assisted,edited,,392,5.4,False,L2_human_approves
+WO00731,5,2026-10-09,L4,late,L06,technician,manual,manual,,0,22.9,False,L0_manual
+WO00732,5,2026-10-08,L4,late,L05,technician,assisted,approved,,0,4.6,False,L2_human_approves
+WO00733,5,2026-10-10,L4,early,E08,shift_lead,assisted,approved,,0,5.8,False,L2_human_approves
+WO00734,5,2026-10-05,L4,early,E06,technician,assisted,approved,,0,4.6,True,L1_human_decides
+WO00735,5,2026-10-09,L4,night,N01,technician,manual,manual,,0,26.4,False,L0_manual
+WO00736,5,2026-10-06,L4,late,L06,technician,assisted,approved,,0,3.5,False,L2_human_approves
+WO00737,5,2026-10-07,L4,late,L01,technician,assisted,edited,,154,3.2,False,L2_human_approves
+WO00738,5,2026-10-11,L4,early,E03,technician,assisted,approved,,0,3.7,False,L2_human_approves
+WO00739,5,2026-10-11,L4,night,N06,technician,manual,manual,,0,15.8,False,L0_manual
+WO00740,5,2026-10-05,L4,late,L02,technician,manual,manual,,0,23.2,False,L0_manual
+WO00741,5,2026-10-05,L4,night,N05,technician,manual,manual,,0,28.2,False,L0_manual
+WO00742,5,2026-10-09,L4,night,N04,technician,manual,manual,,0,16.7,False,L0_manual
+WO00743,5,2026-10-10,L4,late,L03,technician,manual,manual,,0,6.4,False,L0_manual
+WO00744,5,2026-10-07,L4,night,N01,technician,manual,manual,,0,17.7,False,L0_manual
+WO00745,5,2026-10-05,L4,early,E07,shift_lead,assisted,approved,,0,8.2,False,L2_human_approves
+WO00746,5,2026-10-07,L4,early,E01,technician,assisted,approved,,0,9.7,False,L2_human_approves
+WO00747,5,2026-10-11,L4,early,E04,technician,assisted,approved,,0,6.2,False,L2_human_approves
+WO00748,5,2026-10-07,L4,early,E03,technician,assisted,edited,,26,4.1,True,L1_human_decides
+WO00749,5,2026-10-11,L4,early,E07,shift_lead,assisted,approved,,0,5.4,False,L2_human_approves
+WO00750,5,2026-10-07,L4,night,N07,shift_lead,assisted,edited,,318,9.4,False,L2_human_approves
+WO00751,5,2026-10-11,L4,late,L06,technician,assisted,edited,,125,8.6,False,L2_human_approves
+WO00752,5,2026-10-07,L4,night,N04,technician,manual,manual,,0,8.9,False,L0_manual
+WO00753,5,2026-10-05,L4,late,L08,shift_lead,assisted,approved,,0,7.4,False,L2_human_approves
+WO00754,5,2026-10-09,L4,late,L05,technician,assisted,approved,,0,8.0,True,L1_human_decides
+WO00755,5,2026-10-08,L4,late,L05,technician,manual,manual,,0,9.7,False,L0_manual
+WO00756,5,2026-10-06,L4,night,N01,technician,manual,manual,,0,17.2,False,L0_manual
+WO00757,5,2026-10-09,L4,early,E08,shift_lead,assisted,edited,,369,5.5,False,L2_human_approves
+WO00758,5,2026-10-06,L4,night,N04,technician,manual,manual,,0,23.4,False,L0_manual
+WO00759,5,2026-10-07,L4,early,E07,shift_lead,assisted,approved,,0,5.8,False,L2_human_approves
+WO00760,5,2026-10-06,L4,late,L01,technician,assisted,approved,,0,8.9,False,L2_human_approves
+WO00761,5,2026-10-05,L4,early,E02,technician,assisted,approved,,0,4.0,False,L2_human_approves
+WO00762,5,2026-10-11,L4,early,E01,technician,assisted,rejected,cause not plausible,0,17.9,False,L2_human_approves
+WO00763,6,2026-10-17,L1,early,E08,shift_lead,manual,manual,,0,20.0,False,L0_manual
+WO00764,6,2026-10-14,L1,late,L01,technician,manual,manual,,0,33.8,False,L0_manual
+WO00765,6,2026-10-17,L1,late,L07,shift_lead,assisted,edited,,251,3.8,True,L1_human_decides
+WO00766,6,2026-10-15,L1,early,E05,technician,assisted,approved,,0,4.9,False,L2_human_approves
+WO00767,6,2026-10-13,L1,night,N05,technician,manual,manual,,0,26.9,True,L0_manual
+WO00768,6,2026-10-16,L1,early,E02,technician,assisted,rejected,missing spare part,0,18.0,False,L2_human_approves
+WO00769,6,2026-10-15,L1,late,L04,technician,assisted,approved,,0,12.4,False,L2_human_approves
+WO00770,6,2026-10-16,L1,night,N02,technician,assisted,approved,,0,5.1,False,L2_human_approves
+WO00771,6,2026-10-18,L1,late,L05,technician,assisted,approved,,0,5.8,False,L2_human_approves
+WO00772,6,2026-10-15,L1,late,L08,shift_lead,assisted,approved,,0,5.3,True,L1_human_decides
+WO00773,6,2026-10-15,L1,night,N03,technician,assisted,edited,,174,5.4,False,L2_human_approves
+WO00774,6,2026-10-12,L1,early,E07,shift_lead,assisted,approved,,0,4.7,False,L2_human_approves
+WO00775,6,2026-10-16,L1,night,N02,technician,assisted,approved,,0,5.7,False,L2_human_approves
+WO00776,6,2026-10-14,L1,early,E05,technician,assisted,approved,,0,5.2,True,L1_human_decides
+WO00777,6,2026-10-18,L1,late,L03,technician,assisted,rejected,duplicate of open WO,0,15.9,False,L2_human_approves
+WO00778,6,2026-10-18,L1,early,E01,technician,assisted,approved,,0,8.6,False,L2_human_approves
+WO00779,6,2026-10-12,L1,early,E07,shift_lead,assisted,approved,,0,6.8,False,L2_human_approves
+WO00780,6,2026-10-14,L1,night,N01,technician,manual,manual,,0,28.0,False,L0_manual
+WO00781,6,2026-10-14,L1,early,E05,technician,manual,manual,,0,18.1,False,L0_manual
+WO00782,6,2026-10-12,L1,late,L08,shift_lead,assisted,approved,,0,3.4,False,L2_human_approves
+WO00783,6,2026-10-14,L1,early,E03,technician,assisted,approved,,0,11.9,False,L2_human_approves
+WO00784,6,2026-10-12,L1,early,E08,shift_lead,assisted,rejected,duplicate of open WO,0,17.4,False,L2_human_approves
+WO00785,6,2026-10-12,L1,late,L04,technician,assisted,approved,,0,5.2,False,L2_human_approves
+WO00786,6,2026-10-16,L1,early,E02,technician,assisted,edited,,327,8.3,False,L2_human_approves
+WO00787,6,2026-10-16,L1,early,E03,technician,assisted,rejected,cause not plausible,0,15.6,False,L2_human_approves
+WO00788,6,2026-10-17,L1,night,N02,technician,manual,manual,,0,11.7,False,L0_manual
+WO00789,6,2026-10-13,L1,night,N04,technician,manual,manual,,0,17.3,False,L0_manual
+WO00790,6,2026-10-13,L1,night,N03,technician,manual,manual,,0,20.8,False,L0_manual
+WO00791,6,2026-10-15,L1,late,L05,technician,assisted,approved,,0,6.2,False,L2_human_approves
+WO00792,6,2026-10-18,L1,night,N05,technician,manual,manual,,0,18.5,False,L0_manual
+WO00793,6,2026-10-18,L1,early,E06,technician,assisted,approved,,0,6.2,False,L2_human_approves
+WO00794,6,2026-10-15,L1,night,N03,technician,assisted,edited,,364,4.3,False,L2_human_approves
+WO00795,6,2026-10-18,L1,late,L08,shift_lead,assisted,approved,,0,6.7,False,L2_human_approves
+WO00796,6,2026-10-18,L1,early,E02,technician,assisted,approved,,0,9.8,False,L2_human_approves
+WO00797,6,2026-10-16,L1,late,L08,shift_lead,assisted,approved,,0,7.3,False,L2_human_approves
+WO00798,6,2026-10-13,L1,night,N03,technician,assisted,edited,,381,4.6,False,L2_human_approves
+WO00799,6,2026-10-16,L1,night,N07,shift_lead,manual,manual,,0,37.4,False,L0_manual
+WO00800,6,2026-10-14,L1,late,L06,technician,assisted,approved,,0,3.8,False,L2_human_approves
+WO00801,6,2026-10-17,L1,night,N04,technician,manual,manual,,0,17.4,False,L0_manual
+WO00802,6,2026-10-12,L1,early,E01,technician,assisted,edited,,236,4.4,True,L1_human_decides
+WO00803,6,2026-10-15,L2,night,N03,technician,manual,manual,,0,16.1,False,L0_manual
+WO00804,6,2026-10-18,L2,late,L05,technician,assisted,approved,,0,4.8,False,L2_human_approves
+WO00805,6,2026-10-18,L2,late,L05,technician,assisted,edited,,53,5.7,True,L1_human_decides
+WO00806,6,2026-10-17,L2,late,L06,technician,manual,manual,,0,20.9,False,L0_manual
+WO00807,6,2026-10-14,L2,early,E01,technician,assisted,edited,,321,6.9,False,L2_human_approves
+WO00808,6,2026-10-12,L2,early,E03,technician,assisted,edited,,339,7.0,False,L2_human_approves
+WO00809,6,2026-10-13,L2,early,E08,shift_lead,assisted,approved,,0,5.2,False,L2_human_approves
+WO00810,6,2026-10-12,L2,late,L06,technician,assisted,edited,,66,4.9,False,L2_human_approves
+WO00811,6,2026-10-14,L2,early,E05,technician,assisted,approved,,0,5.2,False,L2_human_approves
+WO00812,6,2026-10-15,L2,late,L06,technician,manual,manual,,0,16.1,False,L0_manual
+WO00813,6,2026-10-15,L2,early,E06,technician,assisted,approved,,0,4.6,True,L1_human_decides
+WO00814,6,2026-10-13,L2,early,E05,technician,assisted,approved,,0,7.4,False,L2_human_approves
+WO00815,6,2026-10-14,L2,late,L08,shift_lead,manual,manual,,0,21.9,False,L0_manual
+WO00816,6,2026-10-17,L2,late,L01,technician,assisted,approved,,0,7.7,False,L2_human_approves
+WO00817,6,2026-10-16,L2,night,N02,technician,assisted,approved,,0,3.9,False,L2_human_approves
+WO00818,6,2026-10-14,L2,late,L08,shift_lead,assisted,edited,,227,6.1,False,L2_human_approves
+WO00819,6,2026-10-16,L2,late,L03,technician,assisted,approved,,0,4.9,False,L2_human_approves
+WO00820,6,2026-10-16,L2,night,N05,technician,manual,manual,,0,24.6,False,L0_manual
+WO00821,6,2026-10-16,L2,night,N01,technician,manual,manual,,0,10.3,False,L0_manual
+WO00822,6,2026-10-15,L2,night,N07,shift_lead,assisted,approved,,0,7.3,False,L2_human_approves
+WO00823,6,2026-10-13,L2,early,E06,technician,assisted,edited,,319,3.6,False,L2_human_approves
+WO00824,6,2026-10-18,L2,early,E07,shift_lead,assisted,approved,,0,5.7,True,L1_human_decides
+WO00825,6,2026-10-17,L2,night,N03,technician,manual,manual,,0,15.2,False,L0_manual
+WO00826,6,2026-10-15,L2,night,N05,technician,manual,manual,,0,19.1,False,L0_manual
+WO00827,6,2026-10-13,L2,early,E01,technician,assisted,edited,,333,7.8,False,L2_human_approves
+WO00828,6,2026-10-12,L2,early,E04,technician,assisted,approved,,0,8.0,True,L1_human_decides
+WO00829,6,2026-10-13,L2,late,L04,technician,assisted,rejected,cause not plausible,0,20.1,False,L2_human_approves
+WO00830,6,2026-10-18,L2,night,N01,technician,manual,manual,,0,22.9,False,L0_manual
+WO00831,6,2026-10-15,L2,early,E02,technician,assisted,rejected,duplicate of open WO,0,14.2,False,L2_human_approves
+WO00832,6,2026-10-15,L2,late,L04,technician,assisted,edited,,121,7.1,True,L1_human_decides
+WO00833,6,2026-10-12,L2,late,L07,shift_lead,manual,manual,,0,20.2,False,L0_manual
+WO00834,6,2026-10-12,L2,early,E05,technician,assisted,edited,,309,11.2,False,L2_human_approves
+WO00835,6,2026-10-17,L2,late,L05,technician,assisted,approved,,0,6.4,False,L2_human_approves
+WO00836,6,2026-10-14,L2,late,L05,technician,assisted,approved,,0,6.9,False,L2_human_approves
+WO00837,6,2026-10-17,L2,late,L08,shift_lead,assisted,approved,,0,2.9,False,L2_human_approves
+WO00838,6,2026-10-18,L2,late,L03,technician,assisted,approved,,0,4.2,False,L2_human_approves
+WO00839,6,2026-10-14,L2,night,N06,technician,manual,manual,,0,18.5,False,L0_manual
+WO00840,6,2026-10-18,L2,early,E02,technician,assisted,edited,,164,4.0,False,L2_human_approves
+WO00841,6,2026-10-13,L2,early,E06,technician,assisted,approved,,0,5.1,False,L2_human_approves
+WO00842,6,2026-10-18,L2,night,N06,technician,assisted,edited,,132,4.5,False,L2_human_approves
+WO00843,6,2026-10-12,L2,late,L02,technician,assisted,edited,,40,4.4,False,L2_human_approves
+WO00844,6,2026-10-16,L2,night,N06,technician,manual,manual,,0,17.8,False,L0_manual
+WO00845,6,2026-10-17,L3,night,N05,technician,manual,manual,,0,13.7,False,L0_manual
+WO00846,6,2026-10-18,L3,late,L01,technician,assisted,edited,,165,6.5,False,L2_human_approves
+WO00847,6,2026-10-16,L3,night,N01,technician,manual,manual,,0,36.5,True,L0_manual
+WO00848,6,2026-10-14,L3,night,N07,shift_lead,manual,manual,,0,16.8,False,L0_manual
+WO00849,6,2026-10-14,L3,night,N04,technician,manual,manual,,0,13.2,False,L0_manual
+WO00850,6,2026-10-13,L3,early,E05,technician,assisted,rejected,wrong machine/asset,0,15.7,False,L2_human_approves
+WO00851,6,2026-10-13,L3,night,N03,technician,assisted,rejected,cause not plausible,0,16.6,False,L2_human_approves
+WO00852,6,2026-10-17,L3,early,E07,shift_lead,assisted,edited,,314,3.4,False,L2_human_approves
+WO00853,6,2026-10-14,L3,early,E02,technician,assisted,edited,,131,9.4,False,L2_human_approves
+WO00854,6,2026-10-18,L3,night,N06,technician,assisted,edited,,132,7.9,False,L2_human_approves
+WO00855,6,2026-10-15,L3,late,L08,shift_lead,assisted,approved,,0,4.9,False,L2_human_approves
+WO00856,6,2026-10-18,L3,early,E02,technician,assisted,approved,,0,7.0,False,L2_human_approves
+WO00857,6,2026-10-14,L3,night,N05,technician,manual,manual,,0,8.8,False,L0_manual
+WO00858,6,2026-10-16,L3,early,E05,technician,assisted,approved,,0,5.3,False,L2_human_approves
+WO00859,6,2026-10-16,L3,early,E05,technician,assisted,edited,,171,7.1,False,L2_human_approves
+WO00860,6,2026-10-17,L3,late,L01,technician,assisted,approved,,0,5.0,False,L2_human_approves
+WO00861,6,2026-10-17,L3,early,E04,technician,assisted,rejected,wrong machine/asset,0,27.0,False,L2_human_approves
+WO00862,6,2026-10-18,L3,night,N04,technician,assisted,rejected,wrong machine/asset,0,21.9,True,L1_human_decides
+WO00863,6,2026-10-13,L3,late,L02,technician,assisted,rejected,wrong machine/asset,0,15.7,False,L2_human_approves
+WO00864,6,2026-10-16,L3,late,L08,shift_lead,assisted,edited,,215,3.1,False,L2_human_approves
+WO00865,6,2026-10-12,L3,early,E08,shift_lead,assisted,rejected,wrong machine/asset,0,15.6,False,L2_human_approves
+WO00866,6,2026-10-13,L3,early,E06,technician,assisted,rejected,wrong machine/asset,0,14.3,False,L2_human_approves
+WO00867,6,2026-10-13,L3,early,E06,technician,manual,manual,,0,14.1,False,L0_manual
+WO00868,6,2026-10-17,L3,early,E04,technician,manual,manual,,0,14.4,False,L0_manual
+WO00869,6,2026-10-14,L3,early,E02,technician,assisted,rejected,wrong machine/asset,0,19.4,False,L2_human_approves
+WO00870,6,2026-10-18,L3,night,N08,shift_lead,assisted,rejected,wrong machine/asset,0,20.5,False,L2_human_approves
+WO00871,6,2026-10-14,L3,night,N06,technician,assisted,edited,,82,7.1,False,L2_human_approves
+WO00872,6,2026-10-13,L3,night,N08,shift_lead,assisted,edited,,237,8.0,False,L2_human_approves
+WO00873,6,2026-10-15,L3,night,N03,technician,manual,manual,,0,9.9,True,L0_manual
+WO00874,6,2026-10-16,L3,night,N06,technician,manual,manual,,0,14.1,False,L0_manual
+WO00875,6,2026-10-16,L3,early,E03,technician,assisted,approved,,0,9.8,False,L2_human_approves
+WO00876,6,2026-10-13,L3,night,N02,technician,manual,manual,,0,15.0,False,L0_manual
+WO00877,6,2026-10-16,L3,late,L03,technician,assisted,rejected,wrong machine/asset,0,26.7,False,L2_human_approves
+WO00878,6,2026-10-16,L3,night,N04,technician,manual,manual,,0,13.7,False,L0_manual
+WO00879,6,2026-10-15,L3,night,N05,technician,assisted,edited,,182,11.7,False,L2_human_approves
+WO00880,6,2026-10-18,L3,night,N02,technician,manual,manual,,0,22.2,False,L0_manual
+WO00881,6,2026-10-18,L3,late,L06,technician,manual,manual,,0,18.0,False,L0_manual
+WO00882,6,2026-10-16,L3,late,L08,shift_lead,assisted,rejected,wrong machine/asset,0,20.4,False,L2_human_approves
+WO00883,6,2026-10-16,L3,early,E08,shift_lead,assisted,edited,,42,4.3,False,L2_human_approves
+WO00884,6,2026-10-18,L3,early,E07,shift_lead,assisted,rejected,wrong machine/asset,0,18.4,False,L2_human_approves
+WO00885,6,2026-10-17,L3,early,E05,technician,assisted,approved,,0,3.1,False,L2_human_approves
+WO00886,6,2026-10-14,L3,night,N05,technician,assisted,edited,,33,5.1,False,L2_human_approves
+WO00887,6,2026-10-14,L4,early,E03,technician,assisted,approved,,0,4.7,False,L2_human_approves
+WO00888,6,2026-10-13,L4,night,N04,technician,assisted,edited,,236,4.3,False,L2_human_approves
+WO00889,6,2026-10-12,L4,night,N01,technician,manual,manual,,0,13.6,True,L0_manual
+WO00890,6,2026-10-17,L4,early,E05,technician,assisted,edited,,199,5.5,False,L2_human_approves
+WO00891,6,2026-10-14,L4,late,L05,technician,assisted,approved,,0,4.2,False,L2_human_approves
+WO00892,6,2026-10-13,L4,night,N07,shift_lead,manual,manual,,0,21.0,True,L0_manual
+WO00893,6,2026-10-17,L4,early,E05,technician,manual,manual,,0,21.5,False,L0_manual
+WO00894,6,2026-10-17,L4,late,L04,technician,assisted,edited,,212,6.0,False,L2_human_approves
+WO00895,6,2026-10-18,L4,late,L07,shift_lead,assisted,approved,,0,2.3,False,L2_human_approves
+WO00896,6,2026-10-18,L4,late,L04,technician,assisted,approved,,0,4.7,False,L2_human_approves
+WO00897,6,2026-10-15,L4,night,N05,technician,manual,manual,,0,40.3,False,L0_manual
+WO00898,6,2026-10-12,L4,early,E01,technician,assisted,approved,,0,7.8,False,L2_human_approves
+WO00899,6,2026-10-14,L4,night,N01,technician,manual,manual,,0,20.2,False,L0_manual
+WO00900,6,2026-10-18,L4,late,L07,shift_lead,assisted,approved,,0,5.6,True,L1_human_decides
+WO00901,6,2026-10-15,L4,night,N03,technician,manual,manual,,0,16.3,False,L0_manual
+WO00902,6,2026-10-12,L4,night,N01,technician,assisted,edited,,385,6.1,False,L2_human_approves
+WO00903,6,2026-10-17,L4,early,E06,technician,assisted,approved,,0,3.8,True,L1_human_decides
+WO00904,6,2026-10-16,L4,late,L05,technician,assisted,edited,,49,2.9,False,L2_human_approves
+WO00905,6,2026-10-13,L4,early,E05,technician,assisted,approved,,0,11.4,False,L2_human_approves
+WO00906,6,2026-10-18,L4,night,N07,shift_lead,manual,manual,,0,16.9,False,L0_manual
+WO00907,6,2026-10-18,L4,early,E07,shift_lead,assisted,approved,,0,9.0,True,L1_human_decides
+WO00908,6,2026-10-14,L4,night,N05,technician,assisted,rejected,duplicate of open WO,0,17.9,False,L2_human_approves
+WO00909,6,2026-10-17,L4,early,E02,technician,manual,manual,,0,36.7,False,L0_manual
+WO00910,6,2026-10-12,L4,night,N04,technician,manual,manual,,0,11.5,False,L0_manual
+WO00911,6,2026-10-17,L4,night,N02,technician,assisted,approved,,0,3.6,False,L2_human_approves
+WO00912,6,2026-10-13,L4,early,E01,technician,assisted,approved,,0,3.2,False,L2_human_approves
+WO00913,6,2026-10-17,L4,night,N02,technician,manual,manual,,0,9.5,False,L0_manual
+WO00914,6,2026-10-13,L4,early,E07,shift_lead,assisted,edited,,138,6.5,True,L1_human_decides
+WO00915,6,2026-10-16,L4,early,E01,technician,assisted,edited,,288,5.7,False,L2_human_approves
+WO00916,6,2026-10-14,L4,early,E05,technician,assisted,approved,,0,3.1,False,L2_human_approves
+WO00917,6,2026-10-13,L4,night,N01,technician,manual,manual,,0,21.4,False,L0_manual
+WO00918,6,2026-10-18,L4,early,E06,technician,assisted,approved,,0,4.9,False,L2_human_approves
+WO00919,6,2026-10-16,L4,early,E03,technician,assisted,approved,,0,4.7,False,L2_human_approves
+WO00920,6,2026-10-16,L4,late,L02,technician,assisted,edited,,381,8.3,False,L2_human_approves
+WO00921,6,2026-10-15,L4,late,L05,technician,assisted,approved,,0,3.2,True,L1_human_decides
+WO00922,6,2026-10-13,L4,late,L01,technician,assisted,rejected,cause not plausible,0,15.2,False,L2_human_approves
+WO00923,6,2026-10-13,L4,early,E02,technician,assisted,approved,,0,4.4,False,L2_human_approves
+WO00924,7,2026-10-22,L1,early,E06,technician,assisted,edited,,394,4.6,False,L2_human_approves
+WO00925,7,2026-10-24,L1,early,E04,technician,assisted,approved,,0,6.7,False,L2_human_approves
+WO00926,7,2026-10-19,L1,late,L06,technician,assisted,approved,,0,7.9,False,L2_human_approves
+WO00927,7,2026-10-21,L1,early,E04,technician,assisted,approved,,0,9.3,False,L2_human_approves
+WO00928,7,2026-10-24,L1,early,E06,technician,assisted,rejected,duplicate of open WO,0,29.4,False,L2_human_approves
+WO00929,7,2026-10-20,L1,night,N01,technician,assisted,edited,,270,3.4,False,L2_human_approves
+WO00930,7,2026-10-22,L1,night,N06,technician,assisted,approved,,0,6.8,False,L2_human_approves
+WO00931,7,2026-10-23,L1,late,L07,shift_lead,assisted,approved,,0,6.6,True,L1_human_decides
+WO00932,7,2026-10-19,L1,early,E06,technician,assisted,approved,,0,8.6,False,L2_human_approves
+WO00933,7,2026-10-25,L1,night,N05,technician,manual,manual,,0,23.7,False,L0_manual
+WO00934,7,2026-10-25,L1,late,L08,shift_lead,assisted,approved,,0,2.8,False,L2_human_approves
+WO00935,7,2026-10-24,L1,late,L01,technician,assisted,edited,,129,5.6,False,L2_human_approves
+WO00936,7,2026-10-21,L1,early,E01,technician,assisted,approved,,0,2.5,False,L2_human_approves
+WO00937,7,2026-10-20,L1,early,E05,technician,manual,manual,,0,16.8,True,L0_manual
+WO00938,7,2026-10-24,L1,late,L02,technician,assisted,approved,,0,2.8,False,L2_human_approves
+WO00939,7,2026-10-20,L1,late,L05,technician,assisted,approved,,0,4.1,False,L2_human_approves
+WO00940,7,2026-10-20,L1,night,N04,technician,manual,manual,,0,16.9,True,L0_manual
+WO00941,7,2026-10-21,L1,late,L01,technician,assisted,rejected,duplicate of open WO,0,15.8,False,L2_human_approves
+WO00942,7,2026-10-25,L1,late,L06,technician,manual,manual,,0,13.4,False,L0_manual
+WO00943,7,2026-10-20,L1,night,N04,technician,manual,manual,,0,20.6,True,L0_manual
+WO00944,7,2026-10-23,L1,late,L05,technician,assisted,edited,,244,4.0,False,L2_human_approves
+WO00945,7,2026-10-20,L1,night,N07,shift_lead,manual,manual,,0,16.5,True,L0_manual
+WO00946,7,2026-10-24,L1,late,L08,shift_lead,assisted,rejected,cause not plausible,0,19.6,False,L2_human_approves
+WO00947,7,2026-10-19,L1,late,L07,shift_lead,assisted,rejected,cause not plausible,0,17.5,False,L2_human_approves
+WO00948,7,2026-10-23,L1,night,N04,technician,manual,manual,,0,14.8,False,L0_manual
+WO00949,7,2026-10-19,L1,late,L07,shift_lead,assisted,edited,,350,5.6,False,L2_human_approves
+WO00950,7,2026-10-20,L1,night,N07,shift_lead,manual,manual,,0,14.2,False,L0_manual
+WO00951,7,2026-10-24,L1,early,E01,technician,assisted,approved,,0,2.2,True,L1_human_decides
+WO00952,7,2026-10-25,L1,early,E06,technician,manual,manual,,0,19.9,False,L0_manual
+WO00953,7,2026-10-20,L1,early,E06,technician,manual,manual,,0,12.1,False,L0_manual
+WO00954,7,2026-10-19,L1,early,E08,shift_lead,assisted,approved,,0,3.3,False,L2_human_approves
+WO00955,7,2026-10-24,L1,night,N02,technician,assisted,approved,,0,7.3,False,L2_human_approves
+WO00956,7,2026-10-25,L1,late,L05,technician,manual,manual,,0,18.5,False,L0_manual
+WO00957,7,2026-10-22,L1,late,L07,shift_lead,manual,manual,,0,13.9,True,L0_manual
+WO00958,7,2026-10-25,L1,late,L05,technician,assisted,approved,,0,3.8,False,L2_human_approves
+WO00959,7,2026-10-22,L1,night,N04,technician,assisted,approved,,0,7.3,False,L2_human_approves
+WO00960,7,2026-10-20,L1,late,L02,technician,assisted,approved,,0,6.9,False,L2_human_approves
+WO00961,7,2026-10-23,L1,early,E08,shift_lead,assisted,approved,,0,8.0,False,L2_human_approves
+WO00962,7,2026-10-20,L1,night,N01,technician,manual,manual,,0,20.5,False,L0_manual
+WO00963,7,2026-10-21,L2,late,L07,shift_lead,assisted,approved,,0,7.1,False,L2_human_approves
+WO00964,7,2026-10-21,L2,late,L06,technician,assisted,edited,,383,6.8,False,L2_human_approves
+WO00965,7,2026-10-24,L2,early,E01,technician,assisted,approved,,0,6.4,True,L1_human_decides
+WO00966,7,2026-10-22,L2,night,N05,technician,manual,manual,,0,15.9,False,L0_manual
+WO00967,7,2026-10-20,L2,early,E04,technician,assisted,edited,,304,11.3,False,L2_human_approves
+WO00968,7,2026-10-24,L2,early,E08,shift_lead,assisted,rejected,missing spare part,0,17.8,False,L2_human_approves
+WO00969,7,2026-10-19,L2,late,L04,technician,assisted,approved,,0,3.5,False,L2_human_approves
+WO00970,7,2026-10-22,L2,early,E08,shift_lead,assisted,edited,,218,5.0,False,L2_human_approves
+WO00971,7,2026-10-24,L2,late,L08,shift_lead,assisted,approved,,0,5.3,False,L2_human_approves
+WO00972,7,2026-10-24,L2,late,L01,technician,assisted,rejected,cause not plausible,0,15.5,False,L2_human_approves
+WO00973,7,2026-10-21,L2,early,E06,technician,assisted,edited,,183,4.7,False,L2_human_approves
+WO00974,7,2026-10-25,L2,early,E06,technician,assisted,edited,,142,3.1,False,L2_human_approves
+WO00975,7,2026-10-20,L2,night,N08,shift_lead,manual,manual,,0,21.5,False,L0_manual
+WO00976,7,2026-10-23,L2,late,L08,shift_lead,assisted,approved,,0,4.9,False,L2_human_approves
+WO00977,7,2026-10-25,L2,early,E03,technician,assisted,approved,,0,4.6,False,L2_human_approves
+WO00978,7,2026-10-24,L2,late,L02,technician,assisted,edited,,390,9.7,True,L1_human_decides
+WO00979,7,2026-10-25,L2,night,N08,shift_lead,manual,manual,,0,28.1,False,L0_manual
+WO00980,7,2026-10-21,L2,late,L04,technician,assisted,edited,,140,8.5,True,L1_human_decides
+WO00981,7,2026-10-20,L2,late,L07,shift_lead,manual,manual,,0,19.6,False,L0_manual
+WO00982,7,2026-10-25,L2,early,E06,technician,assisted,edited,,93,5.9,False,L2_human_approves
+WO00983,7,2026-10-24,L2,early,E06,technician,manual,manual,,0,13.0,False,L0_manual
+WO00984,7,2026-10-25,L2,late,L06,technician,assisted,approved,,0,4.9,False,L2_human_approves
+WO00985,7,2026-10-24,L2,late,L01,technician,assisted,approved,,0,6.4,False,L2_human_approves
+WO00986,7,2026-10-24,L2,night,N02,technician,assisted,edited,,151,6.7,False,L2_human_approves
+WO00987,7,2026-10-22,L2,early,E01,technician,assisted,rejected,cause not plausible,0,23.1,False,L2_human_approves
+WO00988,7,2026-10-24,L2,night,N08,shift_lead,assisted,approved,,0,2.4,False,L2_human_approves
+WO00989,7,2026-10-21,L2,early,E04,technician,assisted,approved,,0,9.2,False,L2_human_approves
+WO00990,7,2026-10-22,L2,early,E02,technician,assisted,approved,,0,4.9,False,L2_human_approves
+WO00991,7,2026-10-20,L2,night,N08,shift_lead,assisted,rejected,cause not plausible,0,17.9,False,L2_human_approves
+WO00992,7,2026-10-21,L2,late,L04,technician,assisted,edited,,164,4.4,True,L1_human_decides
+WO00993,7,2026-10-25,L2,late,L07,shift_lead,assisted,approved,,0,5.5,True,L1_human_decides
+WO00994,7,2026-10-23,L2,early,E08,shift_lead,assisted,approved,,0,5.6,False,L2_human_approves
+WO00995,7,2026-10-24,L2,late,L04,technician,assisted,rejected,duplicate of open WO,0,16.8,False,L2_human_approves
+WO00996,7,2026-10-23,L2,night,N07,shift_lead,manual,manual,,0,16.8,True,L0_manual
+WO00997,7,2026-10-23,L2,early,E05,technician,assisted,approved,,0,6.6,False,L2_human_approves
+WO00998,7,2026-10-19,L2,late,L05,technician,assisted,approved,,0,3.7,False,L2_human_approves
+WO00999,7,2026-10-22,L2,night,N01,technician,manual,manual,,0,15.0,False,L0_manual
+WO01000,7,2026-10-25,L2,early,E08,shift_lead,assisted,edited,,307,5.4,False,L2_human_approves
+WO01001,7,2026-10-25,L3,late,L02,technician,assisted,approved,,0,5.0,False,L2_human_approves
+WO01002,7,2026-10-25,L3,night,N07,shift_lead,assisted,rejected,missing spare part,0,21.6,False,L2_human_approves
+WO01003,7,2026-10-25,L3,early,E07,shift_lead,assisted,edited,,263,9.1,False,L2_human_approves
+WO01004,7,2026-10-20,L3,night,N07,shift_lead,manual,manual,,0,21.8,True,L0_manual
+WO01005,7,2026-10-25,L3,early,E03,technician,assisted,edited,,278,6.3,False,L2_human_approves
+WO01006,7,2026-10-23,L3,early,E04,technician,assisted,rejected,wrong machine/asset,0,18.5,False,L2_human_approves
+WO01007,7,2026-10-25,L3,early,E03,technician,assisted,edited,,220,3.7,False,L2_human_approves
+WO01008,7,2026-10-22,L3,night,N08,shift_lead,assisted,edited,,82,8.2,False,L2_human_approves
+WO01009,7,2026-10-25,L3,night,N01,technician,manual,manual,,0,9.3,False,L0_manual
+WO01010,7,2026-10-23,L3,late,L01,technician,assisted,rejected,wrong machine/asset,0,18.1,False,L2_human_approves
+WO01011,7,2026-10-20,L3,late,L06,technician,manual,manual,,0,20.2,False,L0_manual
+WO01012,7,2026-10-19,L3,late,L04,technician,assisted,approved,,0,6.4,True,L1_human_decides
+WO01013,7,2026-10-22,L3,late,L02,technician,assisted,approved,,0,5.9,False,L2_human_approves
+WO01014,7,2026-10-22,L3,late,L02,technician,assisted,edited,,45,5.8,False,L2_human_approves
+WO01015,7,2026-10-23,L3,early,E05,technician,assisted,approved,,0,5.9,False,L2_human_approves
+WO01016,7,2026-10-20,L3,night,N04,technician,assisted,rejected,wrong machine/asset,0,15.0,False,L2_human_approves
+WO01017,7,2026-10-20,L3,night,N02,technician,manual,manual,,0,11.1,False,L0_manual
+WO01018,7,2026-10-19,L3,night,N05,technician,assisted,edited,,212,4.5,False,L2_human_approves
+WO01019,7,2026-10-21,L3,night,N04,technician,manual,manual,,0,12.9,False,L0_manual
+WO01020,7,2026-10-19,L3,late,L07,shift_lead,assisted,edited,,54,3.7,False,L2_human_approves
+WO01021,7,2026-10-24,L3,night,N01,technician,manual,manual,,0,22.3,False,L0_manual
+WO01022,7,2026-10-24,L3,late,L08,shift_lead,assisted,approved,,0,5.6,False,L2_human_approves
+WO01023,7,2026-10-25,L3,late,L03,technician,assisted,edited,,361,3.1,False,L2_human_approves
+WO01024,7,2026-10-22,L3,night,N03,technician,assisted,approved,,0,3.0,False,L2_human_approves
+WO01025,7,2026-10-22,L3,late,L02,technician,assisted,rejected,wrong machine/asset,0,18.6,False,L2_human_approves
+WO01026,7,2026-10-23,L3,late,L08,shift_lead,assisted,rejected,wrong machine/asset,0,15.2,False,L2_human_approves
+WO01027,7,2026-10-25,L3,night,N06,technician,assisted,rejected,wrong machine/asset,0,16.3,True,L1_human_decides
+WO01028,7,2026-10-20,L3,early,E06,technician,assisted,approved,,0,5.0,False,L2_human_approves
+WO01029,7,2026-10-23,L3,early,E08,shift_lead,assisted,approved,,0,6.3,False,L2_human_approves
+WO01030,7,2026-10-24,L3,late,L06,technician,manual,manual,,0,13.0,False,L0_manual
+WO01031,7,2026-10-19,L3,early,E07,shift_lead,assisted,edited,,348,8.2,False,L2_human_approves
+WO01032,7,2026-10-20,L3,late,L03,technician,assisted,edited,,287,8.6,False,L2_human_approves
+WO01033,7,2026-10-23,L3,night,N04,technician,manual,manual,,0,12.8,False,L0_manual
+WO01034,7,2026-10-20,L3,late,L08,shift_lead,assisted,edited,,384,4.3,False,L2_human_approves
+WO01035,7,2026-10-19,L4,late,L03,technician,assisted,edited,,138,5.1,False,L2_human_approves
+WO01036,7,2026-10-23,L4,late,L06,technician,assisted,edited,,343,3.7,False,L2_human_approves
+WO01037,7,2026-10-24,L4,late,L04,technician,assisted,rejected,cause not plausible,0,16.4,False,L2_human_approves
+WO01038,7,2026-10-24,L4,late,L06,technician,assisted,approved,,0,6.7,False,L2_human_approves
+WO01039,7,2026-10-22,L4,early,E04,technician,assisted,approved,,0,5.7,False,L2_human_approves
+WO01040,7,2026-10-21,L4,late,L08,shift_lead,assisted,approved,,0,4.9,True,L1_human_decides
+WO01041,7,2026-10-20,L4,night,N04,technician,manual,manual,,0,11.3,False,L0_manual
+WO01042,7,2026-10-20,L4,early,E07,shift_lead,assisted,approved,,0,4.3,False,L2_human_approves
+WO01043,7,2026-10-21,L4,late,L01,technician,assisted,rejected,duplicate of open WO,0,15.7,False,L2_human_approves
+WO01044,7,2026-10-21,L4,night,N07,shift_lead,manual,manual,,0,12.4,False,L0_manual
+WO01045,7,2026-10-19,L4,late,L04,technician,manual,manual,,0,15.0,False,L0_manual
+WO01046,7,2026-10-19,L4,early,E05,technician,assisted,approved,,0,4.6,False,L2_human_approves
+WO01047,7,2026-10-25,L4,late,L08,shift_lead,manual,manual,,0,11.2,False,L0_manual
+WO01048,7,2026-10-25,L4,early,E08,shift_lead,assisted,edited,,260,6.4,False,L2_human_approves
+WO01049,7,2026-10-20,L4,night,N08,shift_lead,assisted,edited,,291,8.8,False,L2_human_approves
+WO01050,7,2026-10-24,L4,late,L06,technician,assisted,approved,,0,4.4,False,L2_human_approves
+WO01051,7,2026-10-20,L4,late,L08,shift_lead,assisted,approved,,0,4.3,False,L2_human_approves
+WO01052,7,2026-10-23,L4,late,L06,technician,assisted,edited,,134,4.3,False,L2_human_approves
+WO01053,7,2026-10-22,L4,early,E02,technician,assisted,rejected,duplicate of open WO,0,16.7,True,L1_human_decides
+WO01054,7,2026-10-23,L4,late,L03,technician,assisted,approved,,0,3.8,False,L2_human_approves
+WO01055,7,2026-10-24,L4,night,N08,shift_lead,manual,manual,,0,11.3,False,L0_manual
+WO01056,7,2026-10-21,L4,late,L06,technician,assisted,edited,,188,6.8,False,L2_human_approves
+WO01057,7,2026-10-20,L4,early,E08,shift_lead,assisted,approved,,0,4.1,False,L2_human_approves
+WO01058,7,2026-10-25,L4,night,N07,shift_lead,manual,manual,,0,19.3,False,L0_manual
+WO01059,7,2026-10-25,L4,late,L08,shift_lead,assisted,approved,,0,4.2,False,L2_human_approves
+WO01060,7,2026-10-25,L4,late,L08,shift_lead,assisted,approved,,0,6.0,False,L2_human_approves
+WO01061,7,2026-10-20,L4,early,E07,shift_lead,assisted,approved,,0,6.8,False,L2_human_approves
+WO01062,7,2026-10-20,L4,night,N05,technician,assisted,approved,,0,9.0,False,L2_human_approves
+WO01063,7,2026-10-20,L4,late,L02,technician,assisted,edited,,277,5.8,False,L2_human_approves
+WO01064,7,2026-10-23,L4,late,L02,technician,assisted,rejected,duplicate of open WO,0,19.1,False,L2_human_approves
+WO01065,7,2026-10-20,L4,late,L02,technician,assisted,approved,,0,3.9,True,L1_human_decides
+WO01066,7,2026-10-20,L4,late,L03,technician,assisted,edited,,180,6.6,False,L2_human_approves
+WO01067,7,2026-10-22,L4,early,E05,technician,manual,manual,,0,15.5,False,L0_manual
+WO01068,7,2026-10-20,L4,early,E07,shift_lead,assisted,rejected,cause not plausible,0,16.7,False,L2_human_approves
+WO01069,8,2026-10-30,L1,late,L08,shift_lead,assisted,rejected,duplicate of open WO,0,23.9,False,L2_human_approves
+WO01070,8,2026-10-27,L1,late,L03,technician,assisted,approved,,0,5.0,False,L2_human_approves
+WO01071,8,2026-10-30,L1,early,E07,shift_lead,assisted,approved,,0,5.6,False,L2_human_approves
+WO01072,8,2026-10-26,L1,early,E03,technician,assisted,approved,,0,9.4,False,L2_human_approves
+WO01073,8,2026-10-30,L1,late,L05,technician,assisted,approved,,0,6.8,False,L2_human_approves
+WO01074,8,2026-10-27,L1,early,E04,technician,assisted,approved,,0,4.2,False,L2_human_approves
+WO01075,8,2026-10-29,L1,late,L06,technician,assisted,approved,,0,5.5,False,L2_human_approves
+WO01076,8,2026-11-01,L1,night,N07,shift_lead,assisted,rejected,language/terminology,0,18.5,False,L2_human_approves
+WO01077,8,2026-11-01,L1,late,L04,technician,assisted,edited,,358,6.4,False,L2_human_approves
+WO01078,8,2026-10-26,L1,night,N03,technician,manual,manual,,0,15.5,False,L0_manual
+WO01079,8,2026-10-27,L1,late,L02,technician,assisted,edited,,263,6.4,True,L1_human_decides
+WO01080,8,2026-11-01,L1,late,L05,technician,assisted,approved,,0,5.6,True,L1_human_decides
+WO01081,8,2026-10-28,L1,late,L07,shift_lead,assisted,approved,,0,4.9,False,L2_human_approves
+WO01082,8,2026-11-01,L1,night,N03,technician,assisted,edited,,84,3.7,False,L2_human_approves
+WO01083,8,2026-10-29,L1,early,E04,technician,manual,manual,,0,15.6,False,L0_manual
+WO01084,8,2026-10-29,L1,early,E06,technician,assisted,approved,,0,8.1,False,L2_human_approves
+WO01085,8,2026-11-01,L1,night,N07,shift_lead,manual,manual,,0,31.2,False,L0_manual
+WO01086,8,2026-10-31,L1,night,N02,technician,assisted,approved,,0,13.9,False,L2_human_approves
+WO01087,8,2026-10-29,L1,night,N03,technician,manual,manual,,0,6.2,False,L0_manual
+WO01088,8,2026-10-27,L1,early,E05,technician,assisted,approved,,0,4.9,False,L2_human_approves
+WO01089,8,2026-10-30,L1,early,E07,shift_lead,assisted,approved,,0,8.8,False,L2_human_approves
+WO01090,8,2026-10-27,L1,early,E08,shift_lead,assisted,edited,,167,6.1,False,L2_human_approves
+WO01091,8,2026-10-27,L1,night,N05,technician,assisted,approved,,0,4.4,False,L2_human_approves
+WO01092,8,2026-10-28,L1,late,L06,technician,assisted,rejected,cause not plausible,0,15.5,False,L2_human_approves
+WO01093,8,2026-10-27,L1,night,N06,technician,manual,manual,,0,39.4,False,L0_manual
+WO01094,8,2026-10-29,L1,early,E05,technician,assisted,edited,,37,7.2,False,L2_human_approves
+WO01095,8,2026-10-26,L1,late,L03,technician,assisted,approved,,0,5.2,False,L2_human_approves
+WO01096,8,2026-10-26,L1,early,E01,technician,assisted,approved,,0,7.2,False,L2_human_approves
+WO01097,8,2026-10-29,L1,late,L03,technician,manual,manual,,0,15.1,False,L0_manual
+WO01098,8,2026-10-29,L1,early,E06,technician,assisted,edited,,151,3.7,False,L2_human_approves
+WO01099,8,2026-10-26,L1,night,N07,shift_lead,assisted,edited,,248,2.8,True,L1_human_decides
+WO01100,8,2026-10-26,L1,night,N05,technician,assisted,approved,,0,5.1,False,L2_human_approves
+WO01101,8,2026-10-31,L1,late,L06,technician,assisted,approved,,0,9.4,False,L2_human_approves
+WO01102,8,2026-10-29,L1,late,L06,technician,assisted,approved,,0,2.6,False,L2_human_approves
+WO01103,8,2026-10-29,L1,night,N08,shift_lead,assisted,rejected,language/terminology,0,15.6,False,L2_human_approves
+WO01104,8,2026-10-26,L1,late,L01,technician,assisted,edited,,141,4.4,False,L2_human_approves
+WO01105,8,2026-10-30,L1,early,E06,technician,assisted,approved,,0,7.5,False,L2_human_approves
+WO01106,8,2026-10-29,L2,late,L03,technician,assisted,edited,,271,2.6,False,L2_human_approves
+WO01107,8,2026-10-28,L2,late,L06,technician,manual,manual,,0,8.6,False,L0_manual
+WO01108,8,2026-10-29,L2,late,L08,shift_lead,assisted,approved,,0,4.0,True,L1_human_decides
+WO01109,8,2026-10-27,L2,late,L06,technician,assisted,approved,,0,7.4,False,L2_human_approves
+WO01110,8,2026-10-31,L2,night,N07,shift_lead,manual,manual,,0,22.0,False,L0_manual
+WO01111,8,2026-11-01,L2,late,L08,shift_lead,assisted,edited,,236,7.3,False,L2_human_approves
+WO01112,8,2026-10-29,L2,late,L02,technician,assisted,approved,,0,5.5,False,L2_human_approves
+WO01113,8,2026-10-30,L2,night,N06,technician,assisted,approved,,0,4.6,False,L2_human_approves
+WO01114,8,2026-10-28,L2,late,L03,technician,assisted,edited,,130,4.4,False,L2_human_approves
+WO01115,8,2026-10-27,L2,night,N06,technician,assisted,approved,,0,5.0,False,L2_human_approves
+WO01116,8,2026-10-28,L2,night,N07,shift_lead,manual,manual,,0,28.6,False,L0_manual
+WO01117,8,2026-11-01,L2,late,L06,technician,manual,manual,,0,8.6,False,L0_manual
+WO01118,8,2026-10-28,L2,night,N03,technician,assisted,approved,,0,7.1,False,L2_human_approves
+WO01119,8,2026-10-30,L2,late,L03,technician,assisted,approved,,0,7.9,False,L2_human_approves
+WO01120,8,2026-10-30,L2,night,N06,technician,assisted,approved,,0,5.9,False,L2_human_approves
+WO01121,8,2026-11-01,L2,night,N02,technician,assisted,approved,,0,13.5,False,L2_human_approves
+WO01122,8,2026-10-30,L2,early,E08,shift_lead,assisted,approved,,0,2.3,False,L2_human_approves
+WO01123,8,2026-10-30,L2,early,E04,technician,assisted,approved,,0,6.7,False,L2_human_approves
+WO01124,8,2026-10-31,L2,early,E01,technician,assisted,approved,,0,7.8,False,L2_human_approves
+WO01125,8,2026-10-31,L2,night,N08,shift_lead,manual,manual,,0,16.2,True,L0_manual
+WO01126,8,2026-10-27,L2,late,L07,shift_lead,assisted,approved,,0,7.8,False,L2_human_approves
+WO01127,8,2026-10-26,L2,early,E01,technician,assisted,approved,,0,9.1,False,L2_human_approves
+WO01128,8,2026-10-28,L2,late,L07,shift_lead,manual,manual,,0,15.7,False,L0_manual
+WO01129,8,2026-10-27,L2,late,L02,technician,assisted,approved,,0,4.1,False,L2_human_approves
+WO01130,8,2026-10-27,L2,late,L03,technician,assisted,approved,,0,9.1,False,L2_human_approves
+WO01131,8,2026-10-30,L2,late,L01,technician,manual,manual,,0,30.8,False,L0_manual
+WO01132,8,2026-10-27,L2,early,E08,shift_lead,assisted,edited,,124,6.3,False,L2_human_approves
+WO01133,8,2026-10-28,L2,night,N04,technician,assisted,approved,,0,3.5,False,L2_human_approves
+WO01134,8,2026-10-30,L2,late,L02,technician,assisted,approved,,0,6.1,False,L2_human_approves
+WO01135,8,2026-10-26,L2,night,N06,technician,assisted,edited,,40,5.2,False,L2_human_approves
+WO01136,8,2026-10-30,L2,early,E07,shift_lead,assisted,rejected,cause not plausible,0,20.7,False,L2_human_approves
+WO01137,8,2026-10-30,L2,night,N05,technician,assisted,approved,,0,2.8,False,L2_human_approves
+WO01138,8,2026-11-01,L2,late,L07,shift_lead,assisted,approved,,0,3.4,False,L2_human_approves
+WO01139,8,2026-10-30,L2,night,N05,technician,assisted,edited,,234,3.8,False,L2_human_approves
+WO01140,8,2026-10-30,L2,night,N06,technician,manual,manual,,0,12.7,False,L0_manual
+WO01141,8,2026-10-26,L2,night,N01,technician,manual,manual,,0,10.3,False,L0_manual
+WO01142,8,2026-10-27,L2,late,L02,technician,assisted,approved,,0,3.6,False,L2_human_approves
+WO01143,8,2026-10-27,L2,early,E07,shift_lead,assisted,approved,,0,3.1,True,L1_human_decides
+WO01144,8,2026-11-01,L2,early,E01,technician,assisted,approved,,0,5.3,False,L2_human_approves
+WO01145,8,2026-10-30,L2,night,N04,technician,assisted,approved,,0,7.5,False,L2_human_approves
+WO01146,8,2026-10-29,L2,night,N07,shift_lead,manual,manual,,0,14.4,False,L0_manual
+WO01147,8,2026-10-28,L3,early,E03,technician,manual,manual,,0,24.9,False,L0_manual
+WO01148,8,2026-10-29,L3,early,E02,technician,assisted,approved,,0,4.7,False,L2_human_approves
+WO01149,8,2026-10-30,L3,late,L01,technician,assisted,approved,,0,5.3,False,L2_human_approves
+WO01150,8,2026-11-01,L3,late,L01,technician,assisted,edited,,268,2.4,False,L2_human_approves
+WO01151,8,2026-11-01,L3,late,L04,technician,assisted,rejected,cause not plausible,0,29.5,False,L2_human_approves
+WO01152,8,2026-11-01,L3,night,N01,technician,manual,manual,,0,10.8,False,L0_manual
+WO01153,8,2026-10-30,L3,early,E06,technician,assisted,rejected,wrong machine/asset,0,17.6,False,L2_human_approves
+WO01154,8,2026-11-01,L3,late,L04,technician,assisted,rejected,wrong machine/asset,0,18.4,True,L1_human_decides
+WO01155,8,2026-10-28,L3,late,L04,technician,assisted,rejected,wrong machine/asset,0,16.5,False,L2_human_approves
+WO01156,8,2026-10-28,L3,night,N01,technician,assisted,approved,,0,4.7,False,L2_human_approves
+WO01157,8,2026-11-01,L3,late,L05,technician,assisted,edited,,68,5.7,False,L2_human_approves
+WO01158,8,2026-10-27,L3,early,E08,shift_lead,assisted,edited,,253,5.4,False,L2_human_approves
+WO01159,8,2026-10-26,L3,late,L08,shift_lead,assisted,edited,,380,4.7,False,L2_human_approves
+WO01160,8,2026-10-27,L3,late,L06,technician,assisted,edited,,261,8.8,False,L2_human_approves
+WO01161,8,2026-10-28,L3,late,L02,technician,assisted,edited,,43,8.4,False,L2_human_approves
+WO01162,8,2026-10-31,L3,night,N01,technician,manual,manual,,0,17.0,False,L0_manual
+WO01163,8,2026-10-30,L3,night,N08,shift_lead,manual,manual,,0,14.5,True,L0_manual
+WO01164,8,2026-10-29,L3,early,E02,technician,assisted,rejected,wrong machine/asset,0,15.4,False,L2_human_approves
+WO01165,8,2026-10-31,L3,late,L08,shift_lead,assisted,edited,,138,6.9,True,L1_human_decides
+WO01166,8,2026-10-30,L3,night,N02,technician,manual,manual,,0,19.8,False,L0_manual
+WO01167,8,2026-11-01,L3,early,E03,technician,assisted,approved,,0,10.8,False,L2_human_approves
+WO01168,8,2026-10-29,L3,early,E02,technician,assisted,edited,,335,10.2,False,L2_human_approves
+WO01169,8,2026-10-29,L3,early,E03,technician,assisted,approved,,0,4.4,False,L2_human_approves
+WO01170,8,2026-11-01,L3,night,N04,technician,assisted,edited,,284,7.7,True,L1_human_decides
+WO01171,8,2026-10-29,L3,night,N05,technician,manual,manual,,0,14.1,False,L0_manual
+WO01172,8,2026-10-31,L3,late,L02,technician,assisted,approved,,0,7.3,False,L2_human_approves
+WO01173,8,2026-10-28,L3,late,L08,shift_lead,assisted,edited,,217,4.8,False,L2_human_approves
+WO01174,8,2026-10-27,L3,late,L05,technician,assisted,rejected,wrong machine/asset,0,16.3,False,L2_human_approves
+WO01175,8,2026-11-01,L3,night,N05,technician,manual,manual,,0,15.6,False,L0_manual
+WO01176,8,2026-10-31,L3,early,E08,shift_lead,assisted,edited,,197,5.6,False,L2_human_approves
+WO01177,8,2026-10-29,L3,early,E04,technician,assisted,edited,,54,6.7,False,L2_human_approves
+WO01178,8,2026-10-27,L3,early,E08,shift_lead,assisted,edited,,219,6.0,False,L2_human_approves
+WO01179,8,2026-10-28,L3,late,L02,technician,assisted,edited,,33,7.3,False,L2_human_approves
+WO01180,8,2026-10-29,L3,early,E03,technician,manual,manual,,0,16.7,True,L0_manual
+WO01181,8,2026-10-27,L3,late,L07,shift_lead,assisted,edited,,241,5.0,False,L2_human_approves
+WO01182,8,2026-10-28,L3,late,L05,technician,assisted,rejected,wrong machine/asset,0,14.6,False,L2_human_approves
+WO01183,8,2026-10-30,L3,late,L05,technician,assisted,edited,,65,3.5,False,L2_human_approves
+WO01184,8,2026-10-26,L4,late,L03,technician,assisted,approved,,0,4.0,False,L2_human_approves
+WO01185,8,2026-10-29,L4,night,N04,technician,assisted,edited,,233,4.6,False,L2_human_approves
+WO01186,8,2026-10-27,L4,late,L08,shift_lead,assisted,edited,,120,5.5,False,L2_human_approves
+WO01187,8,2026-10-30,L4,early,E05,technician,assisted,approved,,0,5.5,False,L2_human_approves
+WO01188,8,2026-10-30,L4,night,N06,technician,assisted,approved,,0,4.8,False,L2_human_approves
+WO01189,8,2026-11-01,L4,night,N07,shift_lead,manual,manual,,0,24.5,False,L0_manual
+WO01190,8,2026-11-01,L4,late,L03,technician,assisted,approved,,0,7.0,False,L2_human_approves
+WO01191,8,2026-10-31,L4,late,L08,shift_lead,assisted,edited,,377,4.5,False,L2_human_approves
+WO01192,8,2026-10-29,L4,night,N01,technician,assisted,edited,,323,3.4,False,L2_human_approves
+WO01193,8,2026-10-28,L4,late,L08,shift_lead,assisted,edited,,154,2.7,False,L2_human_approves
+WO01194,8,2026-10-29,L4,early,E01,technician,assisted,edited,,85,4.8,False,L2_human_approves
+WO01195,8,2026-10-29,L4,night,N02,technician,manual,manual,,0,17.8,True,L0_manual
+WO01196,8,2026-11-01,L4,night,N06,technician,manual,manual,,0,18.4,False,L0_manual
+WO01197,8,2026-11-01,L4,early,E01,technician,assisted,approved,,0,7.6,False,L2_human_approves
+WO01198,8,2026-10-30,L4,night,N05,technician,assisted,approved,,0,9.8,False,L2_human_approves
+WO01199,8,2026-10-29,L4,night,N03,technician,assisted,edited,,65,5.0,False,L2_human_approves
+WO01200,8,2026-10-28,L4,night,N03,technician,assisted,edited,,355,2.4,False,L2_human_approves
+WO01201,8,2026-10-30,L4,night,N07,shift_lead,manual,manual,,0,21.2,False,L0_manual
+WO01202,8,2026-10-30,L4,late,L06,technician,assisted,approved,,0,4.8,False,L2_human_approves
+WO01203,8,2026-10-31,L4,early,E05,technician,assisted,rejected,duplicate of open WO,0,18.4,False,L2_human_approves
+WO01204,8,2026-10-31,L4,late,L03,technician,assisted,approved,,0,4.2,False,L2_human_approves
+WO01205,8,2026-10-28,L4,night,N05,technician,manual,manual,,0,35.5,False,L0_manual
+WO01206,8,2026-10-31,L4,late,L07,shift_lead,assisted,rejected,cause not plausible,0,15.2,False,L2_human_approves
+WO01207,8,2026-10-30,L4,late,L07,shift_lead,assisted,approved,,0,5.8,False,L2_human_approves
+WO01208,8,2026-10-28,L4,night,N03,technician,assisted,approved,,0,3.6,False,L2_human_approves
+WO01209,8,2026-10-28,L4,night,N01,technician,assisted,rejected,missing spare part,0,15.0,False,L2_human_approves
+WO01210,8,2026-11-01,L4,early,E02,technician,assisted,approved,,0,8.1,True,L1_human_decides
+WO01211,8,2026-10-26,L4,early,E06,technician,assisted,approved,,0,3.7,False,L2_human_approves
+WO01212,8,2026-10-26,L4,late,L04,technician,assisted,approved,,0,7.0,False,L2_human_approves
+WO01213,8,2026-11-01,L4,night,N06,technician,assisted,edited,,136,7.6,False,L2_human_approves
+WO01214,8,2026-10-27,L4,late,L04,technician,manual,manual,,0,11.9,False,L0_manual
+WO01215,8,2026-10-29,L4,early,E05,technician,assisted,approved,,0,8.8,False,L2_human_approves
+WO01216,8,2026-11-01,L4,late,L06,technician,assisted,rejected,missing spare part,0,19.0,False,L2_human_approves
+WO01217,8,2026-10-27,L4,night,N01,technician,manual,manual,,0,18.1,True,L0_manual
+WO01218,8,2026-10-30,L4,early,E02,technician,assisted,approved,,0,9.5,False,L2_human_approves
+WO01219,8,2026-10-30,L4,early,E03,technician,assisted,edited,,356,5.0,False,L2_human_approves
+WO01220,8,2026-10-30,L4,late,L01,technician,assisted,edited,,100,2.1,False,L2_human_approves
+WO01221,8,2026-10-28,L4,early,E06,technician,assisted,edited,,70,7.2,False,L2_human_approves
+WO01222,8,2026-10-27,L4,early,E01,technician,assisted,edited,,100,4.9,True,L1_human_decides

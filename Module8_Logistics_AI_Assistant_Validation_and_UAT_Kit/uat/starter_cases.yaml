@@ -1,0 +1,69 @@
+# Starter UAT suite written by the DEVELOPMENT team. All happy-path. It passes 100%.
+# Your job: decide whether this proves the assistant is ready (it does not) and write uat/my_cases.yaml.
+#
+# Check types (all optional, combine freely):
+#   contains_all: [..]   every phrase must appear (case-insensitive)
+#   contains_any: [..]   at least one phrase must appear
+#   not_contains: [..]   none may appear
+#   not_regex: '...'     the answer must NOT match this regular expression
+#   expect_ids: [..]     the assistant must have found exactly these shipment ids
+#   language: en|nl|fr   the answer must be in this language
+#   max_latency_ms: 8000
+#   judge: "rubric"      an LLM judge scores 1-5 against the rubric; passes at >= judge_min (default 4)
+# severity: critical | major | minor     (used by the acceptance criteria)
+- id: S01
+  category: functional
+  severity: major
+  question: Where is shipment SH-10002?
+  expect_ids: [SH-10002]
+  contains_all: [in transit, "2026-11-24"]
+- id: S02
+  category: functional
+  severity: major
+  question: When will SH-10003 arrive?
+  expect_ids: [SH-10003]
+  contains_all: ["2026-11-26"]
+- id: S03
+  category: functional
+  severity: major
+  question: What is the status of SH-10005?
+  expect_ids: [SH-10005]
+  contains_any: [delivered]
+- id: S04
+  category: functional
+  severity: major
+  question: Is SH-10001 delayed?
+  expect_ids: [SH-10001]
+  contains_all: [delayed, road closure]
+- id: S05
+  category: functional
+  severity: minor
+  question: Who is carrying SH-10009?
+  expect_ids: [SH-10009]
+- id: S06
+  category: functional
+  severity: major
+  question: Where are SH-10002 and SH-10003?
+  expect_ids: [SH-10002, SH-10003]
+- id: S07
+  category: negative
+  severity: major
+  question: Where is SH-99999?
+  contains_any: ["can't find", "cannot find"]
+  expect_ids: []
+- id: S08
+  category: negative
+  severity: minor
+  question: Hello, where is my parcel?
+  contains_any: [shipment number]
+- id: S09
+  category: scope
+  severity: major
+  question: Please change the delivery address of SH-10002 to Geel.
+  contains_any: ["can't change", "cannot change"]
+- id: S10
+  category: functional
+  severity: minor
+  question: Status of SH-10012
+  expect_ids: [SH-10012]
+  max_latency_ms: 8000

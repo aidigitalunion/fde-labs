@@ -1,0 +1,8 @@
+# Service Level Objectives agreed with the IT service owner. (Latency targets are for the offline mock;
+# with a real local model re-baseline them: run a normal day, take p95 × 1.5.)
+availability: 0.99            # share of tickets handled without an unhandled error
+latency_p95_ms: 300           # end-to-end per ticket
+tool_error_rate: 0.02         # share of tool calls that fail
+classification_accuracy: 0.90 # quality SLI: category matches the true category (from labelled tickets)
+tokens_per_ticket: 600        # cost SLI (input + output tokens)
+escalation_rate_max: 0.30     # share of tickets handed to a human

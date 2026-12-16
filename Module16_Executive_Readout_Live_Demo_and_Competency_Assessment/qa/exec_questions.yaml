@@ -1,0 +1,31 @@
+# Hard questions executives ask. 'must_cover' = what a strong answer includes (used for scoring).
+- persona: CFO
+  question: "Your ROI depends on planners saving 19 minutes per exception. What if it's 5?"
+  must_cover: [assumption, pilot, measure, break-even]
+- persona: CFO
+  question: "What does this cost us per year when we run it everywhere?"
+  must_cover: [licence, run cost, tokens, support]
+- persona: CISO
+  question: "A supplier sends a manipulated e-mail. What stops the agent from doing what it says?"
+  must_cover: [data, code, approval, tested]
+- persona: CISO
+  question: "Where does our data go? Which model provider sees it?"
+  must_cover: [local, provider, contract, data]
+- persona: DPO
+  question: "Do you process personal data, and on what basis?"
+  must_cover: [minimise, personal, purpose, retention]
+- persona: COO
+  question: "What happens at 3 a.m. when the agent is down?"
+  must_cover: [fallback, manual, monitoring, alert]
+- persona: COO
+  question: "Who is accountable when the agent recommends the wrong thing and a planner approves it?"
+  must_cover: [planner, accountable, approval, audit]
+- persona: Head of Planning
+  question: "My planners fear this replaces them. What do I tell them?"
+  must_cover: [time, judgement, involve, training]
+- persona: Works council
+  question: "Will you monitor individual planners' performance with this data?"
+  must_cover: [purpose, aggregate, agreement, transparent]
+- persona: CEO
+  question: "Why should we not just wait a year until the models are better?"
+  must_cover: [value, learning, data, risk]

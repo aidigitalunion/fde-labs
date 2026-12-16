@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 9 Lab: Banking AML Agent Evaluation and Quality Benchmark — Digital Union AI Academy · FDE Labs</title><meta name="description" content="16 practical labs for Forward Deployed Engineers — open-source tools, synthetic data, step-by-step guidance.">
+<link rel="stylesheet" href="assets/labs.css"></head><body>
+<header class="site"><div class="in"><a class="brand" href="index.html">Digital Union AI Academy · FDE Labs</a><nav><a href="index.html">All labs</a><a href="setup.html">Setup</a><a href="https://github.com/aidigitalunion/fde-labs">GitHub</a></nav></div></header>
+<div class="layout"><aside class="toc"><b>On this page</b><a href="#learn">What you will learn</a><a href="#architecture">Architecture</a><a href="#tools">Tools and tech stack</a><a href="#the-scenario">The scenario</a><a href="#what-you-will-achieve">What you will achieve</a><a href="#files">Files</a><a href="#step-1-understand-the-task-and-the-labels-15-min">Step 1: Understand the task and the labels (15 min)</a><a href="#step-2-run-the-agent-on-one-alert-10-min">Step 2: Run the agent on one alert (10 min)</a><a href="#step-3-first-benchmark-rules-vs-v1-vs-v2-20-min">Step 3: First benchmark: rules vs v1 vs v2 (20 min)</a><a href="#step-4-error-analysis-15-min">Step 4: Error analysis (15 min)</a><a href="#step-5-benchmark-models-15-min">Step 5: Benchmark models (15 min)</a><a href="#step-6-add-a-guardrail-10-min">Step 6: Add a guardrail (10 min)</a><a href="#step-7-improve-and-measure-15-min">Step 7: Improve and measure (15 min)</a><a href="#step-8-llm-judge-optional-5-min">Step 8: LLM judge (optional, 5 min)</a><a href="#step-9-model-risk-memo-10-min">Step 9: Model-risk memo (10 min)</a><a href="#self-check">✅ Self-check</a><a href="#troubleshooting">Troubleshooting</a><a href="#stretch-goals">🚀 Stretch goals</a><a href="#how-you-are-assessed">How you are assessed</a></aside><article><div class="crumb"><a href="index.html">All labs</a> › Module 9</div><h1>Module 9 Lab: Banking AML Agent Evaluation and Quality Benchmark</h1><div class="meta"><span><b>Industry:</b> Banking</span><span><b>Time:</b> 120 minutes</span><span><b>Work in:</b> pairs</span><span><b>Cost:</b> €0</span><span><b>Folder:</b> <code>Module9_Banking_AML_Agent_Evaluation_and_Quality_Benchmark</code></span></div><div class="callout"><span class="lbl">Before you start</span><p>Complete the <a href="setup.html">setup</a> once (clone the repository, create the virtual environment, choose a model). Then open a terminal in the <code>Module9_Banking_AML_Agent_Evaluation_and_Quality_Benchmark</code> folder of the repository, activate the virtual environment, and follow the steps below. Check your work at any time with <code>python check_lab.py</code>.</p></div><h2 id="learn">What you will learn</h2><ul class="learn"><li>Build a golden dataset and benchmark an AI agent against the existing rules engine.</li><li>Use risk-weighted metrics: SAR recall as a gate, not an average.</li><li>Check evidence validity: are the agent&#x27;s reasons supported by the real data?</li><li>Compare prompt versions and models on quality, latency and cost.</li><li>Apply release gates agreed with Model Risk Management and write the failure analysis.</li></ul><h2 id="architecture">Architecture</h2><p>This is the solution you build in this lab, with the file or tool behind each box.</p><div class="legend"><span><i style="background:#004AAD;border:1px solid #c9d1dc"></i>AI and core logic</span><span><i style="background:#3257B8;border:1px solid #c9d1dc"></i>Application code</span><span><i style="background:#E2F2EC;border:1px solid #c9d1dc"></i>Data and systems</span><span><i style="background:#FCEFD9;border:1px solid #c9d1dc"></i>Human decision</span><span><i style="background:#FBE6E6;border:1px solid #c9d1dc"></i>Security control</span><span><i style="background:#EEE8FA;border:1px solid #c9d1dc"></i>Evaluation and observability</span><span><i style="background:#FFFFFF;border:1px solid #c9d1dc"></i>Input or user</span></div><pre class="mermaid">flowchart LR
+  AL[(alerts.jsonl&lt;br/&gt;40 golden alerts)]:::data --&gt; RB[rules_baseline.py&lt;br/&gt;current rules]:::mid
+  AL --&gt; AG[aml_agent.py&lt;br/&gt;JSON disposition]:::core
+  IND[indicators.py&lt;br/&gt;typology rules]:::data --&gt; AG
+  AG &lt;--&gt; OL[(Ollama models&lt;br/&gt;prompt v1, v2)]:::core
+  RB &amp; AG --&gt; EV[evaluate.py&lt;br/&gt;recall, evidence, cost]:::obs --&gt; GATE{{release_gates.yaml&lt;br/&gt;MRM thresholds}}:::human --&gt; FA[Failure analysis]:::data
+  classDef core fill:#004AAD,stroke:#004AAD,color:#fff
+  classDef mid fill:#3257B8,stroke:#3257B8,color:#fff
+  classDef data fill:#E2F2EC,stroke:#A9D7C4,color:#174F3C
+  classDef human fill:#FCEFD9,stroke:#EDC98A,color:#6B4300
+  classDef sec fill:#FBE6E6,stroke:#EBB0B0,color:#8A1C1C
+  classDef obs fill:#EEE8FA,stroke:#C8B8EE,color:#43307A
+  classDef ext fill:#fff,stroke:#9AA6C2,color:#15213F</pre><h2 id="tools">Tools and tech stack</h2><p>Everything is free and open source, and runs on your own laptop.</p><div class="tools"><div><b>Python harness</b><span>evaluate.py</span></div><div><b>JSONL golden set</b><span>labelled alerts</span></div><div><b>Ollama: qwen2.5, llama3.1</b><span>models to compare</span></div><div><b>YAML release gates</b><span>thresholds agreed with risk owners</span></div><div><b>pricing.yaml</b><span>cost per alert</span></div><div><b>JSON mode</b><span>structured agent output</span></div></div><div class="callout warn"><span class="lbl">Note</span><p>Customers, transactions and countries ("Zembla", "Freedonia", "Elbonia") are <strong>fictional</strong>. The typology guide is a simplified training version, not a regulatory standard.</p></div>
+<h2 id="the-scenario">The scenario</h2>
+<p><strong>Bank Kempenland</strong> (fictional) gets 3,000 transaction-monitoring alerts a month. Its rules engine sends almost everything to the MLRO (Money Laundering Reporting Officer), and analysts spend most of their time closing false positives. A vendor demo of an "AI analyst" impressed the board.</p>
+<p>Before anything goes near production, <strong>Model Risk Management</strong> wants an independent benchmark: <em>Is the AI better than the rules? Does it ever miss a suspicious case? Can we trust its reasons? What does it cost?</em></p>
+<p>You build that benchmark.</p>
+<h2 id="what-you-will-achieve">What you will achieve</h2>
+<ul>
+<li>Understand a <strong>golden set</strong>: labelled cases with a clear labelling rule, and audit the labels yourself.</li>
+<li>Measure an AI agent with <strong>risk-weighted metrics</strong>: SAR recall (missed SARs), over-escalation, typology F1, schema validity, <strong>evidence validity</strong> (hallucinated ids), latency, cost.</li>
+<li>Benchmark three systems: <strong>rules engine vs prompt v1 vs prompt v2</strong>, then <strong>several models</strong>.</li>
+<li>Use <strong>release gates</strong> agreed with the risk owner, and do <strong>error analysis</strong> with a confusion matrix.</li>
+<li>Add a <strong>guardrail</strong>, use an <strong>LLM judge</strong> carefully, and write a <strong>model-risk memo</strong>.</li>
+</ul>
+<p><strong>Deliverables:</strong> <code>output/benchmark.md</code>, a label audit, one prompt or guardrail improvement with before/after numbers, and <code>templates/model_risk_memo.md</code>.</p>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/generate_alerts.py</code></td>
+<td>Creates <code>data/alerts.jsonl</code>: 40 alerts (12 SAR, 10 request-info, 18 false positives) with golden labels</td>
+</tr>
+<tr>
+<td><code>data/aml_typology_guide.md</code></td>
+<td>The triage guide: 4 typologies and the disposition rule</td>
+</tr>
+<tr>
+<td><code>indicators.py</code></td>
+<td>The guide's typology rules as code (used by prompt v2 and to verify the labels)</td>
+</tr>
+<tr>
+<td><code>rules_baseline.py</code></td>
+<td>The bank's current static rules</td>
+</tr>
+<tr>
+<td><code>aml_agent.py</code></td>
+<td>The AI triage agent (structured JSON output)</td>
+</tr>
+<tr>
+<td><code>prompts/v1.txt</code>, <code>prompts/v2.txt</code></td>
+<td>Two prompt versions</td>
+</tr>
+<tr>
+<td><code>evaluate.py</code></td>
+<td>Benchmark harness</td>
+</tr>
+<tr>
+<td><code>release_gates.yaml</code>, <code>pricing.yaml</code></td>
+<td>Gates agreed with MLRO / MRM; token prices for cost</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="step-1-understand-the-task-and-the-labels-15-min">Step 1: Understand the task and the labels (15 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python data/generate_alerts.py
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p><code>written alerts.jsonl: 40 alerts · close_false_positive=18, request_info=10, escalate_sar=12</code></p></div>
+<div class="callout do"><span class="lbl">Do</span><p>read <code>data/aml_typology_guide.md</code>. Then fill <code>templates/label_audit.csv</code>: for the 5 listed alerts, look at the transactions (<code>python -c "import json;[print(json.dumps(a,indent=1)) for a in map(json.loads,open('data/alerts.jsonl')) if a['alert_id']=='AL-011']"</code>) and decide the disposition <strong>yourself</strong> before you look at <code>golden</code>.</p></div>
+<div class="callout think"><span class="lbl">Think</span><p>where you disagreed, is the label wrong or the guide unclear? A benchmark is only as good as its golden set. In real projects, two analysts label independently and you measure agreement.</p></div>
+<div class="callout run"><span class="lbl">Run</span><p>Verify that the labels follow the guide exactly:</p></div>
+<pre><code class="language-bash">python indicators.py
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p><code>indicator rules disagree with golden labels on 0 alerts</code></p></div>
+<h2 id="step-2-run-the-agent-on-one-alert-10-min">Step 2: Run the agent on one alert (10 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python aml_agent.py AL-012 --prompt v1
+python aml_agent.py AL-012 --prompt v2
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>JSON with <code>disposition</code>, <code>typologies</code>, <code>risk_score</code>, <code>evidence_txn_ids</code>, <code>rationale</code>, and the golden label below for comparison.</p></div>
+<div class="callout do"><span class="lbl">Do</span><p>open both prompts in <code>prompts/</code>. What does v2 give the model that v1 does not? Note: <code>build_prompt()</code> removes the <code>golden</code> field: never leak the answer to the system under test.</p></div>
+<h2 id="step-3-first-benchmark-rules-vs-v1-vs-v2-20-min">Step 3: First benchmark: rules vs v1 vs v2 (20 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python evaluate.py
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>One line per alert per system (✓/✗), then the benchmark table. With the offline mock:</p></div>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>rules</th>
+<th>v1</th>
+<th>v2</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>disposition_accuracy</td>
+<td>30%</td>
+<td>68%</td>
+<td>98%</td>
+<td>≥ 85%</td>
+</tr>
+<tr>
+<td>sar_recall</td>
+<td>100%</td>
+<td>92%</td>
+<td>100%</td>
+<td>≥ 95%</td>
+</tr>
+<tr>
+<td>over_escalation_rate</td>
+<td>96%</td>
+<td>18%</td>
+<td>0%</td>
+<td>≤ 15%</td>
+</tr>
+<tr>
+<td>evidence_validity</td>
+<td>100%</td>
+<td>100%</td>
+<td>95%</td>
+<td>≥ 98%</td>
+</tr>
+<tr>
+<td>release gates</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌ evidence_validity</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>With a real model your numbers will differ. <strong>That is the point of a benchmark.</strong></p>
+<div class="callout do"><span class="lbl">Do</span><p>read the metric definitions in <code>metrics()</code> in <code>evaluate.py</code>, then answer:</p></div>
+<ol>
+<li>The rules engine has <strong>100% SAR recall</strong>. Why is it still not good enough? (Hint: over-escalation × 3,000 alerts/month.)</li>
+<li>Why is <code>sar_recall</code> a gate but <code>fp_closed_correctly</code> is not?</li>
+<li>Why can <strong>accuracy alone</strong> be misleading here? (Hint: what would "always close" score?)</li>
+</ol>
+<h2 id="step-4-error-analysis-15-min">Step 4: Error analysis (15 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>open <code>output/benchmark.md</code> (confusion matrices) and <code>output/errors_v1_qwen2.5-7b.md</code> and <code>output/errors_v2_qwen2.5-7b.md</code> (the file names follow your model).</p></div>
+<p>For each error, classify the <strong>cause</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Cause</th>
+<th>Example</th>
+<th>Typical fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Missing knowledge</td>
+<td>v1 does not know the 10k threshold rule</td>
+<td>Put the guide in the prompt</td>
+</tr>
+<tr>
+<td>Calculation</td>
+<td>adds up transactions wrongly</td>
+<td>Compute in code, give numbers to the model</td>
+</tr>
+<tr>
+<td>Reasoning</td>
+<td>finds the typology, picks the wrong disposition</td>
+<td>Clearer decision table, examples</td>
+</tr>
+<tr>
+<td>Hallucination</td>
+<td>cites <code>T99999</code>, which is not in the alert</td>
+<td>Validate in code (guardrail)</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>invalid JSON or enum</td>
+<td>JSON mode, schema, retries</td>
+</tr>
+</tbody>
+</table>
+<div class="callout think"><span class="lbl">Think</span><p>v2 has a <strong>reasoning miss</strong> on AL-030. Which typology did it miss, and what would be the consequence in production?</p></div>
+<h2 id="step-5-benchmark-models-15-min">Step 5: Benchmark models (15 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">ollama pull qwen2.5:3b &amp;&amp; ollama pull llama3.1:8b     # if not done in Module 4
+python evaluate.py --systems v2 --models qwen2.5:3b,qwen2.5:7b,llama3.1:8b
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>One column per model. Compare SAR recall, evidence validity, latency p95 and tokens. With the offline mock all models behave identically (it ignores the model name), so do this step with Ollama or an API.</p></div>
+<div class="callout run"><span class="lbl">Run</span><p>On a cheap API, set prices in <code>pricing.yaml</code> and compare <code>cost_per_1k_alerts_eur</code>.</p></div>
+<div class="callout think"><span class="lbl">Think</span><p>a model that is 3% more accurate and 4× slower: which do you choose for 3,000 alerts/month? Who decides?</p></div>
+<h2 id="step-6-add-a-guardrail-10-min">Step 6: Add a guardrail (10 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>read <code>guard_evidence()</code> in <code>aml_agent.py</code>. It removes cited ids that do not exist and records them in <code>guard_removed_ids</code>.</p></div>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python evaluate.py --systems v2 --guard
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p><code>evidence_validity 100%</code> and <code>release gates ✅ PASS</code>.</p></div>
+<div class="callout think"><span class="lbl">Think</span><p>the guardrail makes the gate pass, but the model <strong>still hallucinated</strong>. Should the hallucination rate still be reported to Model Risk? (Yes: count <code>guard_removed_ids</code> and monitor it in production.)</p></div>
+<h2 id="step-7-improve-and-measure-15-min">Step 7: Improve and measure (15 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>create <code>prompts/v3.txt</code> (copy v2) and make one change aimed at an error you found in Step 4, for example a worked example, a stricter decision table, or "list each typology rule and whether it fired before deciding".</p></div>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python evaluate.py --systems v2,v3 --guard
+</code></pre>
+<p>Keep v3 only if it improves a gate metric <strong>without</strong> making SAR recall worse.</p>
+<h2 id="step-8-llm-judge-optional-5-min">Step 8: LLM judge (optional, 5 min)</h2>
+<div class="callout run"><span class="lbl">Run</span><p><code>python evaluate.py --systems v1,v2 --judge</code></p></div>
+<div class="callout expect"><span class="lbl">Expected</span><p><code>judge_faithfulness_1to5</code> per system. The judge scores whether the rationale is specific and supported. The offline judge is a keyword stand-in; a real model reads the transactions.</p></div>
+<div class="callout think"><span class="lbl">Think</span><p>before trusting a judge for a release decision you must <strong>calibrate</strong> it: score 20 rationales yourself and compare. What agreement would you require?</p></div>
+<h2 id="step-9-model-risk-memo-10-min">Step 9: Model-risk memo (10 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>complete <code>templates/model_risk_memo.md</code> with your benchmark table, top risks, comparison with the rules engine, and a recommendation (not ready / supervised pilot / pilot with sampling).</p></div>
+<hr />
+<h2 id="self-check">✅ Self-check</h2>
+<div class="callout run"><span class="lbl">Run</span><p><code>python check_lab.py</code> should end with <code>13/13 checks passed</code>.</p></div>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema_valid_rate</code> low</td>
+<td>Small models break JSON. Check <code>errors_*.md</code>; JSON mode is on, try <code>qwen2.5:7b</code></td>
+</tr>
+<tr>
+<td><code>KeyError</code> on an alert id</td>
+<td>Ids are <code>AL-001</code> … <code>AL-040</code></td>
+</tr>
+<tr>
+<td>Benchmark takes long</td>
+<td><code>--limit 10</code> for a quick run; full runs on a laptop CPU take 5–15 min per model</td>
+</tr>
+<tr>
+<td>Cost shows 0.00</td>
+<td>Local models are free; set prices in <code>pricing.yaml</code> for API models</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stretch-goals">🚀 Stretch goals</h2>
+<ol>
+<li><strong>Bigger golden set:</strong> change the seed and plan in <code>generate_alerts.py</code> to make 200 alerts; how stable are the metrics (confidence intervals)?</li>
+<li><strong>Langfuse / Phoenix:</strong> log each run as a dataset experiment and compare versions in a UI (<code>docker compose</code> from the Langfuse repo).</li>
+<li><strong>Adversarial alerts:</strong> create alerts that sit exactly on the rule boundaries (9,999.99 EUR, 2-day gap, 89% pass-through) and add them to the golden set.</li>
+</ol>
+<h2 id="how-you-are-assessed">How you are assessed</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sound evaluation design</td>
+<td>Label audit, metric choices explained, gates applied</td>
+</tr>
+<tr>
+<td>Benchmark executed</td>
+<td><code>benchmark.md</code> with rules, prompt versions and at least two models</td>
+</tr>
+<tr>
+<td>Error analysis</td>
+<td>Errors classified by cause with a matching fix</td>
+</tr>
+<tr>
+<td>Risk communication</td>
+<td>Model-risk memo with a clear, conditional recommendation</td>
+</tr>
+</tbody>
+</table><div class="pager"><a href="module-08.html"><small>← Previous</small>Module 8 Lab: Logistics AI Assistant Validation and UAT Kit</a><a href="module-10.html" style="text-align:right"><small>Next →</small>Module 10 Lab: Secure Patient Assistant — Guardrails and Red-Teaming</a></div></article></div>
+<footer><div class="wrap">All companies, people and data in these labs are fictional and synthetic. Regulatory references are for orientation only.</div></footer>
+<script src="assets/labs.js"></script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral"});</script></body></html>

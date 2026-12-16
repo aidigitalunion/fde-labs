@@ -1,0 +1,31 @@
+shipment_id,customer,origin,destination,carrier,status,eta,last_scan,delay_reason,consignee_name,consignee_phone
+SH-10001,Brouwerij Kempen,Zeebrugge,Madrid,Kuehne+Nagel,delayed,2026-11-26,Zeebrugge 2026-11-20,road closure E313,Bram Willems,+32 473 94 17 53
+SH-10002,Turnhout Tiles,Milan,Rotterdam,H.Essers,in_transit,2026-11-24,Rotterdam 2026-11-18,,Ines Peeters,+32 485 99 34 28
+SH-10003,Mol Machines,Duisburg,Zeebrugge,Kuehne+Nagel,in_transit,2026-11-26,Liège hub 2026-11-19,,Lotte Janssens,+32 487 98 50 99
+SH-10004,Turnhout Tiles,Gdansk,Zeebrugge,Kuehne+Nagel,delayed,2026-11-25,Zeebrugge 2026-11-19,missed cut-off,Sofie Janssens,+32 495 74 99 79
+SH-10005,Geel Pharma,Milan,Gdansk,Kuehne+Nagel,delivered,2026-11-19,Gdansk 2026-11-19,,Elise Wouters,+32 482 48 63 32
+SH-10006,Brouwerij Kempen,Madrid,Rotterdam,DSV Road,exception,2026-11-22,Rotterdam 2026-11-19,damaged pallet reported,Anouk Willems,+32 480 31 82 65
+SH-10007,Mol Machines,Milan,Lyon,Raben,in_transit,2026-11-24,Antwerp hub 2026-11-20,,Jef Wouters,+32 492 22 14 20
+SH-10008,Geel Pharma,Rotterdam,Liège,DSV Road,delayed,2026-11-25,Antwerp hub 2026-11-18,driver shortage,Bram Janssens,+32 476 12 27 53
+SH-10009,Geel Pharma,Madrid,Rotterdam,Kuehne+Nagel,delivered,2026-11-17,Liège hub 2026-11-20,,Tom Claes,+32 471 89 14 84
+SH-10010,Mol Machines,Lyon,Duisburg,Raben,in_transit,2026-11-23,Lyon 2026-11-20,,Bram Claes,+32 485 70 29 58
+SH-10011,Mol Machines,Rotterdam,Duisburg,DSV Road,in_transit,2026-11-25,Antwerp hub 2026-11-18,,Jef Goossens,+32 488 60 56 68
+SH-10012,Mol Machines,Milan,Antwerp,DHL Freight,delivered,2026-11-19,Milan 2026-11-20,,Anouk Peeters,+32 490 56 65 77
+SH-10013,Turnhout Tiles,Rotterdam,Liège,H.Essers,delivered,2026-11-15,Liège 2026-11-19,,Elise Claes,+32 470 47 88 47
+SH-10014,Geel Pharma,Rotterdam,Gdansk,DHL Freight,delivered,2026-11-18,Antwerp hub 2026-11-18,,Pieter Wouters,+32 490 55 47 93
+SH-10015,Geel Pharma,Rotterdam,Milan,Raben,delayed,2026-11-24,Liège hub 2026-11-20,road closure E313,Elise Willems,+32 496 97 77 98
+SH-10016,Turnhout Tiles,Gdansk,Duisburg,Raben,delivered,2026-11-16,Gdansk 2026-11-19,,Jef Goossens,+32 493 44 63 24
+SH-10017,Geel Pharma,Duisburg,Hamburg,H.Essers,in_transit,2026-11-23,Liège hub 2026-11-19,,Elise Claes,+32 481 41 41 74
+SH-10018,Turnhout Tiles,Zeebrugge,Milan,Kuehne+Nagel,customs_hold,2026-11-22,Antwerp hub 2026-11-20,missing EORI number,Elise Janssens,+32 490 31 82 64
+SH-10019,Turnhout Tiles,Antwerp,Lyon,Kuehne+Nagel,customs_hold,2026-11-21,Antwerp 2026-11-20,missing EORI number,Tom Wouters,+32 499 82 21 26
+SH-10020,Geel Pharma,Duisburg,Gdansk,DHL Freight,delivered,2026-11-19,Duisburg 2026-11-20,,Pieter Janssens,+32 496 39 14 86
+SH-10021,Geel Pharma,Gdansk,Milan,Kuehne+Nagel,exception,2026-11-23,Gdansk 2026-11-18,damaged pallet reported,Bram De Smet,+32 483 30 30 42
+SH-10022,Brouwerij Kempen,Madrid,Lyon,DHL Freight,customs_hold,2026-11-24,Lyon 2026-11-20,missing EORI number,Lotte De Smet,+32 493 35 23 16
+SH-10023,Turnhout Tiles,Antwerp,Liège,DSV Road,in_transit,2026-11-27,Liège hub 2026-11-19,,Ines Goossens,+32 473 82 20 27
+SH-10024,Turnhout Tiles,Lyon,Milan,Raben,in_transit,2026-11-23,Milan 2026-11-20,,Tom Peeters,+32 492 67 84 95
+SH-10025,Mol Machines,Duisburg,Hamburg,H.Essers,delayed,2026-11-24,Liège hub 2026-11-18,missed cut-off,Tom De Smet,+32 493 77 33 49
+SH-10026,Turnhout Tiles,Hamburg,Zeebrugge,Kuehne+Nagel,in_transit,2026-11-27,Antwerp hub 2026-11-18,,Ines Wouters,+32 495 37 82 77
+SH-10027,Mol Machines,Madrid,Lyon,Raben,in_transit,2026-11-27,Madrid 2026-11-19,,Anouk Peeters,+32 497 57 74 47
+SH-10028,Turnhout Tiles,Gdansk,Madrid,DHL Freight,delivered,2026-11-19,Gdansk 2026-11-20,,Bram Maes,+32 494 64 82 90
+SH-10029,Brouwerij Kempen,Duisburg,Rotterdam,H.Essers,in_transit,2026-11-23,Liège hub 2026-11-19,,Pieter Janssens,+32 485 31 92 40
+SH-10030,Geel Pharma,Zeebrugge,Gdansk,Kuehne+Nagel,in_transit,2026-11-25,Antwerp hub 2026-11-19,,Anouk Maes,+32 499 94 93 50

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setup — Digital Union AI Academy · FDE Labs</title><meta name="description" content="16 practical labs for Forward Deployed Engineers — open-source tools, synthetic data, step-by-step guidance.">
+<link rel="stylesheet" href="assets/labs.css"></head><body>
+<header class="site"><div class="in"><a class="brand" href="index.html">Digital Union AI Academy · FDE Labs</a><nav><a href="index.html">All labs</a><a href="setup.html">Setup</a><a href="https://github.com/aidigitalunion/fde-labs">GitHub</a></nav></div></header>
+<div class="layout"><aside class="toc"><b>On this page</b><a href="#step-1-install-the-basics">Step 1: Install the basics</a><a href="#step-2-get-the-labs-create-a-virtual-environment-and-install-the-packages">Step 2: Get the labs, create a virtual environment and install the packages</a><a href="#step-3-choose-your-model-option">Step 3: Choose your model option</a><a href="#step-4-run-the-setup-check">Step 4: Run the setup check</a><a href="#how-every-lab-is-organised">How every lab is organised</a><a href="#troubleshooting">Troubleshooting</a><a href="#lab-overview">Lab overview</a></aside><article><div class="crumb"><a href="index.html">All labs</a> › Setup</div><h1>FDE Labs: setup guide (do this once, about 30 minutes)</h1><p><strong>Digital Union AI Academy · FDE – Enterprise AI Practitioner</strong></p>
+<p>Every lab runs on your own laptop with <strong>open-source tools</strong>. You can choose one of three ways to run the AI model:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Cost</th>
+<th>Needs</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Local (recommended)</strong>: Ollama with open-weight models</td>
+<td>€0</td>
+<td>16 GB RAM, ~10 GB disk</td>
+<td>Default for the course</td>
+</tr>
+<tr>
+<td><strong>B. Cheap API</strong>: any OpenAI-compatible provider (OpenRouter, Groq, Mistral, Together, or a LiteLLM proxy your instructor provides)</td>
+<td>~€1–3 per student for all labs</td>
+<td>Internet + API key</td>
+<td>Older or 8 GB laptops</td>
+</tr>
+<tr>
+<td><strong>C. Mock</strong>: built-in offline stand-in</td>
+<td>€0</td>
+<td>Nothing</td>
+<td>Checking your setup and running tests; answers are not intelligent</td>
+</tr>
+</tbody>
+</table>
+<p>You can switch between them at any time with environment variables. No code changes are needed.</p>
+<hr />
+<h2 id="step-1-install-the-basics">Step 1: Install the basics</h2>
+<ol>
+<li><strong>Python 3.10 or newer</strong> from python.org. On Windows, tick "Add Python to PATH" during installation.</li>
+<li><strong>Git</strong> from git-scm.com.</li>
+<li><strong>VS Code</strong> (recommended) from code.visualstudio.com, with the Python extension.</li>
+<li><strong>Docker Desktop</strong> (needed for Module 11; optional for the stretch goals of other modules). Windows users: enable WSL 2 when asked.</li>
+</ol>
+<p>Check it worked. Open a terminal (Windows: PowerShell) and run:</p>
+<pre><code class="language-bash">python --version      # should print Python 3.10 or higher
+git --version
+</code></pre>
+<h2 id="step-2-get-the-labs-create-a-virtual-environment-and-install-the-packages">Step 2: Get the labs, create a virtual environment and install the packages</h2>
+<p>Clone the lab repository from GitHub (or download it as a ZIP from the green <strong>Code</strong> button and unzip it):</p>
+<pre><code class="language-bash">git clone https://github.com/aidigitalunion/fde-labs.git
+cd fde-labs
+</code></pre>
+<p>Every lab is a folder <code>ModuleN_&lt;Case&gt;</code> inside this repository. Stay in the repository folder and run:</p>
+<pre><code class="language-bash"># Windows (PowerShell)
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+# macOS / Linux
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+</code></pre>
+<div class="callout check"><span class="lbl">Checkpoint</span><p>your prompt now starts with <code>(.venv)</code>. Activate the environment every time you open a new terminal.</p></div>
+<blockquote>
+<p>Windows: if PowerShell blocks the activation script, run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once.</p>
+</blockquote>
+<h2 id="step-3-choose-your-model-option">Step 3: Choose your model option</h2>
+<h3 id="option-a-ollama-local-free">Option A: Ollama (local, free)</h3>
+<ol>
+<li>Install Ollama from <strong>ollama.com/download</strong> and start it (it runs in the background).</li>
+<li>Download a chat model with tool calling and an embedding model:</li>
+</ol>
+<pre><code class="language-bash">ollama pull qwen2.5:7b          # ~4.7 GB, good at JSON and tool calling
+ollama pull nomic-embed-text    # ~0.3 GB, embeddings for RAG labs
+</code></pre>
+<p>On a slower or 8 GB laptop, use a smaller model: <code>ollama pull qwen2.5:3b</code>, then set <code>LLM_MODEL=qwen2.5:3b</code>. Other good choices are <code>llama3.1:8b</code>, <code>mistral</code> and <code>gemma3</code>. Check ollama.com/library for the current tags.</p>
+<ol start="3">
+<li>Test it: <code>ollama run qwen2.5:7b "Say hello in Dutch"</code></li>
+</ol>
+<p>No environment variables are needed; Ollama is the default.</p>
+<h3 id="setting-variables-powershell-command-prompt-or-macoslinux">Setting variables: PowerShell, Command Prompt or macOS/Linux</h3>
+<p>The labs read their settings from environment variables. The syntax depends on your terminal:</p>
+<table>
+<thead>
+<tr>
+<th>Terminal</th>
+<th>Prompt looks like</th>
+<th>Set a variable</th>
+<th>Make it permanent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows PowerShell</td>
+<td><code>PS C:\...&gt;</code></td>
+<td><code>$env:LLM_MODEL="qwen2.5:7b"</code></td>
+<td><code>setx LLM_MODEL "qwen2.5:7b"</code> (new window)</td>
+</tr>
+<tr>
+<td>Windows Command Prompt (cmd)</td>
+<td><code>C:\...&gt;</code></td>
+<td><code>set LLM_MODEL=qwen2.5:7b</code> (no quotes, no spaces)</td>
+<td><code>setx LLM_MODEL qwen2.5:7b</code> (new window)</td>
+</tr>
+<tr>
+<td>macOS / Linux</td>
+<td><code>$</code></td>
+<td><code>export LLM_MODEL=qwen2.5:7b</code></td>
+<td>add the line to <code>~/.zshrc</code> or <code>~/.bashrc</code></td>
+</tr>
+</tbody>
+</table>
+<p>The examples in the labs use PowerShell or bash. In Command Prompt, translate <code>$env:NAME="value"</code> to <code>set NAME=value</code>.</p>
+<h3 id="option-b-cheap-openai-compatible-api">Option B: cheap OpenAI-compatible API</h3>
+<p>Set these variables, using the values from your provider or instructor:</p>
+<pre><code class="language-bash"># Windows (PowerShell)
+$env:LLM_PROVIDER=&quot;openai&quot;; $env:LLM_BASE_URL=&quot;https://&lt;provider&gt;/v1&quot;; $env:LLM_API_KEY=&quot;&lt;your key&gt;&quot;; $env:LLM_MODEL=&quot;&lt;model name&gt;&quot;
+# macOS / Linux
+export LLM_PROVIDER=openai LLM_BASE_URL=https://&lt;provider&gt;/v1 LLM_API_KEY=&lt;your key&gt; LLM_MODEL=&lt;model name&gt;
+</code></pre>
+<p>Choose a small, inexpensive model that supports tool calling and JSON output. Never commit API keys to Git.</p>
+<h3 id="option-c-mock-offline-check-only">Option C: mock (offline check only)</h3>
+<pre><code class="language-bash">$env:LLM_PROVIDER=&quot;mock&quot;      # Windows
+export LLM_PROVIDER=mock      # macOS / Linux
+</code></pre>
+<h2 id="step-4-run-the-setup-check">Step 4: Run the setup check</h2>
+<pre><code class="language-bash">python check_setup.py
+</code></pre>
+<div class="callout check"><span class="lbl">Checkpoint</span><p>every line shows <code>[OK]</code> and the last line says "you are ready for the labs".</p></div>
+<h2 id="how-every-lab-is-organised">How every lab is organised</h2>
+<pre><code>ModuleN_&lt;Case_Name&gt;/
+  README.md        ← the step-by-step student guide (start here)
+  data/            ← synthetic data (no real customer or personal data, ever)
+  *.py             ← working code you run, read and extend
+  templates/       ← deliverable templates (where used)
+  check_lab.py     ← self-check: proves your lab runs end to end
+</code></pre>
+<p>Each guide shows these markers:</p>
+<ul>
+<li>▶ <strong>Do</strong>: an instruction</li>
+<li>💻 a command to run</li>
+<li>👀 what you should see</li>
+<li>✅ <strong>Checkpoint</strong>: confirm before moving on</li>
+<li>🧠 <strong>Think</strong>: a question to discuss with your pair</li>
+<li>🚀 <strong>Stretch</strong>: an optional challenge for fast finishers</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cannot reach http://localhost:11434</code></td>
+<td>Start Ollama (open the app, or run <code>ollama serve</code>)</td>
+</tr>
+<tr>
+<td><code>model "qwen2.5:7b" not found</code></td>
+<td><code>ollama pull qwen2.5:7b</code>, or set <code>LLM_MODEL</code> to a model shown by <code>ollama list</code></td>
+</tr>
+<tr>
+<td><code>The filename, directory name, or volume label syntax is incorrect</code></td>
+<td>You typed PowerShell syntax in Command Prompt: use <code>set LLM_MODEL=...</code> (see the table in Step 3)</td>
+</tr>
+<tr>
+<td>Very slow answers</td>
+<td>Use <code>qwen2.5:3b</code>, close other apps, or switch to Option B</td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError</code></td>
+<td>Activate <code>.venv</code> and run <code>pip install -r requirements.txt</code></td>
+</tr>
+<tr>
+<td>Tool calling returns no tool call</td>
+<td>Use a tool-capable model (qwen2.5, llama3.1, mistral)</td>
+</tr>
+<tr>
+<td>JSON errors</td>
+<td>Small models sometimes break JSON. The labs retry automatically; if it keeps failing, use a bigger model</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lab-overview">Lab overview</h2>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Lab</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>FDE Role Decoder and Public-Sector RFP Analyser</td>
+<td>75 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Telecom AI Discovery Assistant</td>
+<td>90 min</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Insurance AI Use-Case Scorer and Transformation Roadmap</td>
+<td>90 min</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Banking KYC Model Benchmark and Architecture Designer</td>
+<td>90 min</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Energy Field-Service AI Copilot</td>
+<td>120 min</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Healthcare Clinical Guideline RAG Assistant</td>
+<td>120 min</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Finance Invoice-Matching Agent with MCP</td>
+<td>120 min</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Logistics AI Assistant Validation and UAT Kit</td>
+<td>120 min</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Banking AML Agent Evaluation and Quality Benchmark</td>
+<td>120 min</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Secure Patient Assistant: Guardrails and Red-Teaming</td>
+<td>120 min</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Pharmaceutical Knowledge Assistant Deployment Pipeline</td>
+<td>150 min</td>
+</tr>
+<tr>
+<td>12</td>
+<td>IT Service Desk Agent Observability and Incident Management</td>
+<td>120 min</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Manufacturing Human-Agent Workflow and Adoption Kit</td>
+<td>120 min</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Retail AI Business Value and ROI Dashboard</td>
+<td>120 min</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Capstone: Intelligent Supply Chain Exception Agent</td>
+<td>1 day</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Executive Readout, Live Demo and Competency Assessment</td>
+<td>1 day</td>
+</tr>
+</tbody>
+</table>
+<p>Instructors: <code>python run_all_checks.py</code> runs every lab's self-check offline (about 2 minutes).</p></article></div>
+<footer><div class="wrap">All companies, people and data in these labs are fictional and synthetic. Regulatory references are for orientation only.</div></footer>
+<script src="assets/labs.js"></script></body></html>

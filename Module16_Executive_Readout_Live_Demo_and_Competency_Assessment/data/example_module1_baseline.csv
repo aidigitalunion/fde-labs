@@ -1,0 +1,11 @@
+capability,self_score_1_to_5,evidence_or_example
+Customer discovery & stakeholder management,3,
+Business value & ROI thinking,2,
+Solution architecture,3,
+"AI engineering (LLM apps, RAG, agents)",3,
+"Integration (APIs, MCP, enterprise systems)",2,
+Evaluation & quality engineering,1,
+"Security, privacy & AI governance",2,
+"Deployment & operations (CI/CD, cloud, monitoring)",2,
+Change management & adoption,3,
+Executive communication & storytelling,3,

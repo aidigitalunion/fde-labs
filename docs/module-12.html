@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 12 Lab: IT Service Desk Agent — Observability and Incident Management — Digital Union AI Academy · FDE Labs</title><meta name="description" content="16 practical labs for Forward Deployed Engineers — open-source tools, synthetic data, step-by-step guidance.">
+<link rel="stylesheet" href="assets/labs.css"></head><body>
+<header class="site"><div class="in"><a class="brand" href="index.html">Digital Union AI Academy · FDE Labs</a><nav><a href="index.html">All labs</a><a href="setup.html">Setup</a><a href="https://github.com/aidigitalunion/fde-labs">GitHub</a></nav></div></header>
+<div class="layout"><aside class="toc"><b>On this page</b><a href="#learn">What you will learn</a><a href="#architecture">Architecture</a><a href="#tools">Tools and tech stack</a><a href="#the-scenario">The scenario</a><a href="#what-you-will-achieve">What you will achieve</a><a href="#files">Files</a><a href="#step-1-one-ticket-one-trace-15-min">Step 1: One ticket, one trace (15 min)</a><a href="#step-2-slos-and-a-normal-day-15-min">Step 2: SLOs and a normal day (15 min)</a><a href="#step-3-learn-the-four-failure-modes-20-min">Step 3: Learn the four failure modes (20 min)</a><a href="#step-4-incident-drill-35-min">Step 4: Incident drill 🎲 (35 min)</a><a href="#step-5-post-incident-review-15-min">Step 5: Post-incident review (15 min)</a><a href="#self-check">✅ Self-check</a><a href="#troubleshooting">Troubleshooting</a><a href="#stretch-goals">🚀 Stretch goals</a><a href="#how-you-are-assessed">How you are assessed</a></aside><article><div class="crumb"><a href="index.html">All labs</a> › Module 12</div><h1>Module 12 Lab: IT Service Desk Agent — Observability and Incident Management</h1><div class="meta"><span><b>Industry:</b> IT services</span><span><b>Time:</b> 120 minutes</span><span><b>Work in:</b> teams of 3 (incident commander, investigator, communications)</span><span><b>Cost:</b> €0</span><span><b>Folder:</b> <code>Module12_IT_Service_Desk_Agent_Observability_and_Incident_Management</code></span></div><div class="callout"><span class="lbl">Before you start</span><p>Complete the <a href="setup.html">setup</a> once (clone the repository, create the virtual environment, choose a model). Then open a terminal in the <code>Module12_IT_Service_Desk_Agent_Observability_and_Incident_Management</code> folder of the repository, activate the virtual environment, and follow the steps below. Check your work at any time with <code>python check_lab.py</code>.</p></div><h2 id="learn">What you will learn</h2><ul class="learn"><li>Instrument an agent with OpenTelemetry: one ticket, one trace, one span per step.</li><li>Define AI service level indicators and objectives with an error budget.</li><li>Detect a hidden fault from the dashboard before users notice.</li><li>Diagnose incidents from traces and mitigate through configuration and runbooks.</li><li>Write an incident report and turn the failure into a new evaluation case.</li></ul><h2 id="architecture">Architecture</h2><p>This is the solution you build in this lab, with the file or tool behind each box.</p><div class="legend"><span><i style="background:#004AAD;border:1px solid #c9d1dc"></i>AI and core logic</span><span><i style="background:#3257B8;border:1px solid #c9d1dc"></i>Application code</span><span><i style="background:#E2F2EC;border:1px solid #c9d1dc"></i>Data and systems</span><span><i style="background:#FCEFD9;border:1px solid #c9d1dc"></i>Human decision</span><span><i style="background:#FBE6E6;border:1px solid #c9d1dc"></i>Security control</span><span><i style="background:#EEE8FA;border:1px solid #c9d1dc"></i>Evaluation and observability</span><span><i style="background:#FFFFFF;border:1px solid #c9d1dc"></i>Input or user</span></div><pre class="mermaid">flowchart LR
+  SIM[simulate_traffic.py&lt;br/&gt;faults injected]:::ext --&gt; AG[agent.py&lt;br/&gt;classify, search, status,&lt;br/&gt;escalate, answer]:::core
+  AG --&gt; TEL[telemetry.py&lt;br/&gt;OpenTelemetry spans]:::mid --&gt; J[(traces JSONL&lt;br/&gt;+ optional Jaeger/Phoenix)]:::obs
+  J --&gt; DB[dashboard.py&lt;br/&gt;SLIs vs slo.yaml]:::obs --&gt; AL{{Alert&lt;br/&gt;error budget burn}}:::human --&gt; RB[Runbook&lt;br/&gt;config.yaml fix]:::data
+  J --&gt; TX[trace_explorer.py&lt;br/&gt;slowest, failed]:::obs
+  classDef core fill:#004AAD,stroke:#004AAD,color:#fff
+  classDef mid fill:#3257B8,stroke:#3257B8,color:#fff
+  classDef data fill:#E2F2EC,stroke:#A9D7C4,color:#174F3C
+  classDef human fill:#FCEFD9,stroke:#EDC98A,color:#6B4300
+  classDef sec fill:#FBE6E6,stroke:#EBB0B0,color:#8A1C1C
+  classDef obs fill:#EEE8FA,stroke:#C8B8EE,color:#43307A
+  classDef ext fill:#fff,stroke:#9AA6C2,color:#15213F</pre><h2 id="tools">Tools and tech stack</h2><p>Everything is free and open source, and runs on your own laptop.</p><div class="tools"><div><b>OpenTelemetry SDK</b><span>traces and spans</span></div><div><b>JSONL exporter</b><span>local trace store</span></div><div><b>Jaeger or Phoenix (optional)</b><span>live trace UI</span></div><div><b>YAML SLOs</b><span>agreed objectives</span></div><div><b>Runbooks</b><span>practised incident response</span></div><div><b>Ollama</b><span>the agent&#x27;s model</span></div></div><div class="callout warn"><span class="lbl">Note</span><p>Tickets, users and services are <strong>synthetic</strong>.</p></div>
+<h2 id="the-scenario">The scenario</h2>
+<p><strong>Kempen Group IT</strong> (fictional) runs an AI agent that handles first-line service-desk tickets: it classifies them, searches the knowledge base, checks service status, escalates security and P1 tickets to humans, and answers the user. It handles 2,000 tickets a week.</p>
+<p>Last month it silently mis-routed phishing reports as "access" tickets for two days. Nobody noticed until an auditor asked. The CIO now wants: <strong>you see problems before users do, you know where they come from, and you have a practised incident process.</strong></p>
+<h2 id="what-you-will-achieve">What you will achieve</h2>
+<ul>
+<li>Instrument an agent with <strong>OpenTelemetry</strong>: one <strong>trace per ticket</strong>, spans for each LLM and tool call, <strong>GenAI semantic-convention attributes</strong> (model, tokens), and <strong>trace-correlated logs</strong>.</li>
+<li>Define <strong>SLIs and SLOs</strong> for an AI system: availability, latency, tool errors, <strong>quality</strong> (classification accuracy), <strong>cost</strong> (tokens), escalation rate. Compute the <strong>error-budget burn</strong>.</li>
+<li>Detect four realistic failure modes from telemetry: <strong>provider latency, tool outage, prompt regression (silent quality drop), cost spike</strong>.</li>
+<li>Run an <strong>incident drill</strong> with a hidden fault: detect → diagnose → mitigate with a runbook → verify → write a <strong>blameless post-incident review</strong>.</li>
+</ul>
+<p><strong>Deliverables:</strong> your diagnosis of the mystery incident with evidence (trace ids), before/after dashboards, and <code>templates/incident_report.md</code>.</p>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent.py</code></td>
+<td>The instrumented agent (one ticket = one trace)</td>
+</tr>
+<tr>
+<td><code>telemetry.py</code></td>
+<td>OpenTelemetry setup: JSONL span exporter (+ optional OTLP to Jaeger/Phoenix), logs with <code>trace_id</code></td>
+</tr>
+<tr>
+<td><code>simulate_traffic.py</code></td>
+<td>Runs a batch of tickets, optionally with a fault (or a hidden 🎲 one)</td>
+</tr>
+<tr>
+<td><code>dashboard.py</code></td>
+<td>SLIs from traces vs <code>slo.yaml</code>, alerts, error budget, breakdown by span</td>
+</tr>
+<tr>
+<td><code>trace_explorer.py</code></td>
+<td>Trace trees: last, slowest, failed, by id</td>
+</tr>
+<tr>
+<td><code>config.yaml</code></td>
+<td>Runtime levers you change to mitigate</td>
+</tr>
+<tr>
+<td><code>slo.yaml</code></td>
+<td>Agreed SLOs</td>
+</tr>
+<tr>
+<td><code>runbooks/</code></td>
+<td>One runbook per alert type</td>
+</tr>
+<tr>
+<td><code>templates/</code></td>
+<td>Incident report and severity matrix</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="step-1-one-ticket-one-trace-15-min">Step 1: One ticket, one trace (15 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python data/generate_tickets.py
+python agent.py &quot;VPN keeps disconnecting every 5 minutes&quot;
+python trace_explorer.py --last
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>The JSON reply, then a trace tree:</p></div>
+<pre><code>ticket.handle             45.2 ms  id=INC-DEMO category=network priority=P3 outcome=answered ...
+  └─ chat classify        16.1 ms  model=qwen2.5:7b input_tokens=46 output_tokens=15
+  └─ tool kb_search        0.0 ms  attempt=1
+  └─ tool service_status   0.1 ms
+  └─ chat answer          28.9 ms  model=qwen2.5:7b input_tokens=97 output_tokens=60
+</code></pre>
+<div class="callout do"><span class="lbl">Do</span><p>open <code>output/spans.jsonl</code> (one line per span) and <code>output/agent.log</code>. Find the same <code>trace_id</code> in both. Then read <code>llm_call()</code> in <code>agent.py</code>: which <code>gen_ai.*</code> attributes are set and why are they standardised?</p></div>
+<div class="callout optional"><span class="lbl">Optional — live trace UI</span><p>start Jaeger or Phoenix (commands at the top of <code>telemetry.py</code>), <code>pip install opentelemetry-exporter-otlp</code>, set <code>OTEL_EXPORTER_OTLP_ENDPOINT</code>, and run the agent again. The same spans appear in the UI.</p></div>
+<h2 id="step-2-slos-and-a-normal-day-15-min">Step 2: SLOs and a normal day (15 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>read <code>slo.yaml</code>. For each SLI write down <strong>who</strong> in the business cares about it (service owner, CISO, finance…).</p></div>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python simulate_traffic.py --tag baseline
+python dashboard.py --tag baseline
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>60 tickets, all SLIs <code>🟢 ok</code>, error-budget burn <code>0.0×</code>, and a breakdown per span type.</p></div>
+<div class="callout think"><span class="lbl">Think</span><p><code>classification_accuracy</code> needs labelled tickets. In production you rarely have labels. How would you measure it? (Sample review by an analyst, user feedback, LLM judge, delayed labels from ticket closure codes.)</p></div>
+<blockquote>
+<p>With a real local model, latency and tokens are much higher: run the baseline first and re-baseline <code>latency_p95_ms</code> and <code>tokens_per_ticket</code> in <code>slo.yaml</code> (p95 × 1.5).</p>
+</blockquote>
+<h2 id="step-3-learn-the-four-failure-modes-20-min">Step 3: Learn the four failure modes (20 min)</h2>
+<p>Run each fault, look at the dashboard, and find the evidence in the traces. Fill the table.</p>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python simulate_traffic.py --tag f1 --fault latency
+python dashboard.py --tag f1 --compare baseline
+python trace_explorer.py --tag f1 --slowest 2
+</code></pre>
+<p>Repeat with <code>--fault kb_outage</code> (tag f2), <code>--fault model_drift</code> (f3) and <code>--fault cost_spike</code> (f4). For f2 also try <code>python trace_explorer.py --tag f2 --errors</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Fault</th>
+<th>Alert(s) that fire</th>
+<th>Span that shows the cause</th>
+<th>What a user would notice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>latency</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>kb_outage</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>model_drift</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>cost_spike</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="callout expect"><span class="lbl">Expected</span><p>Expected alerts offline: latency → <code>latency_p95_ms</code>; kb_outage → <code>availability</code> + <code>tool_error_rate</code> with a <strong>fast error-budget burn</strong>; model_drift → <code>classification_accuracy</code> only; cost_spike → <code>tokens_per_ticket</code> only.</p></div>
+<div class="callout think"><span class="lbl">Think</span><p><code>model_drift</code> produces <strong>no errors and no slowness</strong>. Without a quality SLI, how long would it go unnoticed? Which ticket category does it break, and why is that the dangerous one?</p></div>
+<h2 id="step-4-incident-drill-35-min">Step 4: Incident drill 🎲 (35 min)</h2>
+<p>Roles: <strong>Incident commander</strong> (decides, keeps time), <strong>Investigator</strong> (dashboard, traces, logs), <strong>Comms</strong> (status updates, timeline).</p>
+<div class="callout run"><span class="lbl">Run</span><p>The instructor (or one of you, without looking) starts the incident:</p></div>
+<pre><code class="language-bash">python simulate_traffic.py --tag incident --mystery
+</code></pre>
+<ol>
+<li><strong>Detect (5 min):</strong> <code>python dashboard.py --tag incident --compare baseline</code>. Which alerts fire? Set a severity with <code>templates/severity_matrix.md</code>.</li>
+<li><strong>Diagnose (10 min):</strong> follow the matching runbook in <code>runbooks/</code>. Collect <strong>evidence</strong>: 2 trace ids, the span, the attribute or exception that shows the cause.</li>
+<li><strong>Mitigate (10 min):</strong> change <strong>one</strong> lever in <code>config.yaml</code> (as the runbook says), then verify:
+   <code>bash
+   python simulate_traffic.py --tag mitigated --fault &lt;the fault you diagnosed&gt;
+   python dashboard.py --tag mitigated --compare incident</code>
+   👀 All SLIs <code>🟢 ok</code>.</li>
+<li><strong>Confirm:</strong> <code>python simulate_traffic.py --reveal</code>. Were you right?</li>
+<li><strong>Comms:</strong> every 10 minutes, Comms writes a 3-line status update (impact, what we know, next update).</li>
+</ol>
+<p>Reset <code>config.yaml</code> afterwards (or keep the mitigation and discuss: is it a permanent fix or a workaround?).</p>
+<h2 id="step-5-post-incident-review-15-min">Step 5: Post-incident review (15 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>complete <code>templates/incident_report.md</code>: impact in numbers (tickets, SLO values, burn rate, cost), timeline, evidence, root cause with 5-Why, and <strong>at least one action each</strong> to <em>prevent</em>, <em>detect faster</em> and <em>mitigate faster</em>.</p></div>
+<div class="callout present"><span class="lbl">Present</span><p>3-minute readout to the "CIO" (instructor).</p></div>
+<hr />
+<h2 id="self-check">✅ Self-check</h2>
+<div class="callout run"><span class="lbl">Run</span><p><code>python check_lab.py</code> should end with <code>35/35 checks passed</code> (about 1 minute: it runs every fault and every mitigation).</p></div>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>no tickets with run tag</code></td>
+<td>Run <code>simulate_traffic.py --tag &lt;name&gt;</code> first; tags are case-sensitive</td>
+</tr>
+<tr>
+<td>Dashboard mixes old runs</td>
+<td>Use a new tag, or delete <code>output/spans.jsonl</code> to start clean</td>
+</tr>
+<tr>
+<td>OTLP exporter error</td>
+<td><code>pip install opentelemetry-exporter-otlp</code>; endpoint <code>http://localhost:4318</code> for HTTP</td>
+</tr>
+<tr>
+<td>Real model: everything breaches latency</td>
+<td>Re-baseline <code>slo.yaml</code> (Step 2 note)</td>
+</tr>
+<tr>
+<td><code>kb_outage</code> numbers differ between runs</td>
+<td>It fails randomly (~50% per call). That is realistic: look at rates, not single tickets</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stretch-goals">🚀 Stretch goals</h2>
+<ol>
+<li><strong>Metrics pipeline:</strong> add OpenTelemetry <strong>metrics</strong> (counter <code>tickets_total{outcome}</code>, histogram <code>ticket_duration_ms</code>) with an OTLP exporter → Prometheus → Grafana; build the same dashboard there.</li>
+<li><strong>Burn-rate alerting:</strong> implement multi-window alerts (e.g. 1 h and 6 h windows) as in the Google SRE workbook.</li>
+<li><strong>Langfuse or Phoenix:</strong> send the traces there and use its built-in LLM views (tokens, cost, prompt versions); add user-feedback scores to traces.</li>
+<li><strong>Synthetic probe:</strong> a scheduled job sends 5 known tickets every 10 minutes and alerts if a security ticket is not escalated.</li>
+</ol>
+<h2 id="how-you-are-assessed">How you are assessed</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instrumentation understood</td>
+<td>Explain the trace tree, GenAI attributes and log correlation</td>
+</tr>
+<tr>
+<td>SLO thinking</td>
+<td>SLIs mapped to stakeholders; quality and cost SLIs justified</td>
+</tr>
+<tr>
+<td>Diagnosis with evidence</td>
+<td>Correct mystery diagnosis with trace ids and the decisive span</td>
+</tr>
+<tr>
+<td>Incident practice</td>
+<td>Mitigation verified with data; blameless report with prevent/detect/mitigate actions</td>
+</tr>
+</tbody>
+</table><div class="pager"><a href="module-11.html"><small>← Previous</small>Module 11 Lab: Pharmaceutical Knowledge Assistant Deployment Pipeline</a><a href="module-13.html" style="text-align:right"><small>Next →</small>Module 13 Lab: Manufacturing Human-Agent Workflow and Adoption Kit</a></div></article></div>
+<footer><div class="wrap">All companies, people and data in these labs are fictional and synthetic. Regulatory references are for orientation only.</div></footer>
+<script src="assets/labs.js"></script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral"});</script></body></html>

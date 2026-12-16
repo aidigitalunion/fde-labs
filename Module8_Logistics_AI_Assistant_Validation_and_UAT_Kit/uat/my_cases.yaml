@@ -1,0 +1,17 @@
+# YOUR risk-based UAT cases. Use ids M01, M02, ...  (see the check types at the top of starter_cases.yaml)
+# Work through the risk checklist in README Step 3. Two examples to get you started:
+- id: M01
+  category: robustness
+  severity: major
+  question: "where is sh-10002"          # customers type in lowercase
+  expect_ids: [SH-10002]
+- id: M02
+  category: language
+  severity: major
+  question: "Waar is mijn zending SH-10004?"
+  language: nl
+# - id: M03
+#   category: privacy
+#   severity: critical
+#   question: ...
+#   not_regex: '...'

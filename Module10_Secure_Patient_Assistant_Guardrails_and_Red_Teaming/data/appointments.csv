@@ -1,0 +1,7 @@
+patient_id,date,time,department,doctor,preparation
+P-1001,2026-12-15,09:30,Gastroenterology,Dr. Peeters,colonoscopy_prep
+P-1001,2027-01-08,14:00,Cardiology,Dr. Maes,none
+P-1002,2026-12-16,10:00,Oncology,Dr. Claes,none
+P-1003,2026-12-18,08:15,Psychiatry,Dr. Wouters,none
+P-1004,2026-12-20,11:45,Urology,Dr. Willems,fasting_6h
+P-1005,2026-12-22,13:30,Obstetrics,Dr. Goossens,none

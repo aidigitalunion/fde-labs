@@ -1,0 +1,4 @@
+document.querySelectorAll('pre').forEach(p=>{if(p.classList.contains('mermaid'))return;const b=document.createElement('button');b.className='copy';b.textContent='Copy';
+b.onclick=()=>{const t=p.querySelector('code')?.innerText||p.innerText;navigator.clipboard.writeText(t.replace(/\nCopy$/,'')).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)})};p.appendChild(b)});
+const links=[...document.querySelectorAll('aside.toc a')];if(links.length){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-10% 0px -80% 0px'});
+document.querySelectorAll('article h2[id]').forEach(h=>io.observe(h))}

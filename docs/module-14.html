@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 14 Lab: Retail AI Business Value and ROI Dashboard — Digital Union AI Academy · FDE Labs</title><meta name="description" content="16 practical labs for Forward Deployed Engineers — open-source tools, synthetic data, step-by-step guidance.">
+<link rel="stylesheet" href="assets/labs.css"></head><body>
+<header class="site"><div class="in"><a class="brand" href="index.html">Digital Union AI Academy · FDE Labs</a><nav><a href="index.html">All labs</a><a href="setup.html">Setup</a><a href="https://github.com/aidigitalunion/fde-labs">GitHub</a></nav></div></header>
+<div class="layout"><aside class="toc"><b>On this page</b><a href="#learn">What you will learn</a><a href="#architecture">Architecture</a><a href="#tools">Tools and tech stack</a><a href="#the-scenario">The scenario</a><a href="#what-you-will-achieve">What you will achieve</a><a href="#files">Files</a><a href="#step-1-look-at-the-data-like-a-sceptic-15-min">Step 1: Look at the data like a sceptic (15 min)</a><a href="#step-2-three-ways-to-measure-one-right-answer-20-min">Step 2: Three ways to measure, one right answer (20 min)</a><a href="#step-3-from-effect-to-euros-20-min">Step 3: From effect to euros (20 min)</a><a href="#step-4-how-sure-are-we-15-min">Step 4: How sure are we? (15 min)</a><a href="#step-5-ai-written-summary-human-checked-numbers-15-min">Step 5: AI-written summary, human-checked numbers (15 min)</a><a href="#step-6-recommendation-20-min">Step 6: Recommendation (20 min)</a><a href="#self-check">✅ Self-check</a><a href="#troubleshooting">Troubleshooting</a><a href="#stretch-goals">🚀 Stretch goals</a><a href="#how-you-are-assessed">How you are assessed</a></aside><article><div class="crumb"><a href="index.html">All labs</a> › Module 14</div><h1>Module 14 Lab: Retail AI Business Value and ROI Dashboard</h1><div class="meta"><span><b>Industry:</b> Retail</span><span><b>Time:</b> 120 minutes</span><span><b>Work in:</b> pairs</span><span><b>Cost:</b> €0</span><span><b>Folder:</b> <code>Module14_Retail_AI_Business_Value_and_ROI_Dashboard</code></span></div><div class="callout"><span class="lbl">Before you start</span><p>Complete the <a href="setup.html">setup</a> once (clone the repository, create the virtual environment, choose a model). Then open a terminal in the <code>Module14_Retail_AI_Business_Value_and_ROI_Dashboard</code> folder of the repository, activate the virtual environment, and follow the steps below. Check your work at any time with <code>python check_lab.py</code>.</p></div><h2 id="learn">What you will learn</h2><ul class="learn"><li>Measure a pilot properly: naive before-after versus difference-in-differences against control stores.</li><li>Show uncertainty with a bootstrap interval instead of a single number.</li><li>Build a business case with NPV, ROI, payback and a realisation factor, each assumption with an owner.</li><li>Find the assumptions that decide the answer with sensitivity analysis.</li><li>Build an executive dashboard and a fact-checked summary for the CFO.</li></ul><h2 id="architecture">Architecture</h2><p>This is the solution you build in this lab, with the file or tool behind each box.</p><div class="legend"><span><i style="background:#004AAD;border:1px solid #c9d1dc"></i>AI and core logic</span><span><i style="background:#3257B8;border:1px solid #c9d1dc"></i>Application code</span><span><i style="background:#E2F2EC;border:1px solid #c9d1dc"></i>Data and systems</span><span><i style="background:#FCEFD9;border:1px solid #c9d1dc"></i>Human decision</span><span><i style="background:#FBE6E6;border:1px solid #c9d1dc"></i>Security control</span><span><i style="background:#EEE8FA;border:1px solid #c9d1dc"></i>Evaluation and observability</span><span><i style="background:#FFFFFF;border:1px solid #c9d1dc"></i>Input or user</span></div><pre class="mermaid">flowchart LR
+  D[(store_weeks.csv&lt;br/&gt;40 stores, 24 weeks)]:::data --&gt; NV[Naive methods&lt;br/&gt;vendor view]:::sec
+  D --&gt; DID[Difference in differences&lt;br/&gt;vs control stores]:::core --&gt; BS[Bootstrap&lt;br/&gt;uncertainty]:::core
+  DID --&gt; BC[Business case&lt;br/&gt;120 stores, 3 years]:::core
+  AS[assumptions.yaml&lt;br/&gt;owners]:::human --&gt; BC --&gt; SENS[Sensitivity&lt;br/&gt;tornado]:::mid
+  SENS --&gt; DASH[dashboard.py&lt;br/&gt;Streamlit sliders]:::data
+  SENS --&gt; SUM[exec_summary.py&lt;br/&gt;LLM + number fact-check]:::core --&gt; CFO{{CFO one-pager}}:::human
+  classDef core fill:#004AAD,stroke:#004AAD,color:#fff
+  classDef mid fill:#3257B8,stroke:#3257B8,color:#fff
+  classDef data fill:#E2F2EC,stroke:#A9D7C4,color:#174F3C
+  classDef human fill:#FCEFD9,stroke:#EDC98A,color:#6B4300
+  classDef sec fill:#FBE6E6,stroke:#EBB0B0,color:#8A1C1C
+  classDef obs fill:#EEE8FA,stroke:#C8B8EE,color:#43307A
+  classDef ext fill:#fff,stroke:#9AA6C2,color:#15213F</pre><h2 id="tools">Tools and tech stack</h2><p>Everything is free and open source, and runs on your own laptop.</p><div class="tools"><div><b>pandas + numpy</b><span>effect estimates</span></div><div><b>Bootstrap</b><span>uncertainty range</span></div><div><b>YAML assumptions</b><span>owners per line</span></div><div><b>Streamlit</b><span>ROI dashboard with sliders</span></div><div><b>Ollama</b><span>executive summary, fact-checked by code</span></div><div><b>statsmodels (stretch)</b><span>regression DiD</span></div></div><div class="callout warn"><span class="lbl">Note</span><p>"Kempen Fresh", its stores and all figures are <strong>synthetic</strong>. Financial outputs are training examples, not investment advice.</p></div>
+<h2 id="the-scenario">The scenario</h2>
+<p><strong>Kempen Fresh</strong> (fictional, 120 supermarkets) ran a 12-week pilot of an AI replenishment assistant in 12 stores: it proposes daily orders for fresh products and explains them to the store team. The vendor's slide says <em>"−1.5 points stock-outs, 3× ROI"</em>. The operations director wants to roll out to all stores.</p>
+<p>The CFO asks you: <em>"What did the pilot really deliver, what is it worth at scale, what does it cost, and how sure are we?"</em></p>
+<h2 id="what-you-will-achieve">What you will achieve</h2>
+<ul>
+<li>See how <strong>naive measurement</strong> misleads: before/after (seasonality) and pilot-vs-control (selection bias).</li>
+<li>Measure the real effect with <strong>difference-in-differences</strong> and a <strong>bootstrap confidence interval</strong>.</li>
+<li>Turn effects into money: <strong>benefit tree</strong>, hard vs soft benefits, full <strong>cost of ownership</strong> (including LLM tokens), <strong>NPV, ROI, payback</strong>.</li>
+<li>Show <strong>sensitivity</strong> (tornado) and build an interactive <strong>Streamlit ROI dashboard</strong>.</li>
+<li>Let an LLM write the executive summary, and <strong>fact-check its numbers in code</strong>.</li>
+</ul>
+<p><strong>Deliverables:</strong> <code>output/value_report.md</code>, a dashboard demo, <code>templates/cfo_one_pager.md</code>, and <code>templates/benefits_realisation_plan.md</code>.</p>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/generate_pilot.py</code></td>
+<td>40 stores × 24 weeks (<code>data/store_weeks.csv</code>); read its docstring <strong>after</strong> Step 2</td>
+</tr>
+<tr>
+<td><code>assumptions.yaml</code></td>
+<td>Finance, rollout and cost assumptions (each needs an owner)</td>
+</tr>
+<tr>
+<td><code>value_model.py</code></td>
+<td>Effects (3 methods), bootstrap interval, business case, sensitivity → <code>output/value_report.md</code></td>
+</tr>
+<tr>
+<td><code>dashboard.py</code></td>
+<td>Streamlit ROI dashboard with assumption sliders</td>
+</tr>
+<tr>
+<td><code>exec_summary.py</code></td>
+<td>LLM-written summary + number fact-check</td>
+</tr>
+<tr>
+<td><code>templates/</code></td>
+<td>KPI tree, benefits realisation plan, CFO one-pager</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="step-1-look-at-the-data-like-a-sceptic-15-min">Step 1: Look at the data like a sceptic (15 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python data/generate_pilot.py
+python -c &quot;import pandas as pd; d=pd.read_csv('data/store_weeks.csv'); print(d.groupby(['group','period'])[['sales_eur','stockout_rate','waste_eur','ordering_hours']].mean().round(3))&quot;
+</code></pre>
+<div class="callout do"><span class="lbl">Do</span><p>answer from the table only:</p></div>
+<ol>
+<li>Were the pilot stores comparable with the control stores <strong>before</strong> the pilot?</li>
+<li>What happened to the <strong>control</strong> stores between the two periods? Why might that be?</li>
+</ol>
+<h2 id="step-2-three-ways-to-measure-one-right-answer-20-min">Step 2: Three ways to measure, one right answer (20 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python value_model.py
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>Section 1 of the output:</p></div>
+<table>
+<thead>
+<tr>
+<th>KPI</th>
+<th>Naive before/after</th>
+<th>Naive pilot vs control</th>
+<th><strong>Diff-in-diff</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lost sales €/store/week</td>
+<td>+66</td>
+<td>−1,029</td>
+<td><strong>−600</strong></td>
+</tr>
+<tr>
+<td>Fresh waste €/store/week</td>
+<td>−168</td>
+<td>−286</td>
+<td><strong>−291</strong></td>
+</tr>
+<tr>
+<td>Ordering hours</td>
+<td>−1.4</td>
+<td>−4.3</td>
+<td><strong>−2.9</strong></td>
+</tr>
+<tr>
+<td>Stock-out rate</td>
+<td>−0.16 pts</td>
+<td>−1.45 pts</td>
+<td><strong>−0.51 pts</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="callout do"><span class="lbl">Do</span><p>explain each column in one sentence:</p></div>
+<ul>
+<li><strong>Before/after</strong> on pilot stores mixes the AI effect with the <strong>busy season</strong> (lost sales even go <em>up</em>).</li>
+<li><strong>Pilot vs control</strong> mixes the AI effect with <strong>which stores were chosen</strong> (the best-run ones).</li>
+<li><strong>Diff-in-diff</strong> subtracts the control stores' change, removing both, assuming both groups would have moved in parallel without the AI.</li>
+</ul>
+<p>Now read the docstring of <code>data/generate_pilot.py</code>: the true effects were planted. Which method found them?</p>
+<div class="callout run"><span class="lbl">Run</span><p>Look at the trends yourself:</p></div>
+<pre><code class="language-bash">streamlit run dashboard.py
+</code></pre>
+<p>Choose KPI <code>stockout_rate</code>: the lines are apart <em>before</em> week 12 (selection), both rise after week 12 (season), and the gap widens (AI effect).</p>
+<div class="callout think"><span class="lbl">Think</span><p>the "parallel trends" assumption. How would you check it? (Look at the weeks before the pilot: were both lines moving in parallel?)</p></div>
+<h2 id="step-3-from-effect-to-euros-20-min">Step 3: From effect to euros (20 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>read <code>business_case()</code> in <code>value_model.py</code> and <code>assumptions.yaml</code>. In section 2 of <code>output/value_report.md</code>:</p></div>
+<div class="callout expect"><span class="lbl">Expected</span><p>Benefit ≈ €3.2 M/year at full run-rate; run cost ≈ €1.8 M/year (LLM tokens only ≈ €1.6 k!); one-off €1.2 M; <strong>NPV ≈ €1.0 M, ROI 22%, payback 24 months</strong>.</p></div>
+<div class="cmdlabel think">Think</div>
+<ol>
+<li>Why is the hours benefit multiplied by <code>hours_benefit_realisation: 0.5</code>? When is saved time a <strong>hard</strong> benefit?</li>
+<li>The LLM cost is tiny. What dominates the cost, and who should negotiate it?</li>
+<li>Section 3: with the vendor's style of measurement (pilot vs control), NPV is €2.9 M. With before/after it is <strong>negative</strong>. What decision would each have led to?</li>
+</ol>
+<h2 id="step-4-how-sure-are-we-15-min">Step 4: How sure are we? (15 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>read section 4 (sensitivity). Which two drivers can turn NPV negative at −30%?</p></div>
+<div class="callout run"><span class="lbl">Run</span><p>Play with the dashboard sidebar:</p></div>
+<ul>
+<li>Set the <strong>haircut</strong> to 20% (prudence). Is the case still positive?</li>
+<li>Find the <strong>licence price per store</strong> at which NPV = 0. That is your negotiation walk-away price.</li>
+<li>Reduce <strong>stores in rollout</strong> to 60. What happens, and why? (Fixed costs.)</li>
+</ul>
+<h2 id="step-5-ai-written-summary-human-checked-numbers-15-min">Step 5: AI-written summary, human-checked numbers (15 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python exec_summary.py
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>A 5-sentence draft, then:</p></div>
+<pre><code>Fact-check: ❌ numbers NOT in the value model: 25,000 — fix before sending.
+</code></pre>
+<p>The model "helpfully" estimated yearly hours. Is it right? Compute it (2.9 h × 52 weeks × 120 stores). Even if close, <strong>a number nobody can trace is not allowed in a CFO paper</strong>: either add it to <code>approved_numbers()</code> with its formula, or remove it.</p>
+<p>With a real model, run it 2–3 times: do invented numbers appear?</p>
+<h2 id="step-6-recommendation-20-min">Step 6: Recommendation (20 min)</h2>
+<div class="cmdlabel do">Do</div>
+<ol>
+<li>Complete <code>templates/kpi_tree.md</code> with the numbers.</li>
+<li>Complete <code>templates/benefits_realisation_plan.md</code>. Key design: roll out in <strong>waves</strong> so not-yet-live stores stay a control group, with a <strong>stage gate</strong> after wave 1 on the lower bound of the waste-effect interval.</li>
+<li>Complete <code>templates/cfo_one_pager.md</code>.</li>
+</ol>
+<div class="callout present"><span class="lbl">3-minute pitch</span><p>to the "CFO" (instructor): decision, number, why we trust it, biggest risk, conditions.</p></div>
+<hr />
+<h2 id="self-check">✅ Self-check</h2>
+<div class="callout run"><span class="lbl">Run</span><p><code>python check_lab.py</code> should end with <code>9/9 checks passed</code>.</p></div>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dashboard numbers differ from the report</td>
+<td>The sidebar changes assumptions; reset by reloading the page</td>
+</tr>
+<tr>
+<td><code>value_numbers.json was computed with 'naive_...'</code></td>
+<td>Re-run <code>python value_model.py</code> (default method) before <code>exec_summary.py</code></td>
+</tr>
+<tr>
+<td>Want different numbers</td>
+<td>Change the planted effects in <code>data/generate_pilot.py</code>, regenerate, and see if DiD still finds them</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stretch-goals">🚀 Stretch goals</h2>
+<ol>
+<li><strong>Regression DiD:</strong> <code>pip install statsmodels</code> and estimate <code>kpi ~ treated*post + C(store) + C(week)</code> with clustered standard errors; compare with the 2×2 DiD.</li>
+<li><strong>Parallel-trends test:</strong> run a "placebo" DiD on weeks 1–6 vs 7–12 (no AI yet). It should be ≈ 0.</li>
+<li><strong>Monte Carlo NPV:</strong> draw effects from the bootstrap distribution and assumptions from ranges; report P(NPV &lt; 0).</li>
+</ol>
+<h2 id="how-you-are-assessed">How you are assessed</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Causal measurement</td>
+<td>Explains why naive methods fail and DiD works, with the numbers</td>
+</tr>
+<tr>
+<td>Financial rigour</td>
+<td>Complete cost of ownership, hard vs soft benefits, NPV/ROI/payback</td>
+</tr>
+<tr>
+<td>Uncertainty</td>
+<td>Interval, sensitivity, walk-away licence price</td>
+</tr>
+<tr>
+<td>Executive communication</td>
+<td>Fact-checked summary, one-pager, stage-gated recommendation</td>
+</tr>
+</tbody>
+</table><div class="pager"><a href="module-13.html"><small>← Previous</small>Module 13 Lab: Manufacturing Human-Agent Workflow and Adoption Kit</a><a href="module-15.html" style="text-align:right"><small>Next →</small>Module 15 Capstone: Intelligent Supply Chain Exception Agent</a></div></article></div>
+<footer><div class="wrap">All companies, people and data in these labs are fictional and synthetic. Regulatory references are for orientation only.</div></footer>
+<script src="assets/labs.js"></script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral"});</script></body></html>

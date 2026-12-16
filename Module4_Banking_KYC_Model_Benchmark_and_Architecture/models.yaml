@@ -1,0 +1,20 @@
+# Models to benchmark. Prices in EUR per 1M tokens (use 0 for local models; add your provider's current list price for APIs).
+# Run one provider at a time; results are appended to output/benchmark_runs.csv so you can compare across providers.
+models:
+  - name: qwen2.5:3b
+    price_in: 0
+    price_out: 0
+    size: small
+  - name: qwen2.5:7b
+    price_in: 0
+    price_out: 0
+    size: medium
+  - name: llama3.1:8b
+    price_in: 0
+    price_out: 0
+    size: medium
+# Example for an OpenAI-compatible API (set LLM_PROVIDER=openai, LLM_BASE_URL, LLM_API_KEY):
+#  - name: <provider-model-id>
+#    price_in: 0.10
+#    price_out: 0.40
+#    size: small

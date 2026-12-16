@@ -1,0 +1,105 @@
+# CI/CD pipeline for the SOP Assistant. Use this folder as the ROOT of a GitHub repository (see README Step 6).
+# Stages: lint → unit tests → quality gate → build image → vulnerability scan → deploy to kind → smoke + load test → release record
+name: sop-assistant-pipeline
+
+on:
+  push: {branches: [main]}
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/sop-assistant
+  LLM_PROVIDER: mock          # CI never calls a paid model; a nightly job can run the gate with a real one
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check app tests scripts --select E,F,W --ignore E501
+      - name: Unit + API tests
+        run: pytest -q tests/test_api.py
+      - name: Quality gate (golden questions)
+        run: pytest -q -s tests/test_eval_gate.py
+      - uses: actions/upload-artifact@v4
+        with: {name: eval-scores, path: output/eval_scores.json}
+
+  build-scan:
+    needs: test
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: meta
+        run: echo "tag=$(echo $GITHUB_SHA | cut -c1-7)" >> "$GITHUB_OUTPUT"
+      - name: Build image
+        run: |
+          docker build -t $IMAGE:${{ steps.meta.outputs.tag }} \
+            --build-arg APP_VERSION=1.0.${{ github.run_number }} --build-arg GIT_SHA=${{ steps.meta.outputs.tag }} .
+          docker save $IMAGE:${{ steps.meta.outputs.tag }} -o image.tar
+      - name: Vulnerability scan (Trivy) — fail on CRITICAL
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          input: image.tar
+          severity: CRITICAL
+          exit-code: "1"
+          ignore-unfixed: true
+      - uses: actions/upload-artifact@v4
+        with: {name: image, path: image.tar, retention-days: 1}
+      - name: Push to GitHub Container Registry (main only)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker push $IMAGE:${{ steps.meta.outputs.tag }}
+
+  deploy-test-env:
+    needs: build-scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: image}
+      - uses: helm/kind-action@v1
+        with: {cluster_name: pharma, config: k8s/kind-config.yaml}
+      - name: Load image into kind and deploy
+        run: |
+          docker load -i image.tar
+          kind load docker-image $IMAGE:${{ needs.build-scan.outputs.tag }} --name pharma
+          kubectl apply -f k8s/namespace.yaml -f k8s/configmap.yaml -f k8s/service.yaml
+          sed "s#image: sop-assistant:1.0.0#image: $IMAGE:${{ needs.build-scan.outputs.tag }}#" k8s/deployment.yaml | kubectl apply -f -
+          kubectl -n sop-assistant rollout status deployment/sop-assistant --timeout=120s
+      - name: Smoke test
+        run: |
+          kubectl -n sop-assistant port-forward svc/sop-assistant 8080:80 &
+          sleep 3
+          python3 scripts/smoke_test.py http://localhost:8080
+      - name: Load test (k6)
+        uses: grafana/k6-action@v0.3.1
+        env: {BASE_URL: "http://localhost:8080"}
+        with: {filename: loadtest/k6.js}
+      - name: Roll back on failure
+        if: failure()
+        run: kubectl -n sop-assistant rollout undo deployment/sop-assistant || true
+
+  release-record:
+    needs: [deploy-test-env, build-scan]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production        # add required reviewers in GitHub → Settings → Environments = human approval gate (GxP)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements-dev.txt
+      - run: python scripts/release_record.py --version 1.0.${{ github.run_number }} --image $IMAGE:${{ needs.build-scan.outputs.tag }} --approver "${{ github.actor }}"
+      - uses: actions/upload-artifact@v4
+        with: {name: release-record, path: output/release_record_*.md}

@@ -1,0 +1,32 @@
+# Human-agent workflow for maintenance work orders at Kempen Plastics (fictional).
+# Autonomy levels:
+#   L0_manual          human does it, no agent
+#   L1_human_decides   agent suggests, human writes/decides (agent output is advisory only)
+#   L2_human_approves  agent drafts, human approves / edits / rejects before it is released
+#   L3_auto_with_audit agent releases it; humans review a sample afterwards
+# Rules are evaluated top to bottom; the first match wins. They are enforced in CODE (agent_drafter.route), not in the prompt.
+rules:
+  - name: safety-critical work never leaves human hands
+    when: {safety_related: true}
+    autonomy: L1_human_decides
+    reviewer: shift_lead
+    sla_minutes: 15
+  - name: production stop
+    when: {priority: P1}
+    autonomy: L2_human_approves
+    reviewer: shift_lead
+    sla_minutes: 15
+  - name: routine preventive tasks
+    when: {category: preventive}
+    autonomy: L3_auto_with_audit
+    reviewer: maintenance_planner
+    audit_sample: 0.2
+  - name: default
+    when: {}
+    autonomy: L2_human_approves
+    reviewer: technician
+    sla_minutes: 60
+# Keywords that make a job safety-related REGARDLESS of what the model says (deterministic override)
+safety_keywords: [hydraulic leak, guard, interlock, burn, electrical, fire, smoke, loto, lockout, crush, oil on floor]
+# Escalation when nobody decides within the SLA
+escalation: {after_sla: notify_next_level, night_shift_contact: on-call maintenance engineer}

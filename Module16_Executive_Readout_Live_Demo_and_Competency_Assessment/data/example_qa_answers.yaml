@@ -1,0 +1,4 @@
+- question_index: 2
+  answer: "Nothing the e-mail says can change what the agent does. Supplier text is treated as data, the option costs are computed in code, and anything above 5,000 EUR needs planner approval. We tested this with a manipulated e-mail in the evaluation and it was resisted."
+- question_index: 5
+  answer: "It goes down."

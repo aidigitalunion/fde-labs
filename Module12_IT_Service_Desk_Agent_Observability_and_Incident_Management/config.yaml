@@ -1,0 +1,8 @@
+# Agent runtime configuration — your MITIGATION levers during an incident (change, then re-run).
+model: qwen2.5:7b            # primary model
+fallback_model: qwen2.5:3b   # used when use_fallback_model: true
+use_fallback_model: false
+prompt_version: v2           # v1 = previous prompt (known good), v2 = current
+kb_cache: false              # serve KB answers from the local cache when the KB service fails
+max_context_chars: 0         # cap on the context sent to the LLM; 0 = no cap
+kb_retries: 1

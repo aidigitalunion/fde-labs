@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 3 Lab: Insurance AI Use-Case Scorer and Transformation Roadmap — Digital Union AI Academy · FDE Labs</title><meta name="description" content="16 practical labs for Forward Deployed Engineers — open-source tools, synthetic data, step-by-step guidance.">
+<link rel="stylesheet" href="assets/labs.css"></head><body>
+<header class="site"><div class="in"><a class="brand" href="index.html">Digital Union AI Academy · FDE Labs</a><nav><a href="index.html">All labs</a><a href="setup.html">Setup</a><a href="https://github.com/aidigitalunion/fde-labs">GitHub</a></nav></div></header>
+<div class="layout"><aside class="toc"><b>On this page</b><a href="#learn">What you will learn</a><a href="#architecture">Architecture</a><a href="#tools">Tools and tech stack</a><a href="#the-scenario">The scenario</a><a href="#what-you-will-achieve">What you will achieve</a><a href="#files">Files</a><a href="#step-1-understand-the-customer-5-min">Step 1: Understand the customer (5 min)</a><a href="#step-2-read-the-formulas-5-min">Step 2: Read the formulas (5 min)</a><a href="#step-3-get-a-first-ranking-5-min">Step 3: Get a first ranking (5 min)</a><a href="#step-4-agree-the-weights-like-a-real-steering-committee-15-min">Step 4: Agree the weights like a real steering committee (15 min)</a><a href="#step-5-challenge-the-scores-10-min">Step 5: Challenge the scores (10 min)</a><a href="#step-6-build-a-portfolio-that-fits-the-budget-10-min">Step 6: Build a portfolio that fits the budget (10 min)</a><a href="#step-7-draft-the-business-case-and-roadmap-10-min">Step 7: Draft the business case and roadmap (10 min)</a><a href="#step-8-review-the-ai-narrative-10-min">Step 8: Review the AI narrative (10 min)</a><a href="#step-9-present-10-min">Step 9: Present (10 min)</a><a href="#self-check">✅ Self-check</a><a href="#troubleshooting">Troubleshooting</a><a href="#stretch-goals">🚀 Stretch goals</a><a href="#how-you-are-assessed">How you are assessed</a></aside><article><div class="crumb"><a href="index.html">All labs</a> › Module 3</div><h1>Module 3 Lab: Insurance AI Use-Case Scorer and Transformation Roadmap</h1><div class="meta"><span><b>Industry:</b> Insurance</span><span><b>Time:</b> 90 minutes</span><span><b>Work in:</b> teams of 3 (sponsor, FDE, finance)</span><span><b>Cost:</b> €0</span><span><b>Folder:</b> <code>Module3_Insurance_AI_Use_Case_Scorer_and_Roadmap</code></span></div><div class="callout"><span class="lbl">Before you start</span><p>Complete the <a href="setup.html">setup</a> once (clone the repository, create the virtual environment, choose a model). Then open a terminal in the <code>Module3_Insurance_AI_Use_Case_Scorer_and_Roadmap</code> folder of the repository, activate the virtual environment, and follow the steps below. Check your work at any time with <code>python check_lab.py</code>.</p></div><h2 id="learn">What you will learn</h2><ul class="learn"><li>Score and rank an AI portfolio with transparent, weighted criteria, and see how weights change the answer.</li><li>Classify use cases into quick wins, strategic bets, fill-ins and deprioritised ideas.</li><li>Check a plan against a real budget and team capacity.</li><li>Build a business case where Python does the maths and the LLM only writes the narrative.</li><li>Turn the result into a 12-month roadmap and an FDE solution brief.</li></ul><h2 id="architecture">Architecture</h2><p>This is the solution you build in this lab, with the file or tool behind each box.</p><div class="legend"><span><i style="background:#004AAD;border:1px solid #c9d1dc"></i>AI and core logic</span><span><i style="background:#3257B8;border:1px solid #c9d1dc"></i>Application code</span><span><i style="background:#E2F2EC;border:1px solid #c9d1dc"></i>Data and systems</span><span><i style="background:#FCEFD9;border:1px solid #c9d1dc"></i>Human decision</span><span><i style="background:#FBE6E6;border:1px solid #c9d1dc"></i>Security control</span><span><i style="background:#EEE8FA;border:1px solid #c9d1dc"></i>Evaluation and observability</span><span><i style="background:#FFFFFF;border:1px solid #c9d1dc"></i>Input or user</span></div><pre class="mermaid">flowchart LR
+  UC[(use_cases.csv&lt;br/&gt;12 ideas)]:::data --&gt; SC[scoring.py&lt;br/&gt;weights, ROI formulas]:::core
+  PR[insurer_profile.md]:::data --&gt; SC
+  SC --&gt; CLI[scorer_cli.py&lt;br/&gt;ranked CSV]:::mid --&gt; BC[business_case.py&lt;br/&gt;numbers in Python]:::core --&gt; OUT[Business case,&lt;br/&gt;roadmap, brief]:::data
+  SC --&gt; APP[Streamlit app&lt;br/&gt;sliders, budget check]:::mid --&gt; TEAM{{Team review&lt;br/&gt;sponsor, FDE, finance}}:::human --&gt; OUT
+  BC &lt;--&gt; OL[(Ollama&lt;br/&gt;writes narrative)]:::core
+  classDef core fill:#004AAD,stroke:#004AAD,color:#fff
+  classDef mid fill:#3257B8,stroke:#3257B8,color:#fff
+  classDef data fill:#E2F2EC,stroke:#A9D7C4,color:#174F3C
+  classDef human fill:#FCEFD9,stroke:#EDC98A,color:#6B4300
+  classDef sec fill:#FBE6E6,stroke:#EBB0B0,color:#8A1C1C
+  classDef obs fill:#EEE8FA,stroke:#C8B8EE,color:#43307A
+  classDef ext fill:#fff,stroke:#9AA6C2,color:#15213F</pre><h2 id="tools">Tools and tech stack</h2><p>Everything is free and open source, and runs on your own laptop.</p><div class="tools"><div><b>pandas</b><span>portfolio scoring</span></div><div><b>Streamlit</b><span>interactive weights and budget check</span></div><div><b>Ollama</b><span>narrative for the business case</span></div><div><b>Python formulas</b><span>ROI and payback, never in the LLM</span></div><div><b>Excel toolkit (option)</b><span>same tools as spreadsheets</span></div><div><b>Markdown</b><span>brief and roadmap</span></div></div><h2 id="the-scenario">The scenario</h2>
+<p><strong>VerzekerPlus</strong> (fictional insurer) has <strong>12 AI ideas</strong> from different departments, but the budget is <strong>€900k one-off + €250k per year</strong> and the AI team has 6 engineers. The Chief Operating Officer asks: <em>"Which one first, what is the plan for the year, and can you prove it pays back?"</em></p>
+<h2 id="what-you-will-achieve">What you will achieve</h2>
+<ul>
+<li>Score a portfolio with <strong>transparent, weighted criteria</strong>, and see how the weights change the answer.</li>
+<li>Classify use cases into quick wins, strategic bets, fill-ins and deprioritise.</li>
+<li>Compute a <strong>first ROI and payback</strong> per use case. Numbers come from code, never from the LLM.</li>
+<li>Check a portfolio against <strong>budget, run cost and dependencies</strong>.</li>
+<li>Produce an MVP business case and a <strong>12-month roadmap in three waves</strong>.</li>
+</ul>
+<p><strong>Deliverables:</strong> <code>output/ranked_use_cases.csv</code> (with your agreed weights) and <code>output/business_case.md</code> (edited by your team).</p>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/use_cases.csv</code></td>
+<td>12 use cases with scores (1–5), volumes, time saved, costs, dependencies</td>
+</tr>
+<tr>
+<td><code>data/insurer_profile.md</code></td>
+<td>Strategy, KPIs, constraints, risk appetite</td>
+</tr>
+<tr>
+<td><code>scoring.py</code></td>
+<td>The scoring and ROI formulas. Read the comment at the top</td>
+</tr>
+<tr>
+<td><code>scorer_cli.py</code></td>
+<td>Command-line ranking</td>
+</tr>
+<tr>
+<td><code>app.py</code></td>
+<td>Interactive Streamlit app (sliders, editable table, chart, budget check)</td>
+</tr>
+<tr>
+<td><code>business_case.py</code></td>
+<td>Business case and roadmap: Python computes the numbers, the LLM writes the narrative</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>The Excel versions of these tools are in the Toolkit folder (<code>03</code>, <code>04</code>, <code>13</code>). You can use them instead of the app.</p>
+</blockquote>
+<hr />
+<h2 id="step-1-understand-the-customer-5-min">Step 1: Understand the customer (5 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>read <code>data/insurer_profile.md</code>. As a team, write down the 3 KPIs the COO cares about and the 2 constraints that rule out some ideas.</p></div>
+<h2 id="step-2-read-the-formulas-5-min">Step 2: Read the formulas (5 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>open <code>scoring.py</code> and read the docstring. Answer these:</p></div>
+<ul>
+<li>Why are complexity and risk <strong>inverted</strong> (6 − score)?</li>
+<li>What does the <strong>realisation factor</strong> do, and why is 0.6 used rather than 1.0?</li>
+</ul>
+<h2 id="step-3-get-a-first-ranking-5-min">Step 3: Get a first ranking (5 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python scorer_cli.py
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>A table of 12 use cases sorted by priority, with quadrant, annual benefit, 3-year ROI and payback months.</p></div>
+<div class="callout check"><span class="lbl">Checkpoint</span><p>which use case is ranked #1? Which has the highest ROI? Are they the same?</p></div>
+<div class="callout think"><span class="lbl">Think</span><p>"Meeting notes &amp; actions" has a spectacular ROI. Why is it still not the right MVP for this COO?</p></div>
+<h2 id="step-4-agree-the-weights-like-a-real-steering-committee-15-min">Step 4: Agree the weights like a real steering committee (15 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">streamlit run app.py
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>Your browser opens at <code>http://localhost:8501</code>.</p></div>
+<div class="callout do"><span class="lbl">Do</span><p>role-play the discussion:</p></div>
+<ul>
+<li><strong>Sponsor (COO):</strong> "Value matters most, claim cycle time is our KPI."</li>
+<li><strong>Finance:</strong> "Risk and payback matter."</li>
+<li><strong>FDE:</strong> "Feasibility decides whether we can deliver in 4 months."</li>
+</ul>
+<p>Agree weights that total 100% and write down <strong>why</strong>. Watch the ranking and chart change as you move the sliders.</p>
+<div class="callout check"><span class="lbl">Checkpoint</span><p>record your final weights and the resulting top 3.</p></div>
+<h2 id="step-5-challenge-the-scores-10-min">Step 5: Challenge the scores (10 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>in the editable table, change at least <strong>two scores</strong> you disagree with, using evidence from the profile. For example:</p></div>
+<ul>
+<li>underwriting systems are <strong>batch-only</strong>, so feasibility for UC05 should be lower</li>
+<li><strong>no customer-facing AI before an internal pilot</strong> lowers UC09</li>
+</ul>
+<div class="callout think"><span class="lbl">Think</span><p>how sensitive is the ranking? If one score change moves the #1, your recommendation needs more evidence.</p></div>
+<h2 id="step-6-build-a-portfolio-that-fits-the-budget-10-min">Step 6: Build a portfolio that fits the budget (10 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>in section 4 of the app, select the use cases you propose for 2027. Watch build cost, run cost and <strong>missing dependencies</strong>. For example, UC03 depends on UC01, and UC04 depends on UC02.</p></div>
+<div class="callout check"><span class="lbl">Checkpoint</span><p>your portfolio is within €900k build and €250k run per year, and has no missing dependencies.</p></div>
+<div class="callout do"><span class="lbl">Do</span><p>click <strong>Download ranking (CSV)</strong> and save it as <code>output/ranked_use_cases.csv</code>, or run <code>python scorer_cli.py</code> with your weights, for example:</p></div>
+<pre><code class="language-bash">python scorer_cli.py --value 0.4 --feasibility 0.35 --complexity 0.1 --risk 0.15
+</code></pre>
+<h2 id="step-7-draft-the-business-case-and-roadmap-10-min">Step 7: Draft the business case and roadmap (10 min)</h2>
+<div class="callout run"><span class="lbl">Run</span><p>(use your own choices)</p></div>
+<pre><code class="language-bash">python business_case.py --mvp UC02 --wave2 UC01,UC04 --wave3 UC03
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p><code>output/business_case.md</code> contains a metrics table (computed), a narrative (written by the LLM), a three-wave roadmap and a budget check.</p></div>
+<h2 id="step-8-review-the-ai-narrative-10-min">Step 8: Review the AI narrative (10 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>read the narrative critically.</p></div>
+<ul>
+<li>Does it use <strong>only</strong> the computed numbers? Delete any number that is not in the metrics table.</li>
+<li>Does it respect the <strong>risk appetite</strong>: no automated payment or underwriting decisions?</li>
+<li>Rewrite the <strong>Ask</strong> so it requests a decision: budget, team, data access, and a date.</li>
+</ul>
+<div class="callout think"><span class="lbl">Think</span><p>why do we compute numbers in code and let the LLM only write words? <em>(LLMs are unreliable at arithmetic, and executives will check your numbers.)</em></p></div>
+<h2 id="step-9-present-10-min">Step 9: Present (10 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>each team gets 3 minutes with the "COO" (instructor): MVP → why it beats the alternatives → value and payback → roadmap → the decision you need.</p></div>
+<hr />
+<h2 id="self-check">✅ Self-check</h2>
+<div class="callout run"><span class="lbl">Run</span><p><code>python check_lab.py</code> should end with <code>9/9 checks passed</code>.</p></div>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>streamlit: command not found</code></td>
+<td>Activate <code>.venv</code>; or run <code>python -m streamlit run app.py</code></td>
+</tr>
+<tr>
+<td>"Group weights must add up to 100%"</td>
+<td>Adjust the sliders until Total = 100%</td>
+</tr>
+<tr>
+<td><code>Run python scorer_cli.py first</code></td>
+<td><code>business_case.py</code> needs <code>output/ranked_use_cases.csv</code></td>
+</tr>
+<tr>
+<td>Port 8501 in use</td>
+<td><code>streamlit run app.py --server.port 8502</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="stretch-goals">🚀 Stretch goals</h2>
+<ol>
+<li>Add a <strong>"regulatory exposure"</strong> criterion (EU AI Act / DORA) to <code>use_cases.csv</code> and <code>scoring.py</code>.</li>
+<li>Add a <strong>sensitivity table</strong> to the app: rank #1 under ±20% of each weight.</li>
+<li>Model the MVP in <strong>Toolkit 13 (ROI Calculator)</strong> with three scenarios and compare it with the quick ROI here.</li>
+</ol>
+<h2 id="how-you-are-assessed">How you are assessed</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transparent prioritisation</td>
+<td>Weights agreed with a written rationale; score changes justified</td>
+</tr>
+<tr>
+<td>Financial realism</td>
+<td>Realisation factor used; budget, run cost and dependencies checked</td>
+</tr>
+<tr>
+<td>Executive quality</td>
+<td>Business case uses computed numbers only; a clear decision is asked</td>
+</tr>
+<tr>
+<td>Roadmap logic</td>
+<td>Waves respect dependencies and risk appetite</td>
+</tr>
+</tbody>
+</table><div class="pager"><a href="module-02.html"><small>← Previous</small>Module 2 Lab: Telecom AI Discovery Assistant</a><a href="module-04.html" style="text-align:right"><small>Next →</small>Module 4 Lab: Banking KYC Model Benchmark and Architecture Designer</a></div></article></div>
+<footer><div class="wrap">All companies, people and data in these labs are fictional and synthetic. Regulatory references are for orientation only.</div></footer>
+<script src="assets/labs.js"></script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral"});</script></body></html>

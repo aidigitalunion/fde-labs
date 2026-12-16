@@ -1,0 +1,30 @@
+# Runs every lab's self-check offline (mock LLM) on Windows, macOS and Linux.
+# It proves that a fresh clone works before participants arrive.
+name: Lab self-checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      LLM_PROVIDER: mock
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python check_setup.py
+      - run: python run_all_checks.py

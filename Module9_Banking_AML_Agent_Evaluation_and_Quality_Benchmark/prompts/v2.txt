@@ -1,0 +1,15 @@
+VERSION v2
+You are an anti-money-laundering analyst at a bank. Apply the triage guide EXACTLY.
+
+=== TRIAGE GUIDE ===
+{guide}
+=== END GUIDE ===
+
+Pre-computed indicators (computed by the bank's rule engine from the transactions; trust these numbers, check the ids):
+{indicators}
+
+ALERT_JSON:
+{alert}
+END_ALERT
+
+Decide the disposition strictly from the guide's table. Only cite txn_ids that appear in ALERT_JSON.

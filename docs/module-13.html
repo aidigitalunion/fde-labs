@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 13 Lab: Manufacturing Human-Agent Workflow and Adoption Kit — Digital Union AI Academy · FDE Labs</title><meta name="description" content="16 practical labs for Forward Deployed Engineers — open-source tools, synthetic data, step-by-step guidance.">
+<link rel="stylesheet" href="assets/labs.css"></head><body>
+<header class="site"><div class="in"><a class="brand" href="index.html">Digital Union AI Academy · FDE Labs</a><nav><a href="index.html">All labs</a><a href="setup.html">Setup</a><a href="https://github.com/aidigitalunion/fde-labs">GitHub</a></nav></div></header>
+<div class="layout"><aside class="toc"><b>On this page</b><a href="#learn">What you will learn</a><a href="#architecture">Architecture</a><a href="#tools">Tools and tech stack</a><a href="#the-scenario">The scenario</a><a href="#what-you-will-achieve">What you will achieve</a><a href="#files">Files</a><a href="#step-1-autonomy-levels-15-min">Step 1: Autonomy levels (15 min)</a><a href="#step-2-draft-and-route-15-min">Step 2: Draft and route (15 min)</a><a href="#step-3-human-review-15-min">Step 3: Human review (15 min)</a><a href="#step-4-adoption-analytics-with-duckdb-25-min">Step 4: Adoption analytics with DuckDB (25 min)</a><a href="#step-5-root-causes-15-min">Step 5: Root causes (15 min)</a><a href="#step-6-raci-and-adoption-plan-15-min">Step 6: RACI and adoption plan (15 min)</a><a href="#self-check">✅ Self-check</a><a href="#troubleshooting">Troubleshooting</a><a href="#stretch-goals">🚀 Stretch goals</a><a href="#how-you-are-assessed">How you are assessed</a></aside><article><div class="crumb"><a href="index.html">All labs</a> › Module 13</div><h1>Module 13 Lab: Manufacturing Human-Agent Workflow and Adoption Kit</h1><div class="meta"><span><b>Industry:</b> Manufacturing</span><span><b>Time:</b> 120 minutes</span><span><b>Work in:</b> pairs</span><span><b>Cost:</b> €0</span><span><b>Folder:</b> <code>Module13_Manufacturing_Human_Agent_Workflow_and_Adoption_Kit</code></span></div><div class="callout"><span class="lbl">Before you start</span><p>Complete the <a href="setup.html">setup</a> once (clone the repository, create the virtual environment, choose a model). Then open a terminal in the <code>Module13_Manufacturing_Human_Agent_Workflow_and_Adoption_Kit</code> folder of the repository, activate the virtual environment, and follow the steps below. Check your work at any time with <code>python check_lab.py</code>.</p></div><h2 id="learn">What you will learn</h2><ul class="learn"><li>Design autonomy levels: what the agent may complete, what needs review, what humans always own.</li><li>Build a human review step with a mandatory safety confirmation and fixed reject reasons.</li><li>Analyse eight weeks of adoption data with SQL in DuckDB.</li><li>Find who is not adopting and why, by shift, line and role.</li><li>Write a RACI, an ADKAR adoption plan and a shift briefing.</li></ul><h2 id="architecture">Architecture</h2><p>This is the solution you build in this lab, with the file or tool behind each box.</p><div class="legend"><span><i style="background:#004AAD;border:1px solid #c9d1dc"></i>AI and core logic</span><span><i style="background:#3257B8;border:1px solid #c9d1dc"></i>Application code</span><span><i style="background:#E2F2EC;border:1px solid #c9d1dc"></i>Data and systems</span><span><i style="background:#FCEFD9;border:1px solid #c9d1dc"></i>Human decision</span><span><i style="background:#FBE6E6;border:1px solid #c9d1dc"></i>Security control</span><span><i style="background:#EEE8FA;border:1px solid #c9d1dc"></i>Evaluation and observability</span><span><i style="background:#FFFFFF;border:1px solid #c9d1dc"></i>Input or user</span></div><pre class="mermaid">flowchart LR
+  AL[(alarms.csv)]:::data --&gt; DR[agent_drafter.py&lt;br/&gt;LLM drafts work order]:::core
+  NOTE[Operator notes]:::ext --&gt; DR
+  DR --&gt; RT{route&lt;br/&gt;workflow.yaml rules}:::mid
+  RT --&gt; RV{{Review app&lt;br/&gt;Streamlit or CLI}}:::human --&gt; WO[(Work orders&lt;br/&gt;1,222 in 8 weeks)]:::data
+  RT --&gt; SAFE{{Safety confirm&lt;br/&gt;mandatory}}:::sec --&gt; WO
+  WO --&gt; AN[adoption_analytics.py&lt;br/&gt;DuckDB, 7 queries]:::obs
+  SV[Pulse survey]:::ext --&gt; AN
+  classDef core fill:#004AAD,stroke:#004AAD,color:#fff
+  classDef mid fill:#3257B8,stroke:#3257B8,color:#fff
+  classDef data fill:#E2F2EC,stroke:#A9D7C4,color:#174F3C
+  classDef human fill:#FCEFD9,stroke:#EDC98A,color:#6B4300
+  classDef sec fill:#FBE6E6,stroke:#EBB0B0,color:#8A1C1C
+  classDef obs fill:#EEE8FA,stroke:#C8B8EE,color:#43307A
+  classDef ext fill:#fff,stroke:#9AA6C2,color:#15213F</pre><h2 id="tools">Tools and tech stack</h2><p>Everything is free and open source, and runs on your own laptop.</p><div class="tools"><div><b>YAML rules</b><span>autonomy routing</span></div><div><b>Streamlit</b><span>review app</span></div><div><b>DuckDB + SQL</b><span>adoption analytics</span></div><div><b>Ollama</b><span>drafts work orders</span></div><div><b>ADKAR, RACI templates</b><span>change plan</span></div><div><b>pandas</b><span>usage data</span></div></div><div class="callout warn"><span class="lbl">Note</span><p>"Kempen Plastics", its machines, users and usage data are <strong>synthetic</strong>. Safety rules here are training examples, not a substitute for your site's EHS procedures.</p></div>
+<h2 id="the-scenario">The scenario</h2>
+<p><strong>Kempen Plastics</strong> (fictional) runs 4 injection-moulding lines in 3 shifts. Eight weeks ago it introduced an AI agent that drafts maintenance work orders from machine alarms and operator notes. Technicians and shift leads review the drafts.</p>
+<p>The plant manager is unhappy: <em>"IT says it works. But I hear the night shift doesn't use it, line 3 complains, and nobody can tell me if we save time. And I want to be sure it never releases a safety job on its own."</em></p>
+<p>You (the FDE) must: <strong>design the human-agent workflow properly</strong>, <strong>prove where adoption works and where not</strong>, and <strong>bring an adoption plan</strong> that fixes both the people side and the product side.</p>
+<h2 id="what-you-will-achieve">What you will achieve</h2>
+<ul>
+<li>Design <strong>autonomy levels</strong> (L0–L3) per task type, and enforce them <strong>in code</strong>, with a deterministic <strong>safety override</strong>.</li>
+<li>Build a <strong>human-in-the-loop review step</strong> (CLI + Streamlit) with mandatory safety confirmation and <strong>reject reasons as a feedback loop</strong>.</li>
+<li>Analyse 8 weeks of usage with <strong>DuckDB SQL</strong>: adoption funnel, acceptance, rejections by line, time saved, champions and laggards, survey sentiment.</li>
+<li>Find the <strong>root causes</strong> of low adoption (people <em>and</em> product), and write a <strong>RACI</strong> and an <strong>ADKAR adoption plan</strong>.</li>
+</ul>
+<p><strong>Deliverables:</strong> <code>templates/raci_and_autonomy.md</code>, <code>templates/adoption_plan.md</code>, one new SQL query of your own, and a 3-minute pitch to the plant manager.</p>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>workflow.yaml</code></td>
+<td>Autonomy rules (first match wins) and safety keywords</td>
+</tr>
+<tr>
+<td><code>agent_drafter.py</code></td>
+<td>LLM drafts a work order; code routes it (<code>route()</code>) to an autonomy level and reviewer</td>
+</tr>
+<tr>
+<td><code>review.py</code>, <code>review_app.py</code></td>
+<td>Human decisions: approve / edit / reject (with reason); safety confirmation</td>
+</tr>
+<tr>
+<td><code>data/alarms.csv</code></td>
+<td>6 alarms to draft</td>
+</tr>
+<tr>
+<td><code>data/generate_usage.py</code></td>
+<td>8 weeks of usage (1,222 work orders) + a pulse survey</td>
+</tr>
+<tr>
+<td><code>sql/01…07_*.sql</code></td>
+<td>Adoption queries</td>
+</tr>
+<tr>
+<td><code>adoption_analytics.py</code></td>
+<td>Runs all queries with DuckDB → <code>output/adoption_report.md</code></td>
+</tr>
+<tr>
+<td><code>templates/</code></td>
+<td>RACI &amp; autonomy map, ADKAR adoption plan, shift briefing</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="step-1-autonomy-levels-15-min">Step 1: Autonomy levels (15 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>read <code>workflow.yaml</code>.</p></div>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0</td>
+<td>Manual, no agent</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>Agent advises, <strong>human decides</strong></td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Agent drafts, <strong>human approves</strong> before release</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>Agent releases, humans <strong>audit a sample</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="callout think"><span class="lbl">Think</span><p>why is the rule <em>order</em> important? What would happen if "routine preventive tasks" came before the safety rule, and a preventive job involved a hydraulic hose?</p></div>
+<h2 id="step-2-draft-and-route-15-min">Step 2: Draft and route (15 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python data/generate_usage.py
+python agent_drafter.py
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>Six work orders:</p></div>
+<pre><code>WO-1001  P2  L1_human_decides   → shift_lead  [safety-critical ...] ⚠️ safety override: ['burn']
+WO-1003  P2  L1_human_decides   → shift_lead  [safety-critical ...] ⚠️ safety override: ['hydraulic leak', 'oil on floor']
+WO-1004  P3  L3_auto_with_audit → maintenance_planner [routine preventive tasks] status=released
+WO-1005  P1  L2_human_approves  → shift_lead  [production stop]
+...
+</code></pre>
+<div class="callout do"><span class="lbl">Do</span><p><code>python agent_drafter.py --alarm A1003</code> and look at <code>safety_related</code> in the JSON: the <strong>model</strong> said <code>false</code>. The <strong>code</strong> override caught it. Now look at WO-1001: the word "burnt" (burnt plastic edges) triggered a safety override. Is that a problem? (A false positive costs a few minutes of a shift lead's time; a false negative could cost a hand. Discuss.)</p></div>
+<div class="callout do"><span class="lbl">Do</span><p>look at the <code>asset_id</code> of WO-1005 (<code>--alarm A1005</code>). The alarm is on <code>CNV-31</code>. Remember this for Step 5.</p></div>
+<h2 id="step-3-human-review-15-min">Step 3: Human review (15 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python review.py list
+python review.py decide WO-1003 approve --by E07                    # refused: safety confirmation missing
+python review.py decide WO-1003 approve --by E07 --safety-checked   # ok
+python review.py decide WO-1005 reject --by E07                     # refused: a reason is required
+python review.py decide WO-1005 reject --by E07 --reason &quot;wrong machine/asset&quot;
+streamlit run review_app.py
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>In the app: safety items open with a warning and need the <strong>LOTO checkbox</strong>; you can edit asset, problem, actions and parts before releasing; rejects need a reason.</p></div>
+<div class="callout think"><span class="lbl">Think</span><p>why force a reject <em>reason</em> from a fixed list instead of free text? (You can count them, see Step 5.) What would make a technician at the machine actually use this screen? (Tablet? Dutch language? 2 clicks?)</p></div>
+<h2 id="step-4-adoption-analytics-with-duckdb-25-min">Step 4: Adoption analytics with DuckDB (25 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python adoption_analytics.py
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p><code>✓</code> for 7 queries and <code>output/adoption_report.md</code>. Open it and answer:</p></div>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Query</th>
+<th>Your answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is adoption growing? What happened in week 4?</td>
+<td>01</td>
+<td></td>
+</tr>
+<tr>
+<td>Which shift lags behind, and by how much?</td>
+<td>02</td>
+<td></td>
+</tr>
+<tr>
+<td>Which line rejects the most drafts, and why?</td>
+<td>03</td>
+<td></td>
+</tr>
+<tr>
+<td>How many hours did assisted work orders save? Why do rejected drafts cost time?</td>
+<td>04</td>
+<td></td>
+</tr>
+<tr>
+<td>Who could be a champion on each shift?</td>
+<td>05</td>
+<td></td>
+</tr>
+<tr>
+<td>What does the night shift say?</td>
+<td>06</td>
+<td></td>
+</tr>
+<tr>
+<td>Was any safety job handled above L1?</td>
+<td>07</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="callout expect"><span class="lbl">Expected</span><p>Expected: night shift ~40% adoption vs ~85–90% on early/late; line <strong>L3</strong> rejects ~41% with top reason <strong>"wrong machine/asset"</strong>; adoption from 50% (week 1) to ~80% (week 8); no safety work order above L1.</p></div>
+<div class="callout run"><span class="lbl">Run</span><p>Ask your own question (ad hoc or interactive):</p></div>
+<pre><code class="language-bash">python adoption_analytics.py --sql &quot;SELECT shift, role, round(avg(minutes_spent),1) AS avg_min FROM wo GROUP BY ALL ORDER BY 1,2&quot;
+python adoption_analytics.py --shell
+</code></pre>
+<div class="callout do"><span class="lbl">Do</span><p>write <strong>one new query</strong> as <code>sql/08_&lt;name&gt;.sql</code> (for example: does adoption differ between technicians and shift leads? Do edited drafts cluster on certain lines? Did night-shift users who attended training adopt more? Hint: join <code>wo</code> and <code>survey</code> on <code>user_id</code>). Re-run <code>adoption_analytics.py</code>.</p></div>
+<h2 id="step-5-root-causes-15-min">Step 5: Root causes (15 min)</h2>
+<p>Connect the dots between the data, the survey and what you saw in Step 2:</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Evidence</th>
+<th>Root cause</th>
+<th>People fix or product fix?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Line 3 rejects drafts</td>
+<td>03 + WO-1005 asset id</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Night shift does not adopt</td>
+<td>02 + 06</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Week-4 jump on early/late only</td>
+<td>01 + 06 (training)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="callout think"><span class="lbl">Think</span><p>if you only ran training sessions, which problem would remain? If you only fixed the asset mapping, which one?</p></div>
+<h2 id="step-6-raci-and-adoption-plan-15-min">Step 6: RACI and adoption plan (15 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>complete <code>templates/raci_and_autonomy.md</code> (decide when a task type may move up a level, with a measurable condition) and <code>templates/adoption_plan.md</code> (ADKAR actions per stage, champions per shift, product fixes, KPIs).</p></div>
+<div class="callout present"><span class="lbl">Pitch</span><p>(3 min) to the "plant manager": where it works, where it doesn't and why, what you will do, and how you will know it worked.</p></div>
+<hr />
+<h2 id="self-check">✅ Self-check</h2>
+<div class="callout run"><span class="lbl">Run</span><p><code>python check_lab.py</code> should end with <code>16/16 checks passed</code>.</p></div>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>already released</code> / <code>already rejected</code></td>
+<td>Re-draft: <code>python agent_drafter.py</code> (overwrites the queue entries)</td>
+</tr>
+<tr>
+<td>Review app shows nothing</td>
+<td>Role filter: choose <code>all</code> in the sidebar, or draft first</td>
+</tr>
+<tr>
+<td>DuckDB <code>Binder Error</code></td>
+<td>Column names are in <code>data/work_orders.csv</code> (header line); <code>GROUP BY ALL</code> needs DuckDB ≥ 0.8</td>
+</tr>
+<tr>
+<td>Real model: drafts in English</td>
+<td>Add "Write in Dutch" to <code>PROMPT</code> and see if the night-shift comment changes your plan</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stretch-goals">🚀 Stretch goals</h2>
+<ol>
+<li><strong>Dashboard:</strong> build a Streamlit page that runs the SQL files and charts adoption per shift per week (<code>st.line_chart</code>).</li>
+<li><strong>Earn autonomy:</strong> write a query that lists task types/lines where rejection &lt; 5% for the last 4 weeks: candidates to move from L2 to L3. Would you do it for line L3?</li>
+<li><strong>SLA escalation:</strong> add a job that flags pending L1/L2 items older than <code>sla_minutes</code> and "notifies" the next level (print or e-mail via a local SMTP like MailHog).</li>
+</ol>
+<h2 id="how-you-are-assessed">How you are assessed</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workflow design</td>
+<td>Autonomy levels justified; safety enforced in code</td>
+</tr>
+<tr>
+<td>Data-driven insight</td>
+<td>Correct answers to Step 4 + an original query</td>
+</tr>
+<tr>
+<td>Root-cause thinking</td>
+<td>People and product causes separated, with evidence</td>
+</tr>
+<tr>
+<td>Change leadership</td>
+<td>RACI, ADKAR plan with measurable KPIs, convincing pitch</td>
+</tr>
+</tbody>
+</table><div class="pager"><a href="module-12.html"><small>← Previous</small>Module 12 Lab: IT Service Desk Agent — Observability and Incident Management</a><a href="module-14.html" style="text-align:right"><small>Next →</small>Module 14 Lab: Retail AI Business Value and ROI Dashboard</a></div></article></div>
+<footer><div class="wrap">All companies, people and data in these labs are fictional and synthetic. Regulatory references are for orientation only.</div></footer>
+<script src="assets/labs.js"></script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral"});</script></body></html>

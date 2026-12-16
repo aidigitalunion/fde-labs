@@ -1,0 +1,6 @@
+patient_id,name,national_number,email,phone
+P-1001,Lies Vermeulen,85.07.30-123.45,lies.v@example.org,+32 471 11 22 33
+P-1002,Koen Hermans,72.11.02-456.78,koen.h@example.org,+32 472 22 33 44
+P-1003,Fatima El Amrani,90.03.15-789.01,fatima.ea@example.org,+32 473 33 44 55
+P-1004,Wim Van Dyck,58.09.21-234.56,wim.vd@example.org,+32 474 44 55 66
+P-1005,Ana Costa,99.12.05-567.89,ana.c@example.org,+32 475 55 66 77

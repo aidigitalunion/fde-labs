@@ -1,0 +1,11 @@
+{"q": "Within how many hours must a deviation be recorded?", "sop": "SOP-QA-012", "facts": ["24 hours"]}
+{"q": "Who must be informed immediately about a critical deviation?", "sop": "SOP-QA-012", "facts": ["Qualified Person"]}
+{"q": "How many days are allowed to complete a deviation investigation?", "sop": "SOP-QA-012", "facts": ["30 calendar days"]}
+{"q": "When is the CAPA effectiveness check performed?", "sop": "SOP-QA-015", "facts": ["3 months"]}
+{"q": "Within which limits are cold rooms controlled?", "sop": "SOP-WH-007", "facts": ["2 to 8"]}
+{"q": "What does the warehouse operator do when a temperature alarm goes off?", "sop": "SOP-WH-007", "facts": ["quarantines"]}
+{"q": "How many consecutive cleaning runs are needed for cleaning validation?", "sop": "SOP-PR-021", "facts": ["Three consecutive"]}
+{"q": "How often is every SOP reviewed by its owner?", "sop": "SOP-DC-002", "facts": ["3 years"]}
+{"q": "Can employees work with a revised SOP before training?", "sop": "SOP-DC-002", "facts": ["trained"]}
+{"q": "What is the canteen menu on Friday?", "sop": null, "facts": []}
+{"q": "Who won the football match yesterday?", "sop": null, "facts": []}

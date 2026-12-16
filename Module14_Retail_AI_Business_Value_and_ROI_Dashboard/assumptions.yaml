@@ -1,0 +1,22 @@
+# Business-case assumptions for 'Kempen Fresh' AI replenishment. Every number has an owner and a source — fill them in.
+finance:
+  gross_margin: 0.30                # on recovered lost sales          — owner: Finance (FY26 P&L)
+  waste_cost_ratio: 1.00            # waste_eur is already at cost      — owner: Finance
+  hourly_cost_eur: 32               # loaded store-staff cost           — owner: HR
+  hours_benefit_realisation: 0.5    # share of saved hours that become real savings (re-deployed or less overtime) — owner: Store Ops
+  discount_rate: 0.08               # for NPV                           — owner: Finance
+  horizon_years: 3
+rollout:
+  stores: 120                       # whole chain
+  weeks_per_year: 52
+  ramp_up: [0.5, 1.0, 1.0]          # share of the full benefit in year 1, 2, 3
+costs:
+  one_off_eur:
+    integration_and_data: 600000
+    change_management_and_training: 300000
+    pilot_team: 300000
+  per_year_eur:
+    platform_and_hosting: 150000
+    support_and_model_ops_fte: 220000     # 2 FTE
+    licence_per_store: 12000               # × stores (vendor quote)
+  llm_price_per_million_tokens_eur: 0.60   # blended input/output; tokens per store-week come from the pilot data

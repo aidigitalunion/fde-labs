@@ -1,0 +1,7 @@
+alarm_id,line,machine,alarm_code,operator_note
+A1001,L1,IMM-104 injection moulding,E217 barrel zone 3 temperature high,Temperature keeps climbing on zone 3. Parts look burnt at the edges.
+A1002,L2,ROB-22 pick and place robot,W031 gripper vacuum low,Robot drops parts once every 20 cycles. Vacuum cups look worn.
+A1003,L3,IMM-307 injection moulding,E402 hydraulic pressure drop,Hydraulic leak under the clamp unit. Oil on floor.
+A1004,L4,CHL-01 chiller,P900 filter change due,Scheduled filter change (preventive) for chiller 1.
+A1005,L3,CNV-31 conveyor,E118 motor overcurrent,Conveyor stops randomly. Line 3 standing still.
+A1006,L1,IMM-102 injection moulding,W210 safety guard switch,Safety guard interlock does not always detect the door closed.

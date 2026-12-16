@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 4 Lab: Banking KYC Model Benchmark and Architecture Designer — Digital Union AI Academy · FDE Labs</title><meta name="description" content="16 practical labs for Forward Deployed Engineers — open-source tools, synthetic data, step-by-step guidance.">
+<link rel="stylesheet" href="assets/labs.css"></head><body>
+<header class="site"><div class="in"><a class="brand" href="index.html">Digital Union AI Academy · FDE Labs</a><nav><a href="index.html">All labs</a><a href="setup.html">Setup</a><a href="https://github.com/aidigitalunion/fde-labs">GitHub</a></nav></div></header>
+<div class="layout"><aside class="toc"><b>On this page</b><a href="#learn">What you will learn</a><a href="#architecture">Architecture</a><a href="#tools">Tools and tech stack</a><a href="#the-scenario">The scenario</a><a href="#what-you-will-achieve">What you will achieve</a><a href="#files">Files</a><a href="#before-you-start-pull-the-models-do-this-at-the-start-downloads-take-time">Before you start: pull the models (do this at the start; downloads take time)</a><a href="#step-1-know-the-task-and-the-gold-data-5-min">Step 1: Know the task and the gold data (5 min)</a><a href="#step-2-read-the-scoring-rules-5-min">Step 2: Read the scoring rules (5 min)</a><a href="#step-3-run-the-benchmark-20-min-mostly-waiting">Step 3: Run the benchmark (20 min, mostly waiting)</a><a href="#step-4-analyse-the-errors-10-min">Step 4: Analyse the errors (10 min)</a><a href="#step-5-routing-experiment-15-min">Step 5: Routing experiment (15 min)</a><a href="#step-6-draw-the-architecture-15-min">Step 6: Draw the architecture (15 min)</a><a href="#step-7-write-three-adrs-15-min">Step 7: Write three ADRs (15 min)</a><a href="#step-8-defend-your-decision-5-min">Step 8: Defend your decision (5 min)</a><a href="#self-check">✅ Self-check</a><a href="#troubleshooting">Troubleshooting</a><a href="#stretch-goals">🚀 Stretch goals</a><a href="#how-you-are-assessed">How you are assessed</a></aside><article><div class="crumb"><a href="index.html">All labs</a> › Module 4</div><h1>Module 4 Lab: Banking KYC Model Benchmark and Architecture Designer</h1><div class="meta"><span><b>Industry:</b> Banking</span><span><b>Time:</b> 90 minutes</span><span><b>Work in:</b> pairs</span><span><b>Cost:</b> €0 local (or cents with an API)</span><span><b>Folder:</b> <code>Module4_Banking_KYC_Model_Benchmark_and_Architecture</code></span></div><div class="callout"><span class="lbl">Before you start</span><p>Complete the <a href="setup.html">setup</a> once (clone the repository, create the virtual environment, choose a model). Then open a terminal in the <code>Module4_Banking_KYC_Model_Benchmark_and_Architecture</code> folder of the repository, activate the virtual environment, and follow the steps below. Check your work at any time with <code>python check_lab.py</code>.</p></div><h2 id="learn">What you will learn</h2><ul class="learn"><li>Benchmark models on the customer&#x27;s own task instead of public leaderboards.</li><li>Measure what matters: field accuracy, PEP recall, latency and cost per document.</li><li>Route easy cases to a small model and escalate hard cases to a larger one.</li><li>Design a target architecture with an AI gateway, EU hosting, identity and human review.</li><li>Record decisions as ADRs with the evidence pasted in, and defend them to compliance.</li></ul><h2 id="architecture">Architecture</h2><p>This is the solution you build in this lab, with the file or tool behind each box.</p><div class="legend"><span><i style="background:#004AAD;border:1px solid #c9d1dc"></i>AI and core logic</span><span><i style="background:#3257B8;border:1px solid #c9d1dc"></i>Application code</span><span><i style="background:#E2F2EC;border:1px solid #c9d1dc"></i>Data and systems</span><span><i style="background:#FCEFD9;border:1px solid #c9d1dc"></i>Human decision</span><span><i style="background:#FBE6E6;border:1px solid #c9d1dc"></i>Security control</span><span><i style="background:#EEE8FA;border:1px solid #c9d1dc"></i>Evaluation and observability</span><span><i style="background:#FFFFFF;border:1px solid #c9d1dc"></i>Input or user</span></div><pre class="mermaid">flowchart LR
+  DOC[(kyc_cases.jsonl&lt;br/&gt;40 gold-labelled)]:::data --&gt; EX[kyc_extract.py&lt;br/&gt;prompt, JSON, rules]:::core --&gt; RT{router.py&lt;br/&gt;confidence rules}:::mid
+  RT --&gt; SM[(qwen2.5:3b&lt;br/&gt;fast, cheap)]:::core
+  RT --&gt; LG[(qwen2.5:7b&lt;br/&gt;escalation)]:::core
+  RT --&gt; BM[benchmark.py&lt;br/&gt;scorecard, PEP recall]:::obs --&gt; ADR[3 ADRs&lt;br/&gt;model, routing, hosting]:::data
+  BM --&gt; HR{{Analyst review&lt;br/&gt;every PEP flag}}:::human --&gt; KYC[(KYC system&lt;br/&gt;EU region)]:::data
+  classDef core fill:#004AAD,stroke:#004AAD,color:#fff
+  classDef mid fill:#3257B8,stroke:#3257B8,color:#fff
+  classDef data fill:#E2F2EC,stroke:#A9D7C4,color:#174F3C
+  classDef human fill:#FCEFD9,stroke:#EDC98A,color:#6B4300
+  classDef sec fill:#FBE6E6,stroke:#EBB0B0,color:#8A1C1C
+  classDef obs fill:#EEE8FA,stroke:#C8B8EE,color:#43307A
+  classDef ext fill:#fff,stroke:#9AA6C2,color:#15213F</pre><h2 id="tools">Tools and tech stack</h2><p>Everything is free and open source, and runs on your own laptop.</p><div class="tools"><div><b>Ollama</b><span>serves local models</span></div><div><b>qwen2.5:3b / 7b, llama3.1:8b</b><span>models to compare</span></div><div><b>models.yaml</b><span>model list with prices</span></div><div><b>Python harness</b><span>benchmark and router</span></div><div><b>Mermaid</b><span>target architecture</span></div><div><b>LiteLLM proxy (stretch)</b><span>a real AI gateway with logging and fallback</span></div></div><h2 id="the-scenario">The scenario</h2>
+<p><strong>NordBank</strong> (fictional) onboards <strong>200,000 customers a year</strong>. Analysts re-type data from onboarding documents into the KYC system. The bank wants AI extraction, but the Head of Compliance sets three rules:</p>
+<ul>
+<li>"No PEP may ever be missed."</li>
+<li>"Personal data stays in the EU."</li>
+<li>"Show me evidence, not a vendor brochure."</li>
+</ul>
+<p>Your job: <strong>benchmark open models on the bank's own task</strong>, design the architecture, and write the decisions down as ADRs.</p>
+<h2 id="what-you-will-achieve">What you will achieve</h2>
+<ul>
+<li>Build a <strong>benchmark harness</strong>: field accuracy, exact match, PEP recall, valid-JSON rate, p50/p95 latency, cost per 1,000 documents.</li>
+<li>Compare 2–3 open models <strong>on your own data</strong>, not on leaderboards.</li>
+<li>Implement <strong>validation-based routing</strong> (small model first, escalate to large) and measure the cost/quality trade-off.</li>
+<li>Draw the <strong>reference architecture</strong> and write <strong>3 Architecture Decision Records</strong>.</li>
+</ul>
+<p><strong>Deliverables:</strong> <code>output/model_scorecard.md</code>, <code>output/routing_report.md</code>, <code>templates/architecture.mmd</code> (completed), <code>templates/ADR_template.md</code> (3 ADRs).</p>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/kyc_cases.jsonl</code></td>
+<td>40 synthetic onboarding documents with gold labels (fictional people)</td>
+</tr>
+<tr>
+<td><code>models.yaml</code></td>
+<td>Models to compare, with price per 1M tokens (0 for local)</td>
+</tr>
+<tr>
+<td><code>kyc_extract.py</code></td>
+<td>Prompt, JSON parsing, validation rules, scoring</td>
+</tr>
+<tr>
+<td><code>benchmark.py</code></td>
+<td>Runs the benchmark and builds the scorecard</td>
+</tr>
+<tr>
+<td><code>router.py</code></td>
+<td>Small→large routing experiment</td>
+</tr>
+<tr>
+<td><code>templates/</code></td>
+<td>Architecture diagram (Mermaid) and ADR template</td>
+</tr>
+</tbody>
+</table>
+<h2 id="before-you-start-pull-the-models-do-this-at-the-start-downloads-take-time">Before you start: pull the models (do this at the start; downloads take time)</h2>
+<pre><code class="language-bash">ollama pull qwen2.5:3b
+ollama pull qwen2.5:7b
+ollama pull llama3.1:8b      # optional third model
+</code></pre>
+<p>If your laptop is slow, use only <code>qwen2.5:3b</code> and <code>qwen2.5:7b</code>, and <code>--n 10</code>.</p>
+<hr />
+<h2 id="step-1-know-the-task-and-the-gold-data-5-min">Step 1: Know the task and the gold data (5 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>open <code>data/kyc_cases.jsonl</code>. Look at 3 documents and their <code>gold</code> labels. Note the <strong>four different date formats</strong>. Which fields do you think models will get wrong?</p></div>
+<h2 id="step-2-read-the-scoring-rules-5-min">Step 2: Read the scoring rules (5 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>open <code>kyc_extract.py</code>. Find <code>validate()</code> (deterministic checks) and <code>score()</code> (comparison with gold).</p></div>
+<div class="callout think"><span class="lbl">Think</span><p>why is <code>is_pep</code> scored separately? <em>(Because missing a PEP is a compliance failure, not a typo.)</em></p></div>
+<h2 id="step-3-run-the-benchmark-20-min-mostly-waiting">Step 3: Run the benchmark (20 min, mostly waiting)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python benchmark.py --n 20
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>Per model, a progress line for each document with accuracy and latency. Then a scorecard table.</p></div>
+<p>While it runs, discuss with your partner: what threshold would the Head of Compliance accept?</p>
+<div class="callout check"><span class="lbl">Checkpoint</span><p><code>output/model_scorecard.md</code> shows one row per model. Fill in:</p></div>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Field accuracy</th>
+<th>PEP correct</th>
+<th>p95 latency</th>
+<th>Most-missed field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="step-4-analyse-the-errors-10-min">Step 4: Analyse the errors (10 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>open <code>output/benchmark_runs.csv</code> in Excel and filter <code>exact_match = False</code>. Look at <code>wrong_fields</code>.</p></div>
+<ul>
+<li>Are the errors <strong>format</strong> errors (dates) or <strong>meaning</strong> errors (wrong PEP)?</li>
+<li>Which errors could a rule catch, and which could not?</li>
+</ul>
+<p>🚀 Improve <code>SYSTEM</code> in <code>kyc_extract.py</code> (for example, give a date example), run <code>python benchmark.py --models qwen2.5:3b --n 20</code> again and compare. Prompt changes are experiments: measure them.</p>
+<h2 id="step-5-routing-experiment-15-min">Step 5: Routing experiment (15 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python router.py --small qwen2.5:3b --large qwen2.5:7b --n 20
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>For each document, either <code>small</code> or <code>small→large</code> with the reason, then a comparison table: accuracy, latency, relative cost and escalation rate.</p></div>
+<div class="cmdlabel think">Think</div>
+<ul>
+<li>At 200,000 documents a year, what does the cost difference mean?</li>
+<li>Which errors pass the checks <strong>undetected</strong>? A wrong but well-formed value, such as a missed PEP.</li>
+<li>What control would you add for those? A rule, a second model, or human review when <code>is_pep=true</code> or when the occupation suggests public office?</li>
+</ul>
+<h2 id="step-6-draw-the-architecture-15-min">Step 6: Draw the architecture (15 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>open <code>templates/architecture.mmd</code>, paste it into <strong>https://mermaid.live</strong> and complete the TODOs:</p></div>
+<ul>
+<li>the large model's location (EU region? self-hosted?)</li>
+<li>identity and access</li>
+<li>monitoring and the evaluation set</li>
+<li>where humans review</li>
+</ul>
+<p>Export it as PNG or SVG.</p>
+<h2 id="step-7-write-three-adrs-15-min">Step 7: Write three ADRs (15 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>complete <code>templates/ADR_template.md</code>: model choice, routing strategy, hosting and human oversight. <strong>Paste the evidence</strong> from your scorecard and routing report.</p></div>
+<h2 id="step-8-defend-your-decision-5-min">Step 8: Defend your decision (5 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>present your ADR-001 in 2 minutes to another pair acting as the Head of Compliance. They must ask: "What happens when the model misses a PEP?"</p></div>
+<hr />
+<h2 id="self-check">✅ Self-check</h2>
+<div class="callout run"><span class="lbl">Run</span><p><code>python check_lab.py</code> runs offline with a simulated model and should end with <code>6/6 checks passed</code>.</p></div>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model "llama3.1:8b" not found</code></td>
+<td><code>ollama pull llama3.1:8b</code>, or run <code>--models qwen2.5:3b,qwen2.5:7b</code></td>
+</tr>
+<tr>
+<td>Very slow (&gt; 30 s per doc)</td>
+<td>Use <code>--n 10</code>, close other apps, or benchmark a cheap API model instead</td>
+</tr>
+<tr>
+<td>Old results mixed in the scorecard</td>
+<td>Delete <code>output/benchmark_runs.csv</code> to start fresh</td>
+</tr>
+<tr>
+<td>Want to compare local with API models</td>
+<td>Run the benchmark twice with different <code>LLM_PROVIDER</code>; rows are appended and the scorecard shows both</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stretch-goals">🚀 Stretch goals</h2>
+<ol>
+<li>Add an API model to <code>models.yaml</code> with its real price, and compare cost per 1,000 docs with local.</li>
+<li>Add a <strong>confidence check</strong> to <code>validate()</code>: does the nationality appear in the document text? Does the name?</li>
+<li>Put <strong>LiteLLM proxy</strong> (<code>pip install 'litellm[proxy]'</code>) in front of Ollama and point <code>LLM_BASE_URL</code> at it. You now have a real AI gateway with logging and fallback.</li>
+</ol>
+<h2 id="how-you-are-assessed">How you are assessed</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Evidence-based model choice</td>
+<td>Scorecard with at least 2 models; error analysis</td>
+</tr>
+<tr>
+<td>Cost/quality reasoning</td>
+<td>Routing results translated into yearly cost and risk</td>
+</tr>
+<tr>
+<td>Architecture completeness</td>
+<td>Identity, gateway, human review and monitoring shown</td>
+</tr>
+<tr>
+<td>Decision quality</td>
+<td>3 ADRs with options, evidence, consequences and review triggers</td>
+</tr>
+</tbody>
+</table><div class="pager"><a href="module-03.html"><small>← Previous</small>Module 3 Lab: Insurance AI Use-Case Scorer and Transformation Roadmap</a><a href="module-05.html" style="text-align:right"><small>Next →</small>Module 5 Lab: Energy Field-Service AI Copilot</a></div></article></div>
+<footer><div class="wrap">All companies, people and data in these labs are fictional and synthetic. Regulatory references are for orientation only.</div></footer>
+<script src="assets/labs.js"></script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral"});</script></body></html>

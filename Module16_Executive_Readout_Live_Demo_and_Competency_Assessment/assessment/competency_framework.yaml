@@ -1,0 +1,35 @@
+# FDE competency framework used for the final assessment. Capability names match Module 1's self-assessment so growth can be measured.
+# Levels: 1 Aware · 2 Practising (with help) · 3 Independent (on a real engagement) · 4 Leading (coaches others, sets standards)
+weights: {self: 0.2, peer: 0.3, assessor: 0.5}       # how the final score per capability is composed
+target_level: 3                                         # "ready to deploy as an FDE"
+capabilities:
+  - name: Customer discovery & stakeholder management
+    evidence: [M1 RFP analysis, M2 process mining + interviews, M16 executive Q&A]
+    level_3: Runs discovery independently, triangulates data with interviews, frames the problem in the customer's words.
+  - name: Business value & ROI thinking
+    evidence: [M3 scoring and business case, M14 diff-in-diff ROI, M15 value section]
+    level_3: Builds a defensible business case with causal measurement, full cost and sensitivity.
+  - name: Solution architecture
+    evidence: [M4 architecture + ADR, M15 solution design]
+    level_3: Chooses models and components with evidence and documents trade-offs in ADRs.
+  - name: AI engineering (LLM apps, RAG, agents)
+    evidence: [M5 copilot API, M6 RAG, M15 agent]
+    level_3: Builds a working LLM application with structured outputs, retrieval and tools, and tests.
+  - name: Integration (APIs, MCP, enterprise systems)
+    evidence: [M7 MCP server and agent, M15 tools / D2]
+    level_3: Exposes enterprise systems as safe, typed tools; enforces policy server-side.
+  - name: Evaluation & quality engineering
+    evidence: [M8 UAT, M9 benchmark, M15 scorecards]
+    level_3: Designs golden sets and gates, runs benchmarks, does error analysis that drives fixes.
+  - name: Security, privacy & AI governance
+    evidence: [M10 red-teaming, M7 injection defence, M13 autonomy levels]
+    level_3: Threat-models an AI system, layers controls in code, measures attack success and false refusals.
+  - name: Deployment & operations (CI/CD, cloud, monitoring)
+    evidence: [M11 pipeline, M12 observability and incident drill]
+    level_3: Ships through a gated pipeline, defines SLOs, diagnoses incidents from telemetry.
+  - name: Change management & adoption
+    evidence: [M13 adoption analytics and ADKAR plan]
+    level_3: Measures adoption, separates people and product causes, runs an adoption plan.
+  - name: Executive communication & storytelling
+    evidence: [M14 CFO one-pager, M16 readout and live demo]
+    level_3: Gives a clear decision-oriented readout, handles hard questions, keeps numbers traceable.

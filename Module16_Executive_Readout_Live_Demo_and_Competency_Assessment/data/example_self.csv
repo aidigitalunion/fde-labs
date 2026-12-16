@@ -1,0 +1,11 @@
+capability,level_1to4,"evidence (lab, artefact, link)"
+Customer discovery & stakeholder management,3,"Labs: M1 RFP analysis, M2 process mining + interviews"
+Business value & ROI thinking,3,"Labs: M3 scoring and business case, M14 diff-in-diff ROI"
+Solution architecture,3,"Labs: M4 architecture + ADR, M15 solution design"
+"AI engineering (LLM apps, RAG, agents)",4,"Labs: M5 copilot API, M6 RAG"
+"Integration (APIs, MCP, enterprise systems)",3,"Labs: M7 MCP server and agent, M15 tools / D2"
+Evaluation & quality engineering,3,"Labs: M8 UAT, M9 benchmark"
+"Security, privacy & AI governance",2,"Labs: M10 red-teaming, M7 injection defence"
+"Deployment & operations (CI/CD, cloud, monitoring)",2,"Labs: M11 pipeline, M12 observability and incident drill"
+Change management & adoption,3,Labs: M13 adoption analytics and ADKAR plan
+Executive communication & storytelling,3,"Labs: M14 CFO one-pager, M16 readout and live demo"

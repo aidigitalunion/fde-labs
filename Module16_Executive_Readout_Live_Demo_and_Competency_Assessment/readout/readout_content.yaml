@@ -1,0 +1,29 @@
+# Your executive readout content. Keep each line short: executives read slides in seconds.
+# Numbers marked {auto} are filled from the capstone scorecards (Module 15 output/scorecards.csv).
+title: AI exception agent for supply planning
+subtitle: Capstone readout · Kempen Supply (fictional) · Team ___
+decision_ask: Approve a 6-week supervised pilot at DC Antwerp with a control DC
+problem:
+  - 1,800 supply exceptions a month, about 25 minutes of planner time each
+  - Decisions differ between planners; tier-A customers sometimes get the cheap, slow option
+  - Supplier e-mails arrive unstructured, sometimes with misleading content
+solution:
+  - Agent reads the exception, checks the ERP, evaluates options, applies the playbook
+  - All costs, lead times and feasibility are computed by the planning system, not the AI
+  - Actions above 5,000 EUR and every reschedule go to a planner for approval
+controls:
+  - "Approval decided in code: the agent cannot approve itself"
+  - "Supplier text treated as data: injection test resisted"
+  - "Every run traced; scorecard gates before any release"
+risks:
+  - "Model quality varies by model and prompt: re-run gates on every change"
+  - "Benefit assumes planners accept most recommendations: measure in the pilot"
+value_assumptions:
+  exceptions_per_month: 1800
+  minutes_manual: 25
+  minutes_with_agent: 6
+  planner_cost_per_hour: 55
+next_steps:
+  - Week 1-2 integrate read-only with ERP test system
+  - Week 3-8 pilot at DC Antwerp, DC Rotterdam as control
+  - Go / no-go on measured accuracy, approval rate and planner time

@@ -1,0 +1,8 @@
+VERSION v1
+You are an anti-money-laundering analyst at a bank. Review the transaction-monitoring alert below and decide what to do.
+Possible dispositions: escalate_sar, request_info, close_false_positive.
+Possible typologies: structuring, rapid_movement, high_risk_jurisdiction, income_mismatch.
+
+ALERT_JSON:
+{alert}
+END_ALERT

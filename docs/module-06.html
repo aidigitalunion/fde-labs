@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 6 Lab: Healthcare Clinical Guideline RAG Assistant — Digital Union AI Academy · FDE Labs</title><meta name="description" content="16 practical labs for Forward Deployed Engineers — open-source tools, synthetic data, step-by-step guidance.">
+<link rel="stylesheet" href="assets/labs.css"></head><body>
+<header class="site"><div class="in"><a class="brand" href="index.html">Digital Union AI Academy · FDE Labs</a><nav><a href="index.html">All labs</a><a href="setup.html">Setup</a><a href="https://github.com/aidigitalunion/fde-labs">GitHub</a></nav></div></header>
+<div class="layout"><aside class="toc"><b>On this page</b><a href="#learn">What you will learn</a><a href="#architecture">Architecture</a><a href="#tools">Tools and tech stack</a><a href="#the-scenario">The scenario</a><a href="#what-you-will-achieve">What you will achieve</a><a href="#files">Files</a><a href="#before-you-start">Before you start</a><a href="#step-1-meet-the-corpus-5-min">Step 1: Meet the corpus (5 min)</a><a href="#step-2-ingest-10-min">Step 2: Ingest (10 min)</a><a href="#step-3-inspect-retrieval-before-generation-10-min">Step 3: Inspect retrieval before generation (10 min)</a><a href="#step-4-ask-questions-10-min">Step 4: Ask questions (10 min)</a><a href="#step-5-measure-the-baseline-10-min">Step 5: Measure the baseline (10 min)</a><a href="#step-6-compare-chunking-and-search-modes-15-min">Step 6: Compare chunking and search modes (15 min)</a><a href="#step-7-improve-one-thing-with-evidence-25-min">Step 7: Improve one thing, with evidence (25 min)</a><a href="#step-8-the-demo-ui-15-min">Step 8: The demo UI (15 min)</a><a href="#step-9-reflect-10-min">Step 9: Reflect (10 min)</a><a href="#self-check">✅ Self-check</a><a href="#troubleshooting">Troubleshooting</a><a href="#stretch-goals">🚀 Stretch goals</a><a href="#how-you-are-assessed">How you are assessed</a></aside><article><div class="crumb"><a href="index.html">All labs</a> › Module 6</div><h1>Module 6 Lab: Healthcare Clinical Guideline RAG Assistant</h1><div class="meta"><span><b>Industry:</b> Healthcare</span><span><b>Time:</b> 120 minutes</span><span><b>Work in:</b> pairs</span><span><b>Cost:</b> €0</span><span><b>Folder:</b> <code>Module6_Healthcare_Clinical_Guideline_RAG_Assistant</code></span></div><div class="callout"><span class="lbl">Before you start</span><p>Complete the <a href="setup.html">setup</a> once (clone the repository, create the virtual environment, choose a model). Then open a terminal in the <code>Module6_Healthcare_Clinical_Guideline_RAG_Assistant</code> folder of the repository, activate the virtual environment, and follow the steps below. Check your work at any time with <code>python check_lab.py</code>.</p></div><h2 id="learn">What you will learn</h2><ul class="learn"><li>Build a full RAG pipeline: parse, chunk, embed, index, search, answer with citations.</li><li>Enforce access control at retrieval time from the user&#x27;s role and site, never in the prompt.</li><li>Filter out superseded versions so users only see current, approved guidance.</li><li>Combine keyword and vector search, and abstain safely when evidence is missing.</li><li>Measure retrieval recall, groundedness and refusals on a test set.</li></ul><h2 id="architecture">Architecture</h2><p>This is the solution you build in this lab, with the file or tool behind each box.</p><div class="legend"><span><i style="background:#004AAD;border:1px solid #c9d1dc"></i>AI and core logic</span><span><i style="background:#3257B8;border:1px solid #c9d1dc"></i>Application code</span><span><i style="background:#E2F2EC;border:1px solid #c9d1dc"></i>Data and systems</span><span><i style="background:#FCEFD9;border:1px solid #c9d1dc"></i>Human decision</span><span><i style="background:#FBE6E6;border:1px solid #c9d1dc"></i>Security control</span><span><i style="background:#EEE8FA;border:1px solid #c9d1dc"></i>Evaluation and observability</span><span><i style="background:#FFFFFF;border:1px solid #c9d1dc"></i>Input or user</span></div><pre class="mermaid">flowchart LR
+  subgraph Ingestion
+    G[(22 guidelines&lt;br/&gt;MD + PDF, versions)]:::data --&gt; ING[Parse and chunk]:::mid --&gt; EMB[nomic-embed-text&lt;br/&gt;via Ollama]:::core --&gt; IX[(SQLite index&lt;br/&gt;vectors, BM25, metadata)]:::data
+  end
+  subgraph Query
+    N[Nurse, Ghent&lt;br/&gt;Streamlit app]:::ext --&gt; F[Filters&lt;br/&gt;current, site, role]:::sec --&gt; HS[Hybrid search]:::core --&gt; ANS[Answer with citations&lt;br/&gt;qwen2.5:7b]:::core --&gt; AB{{Abstain if no evidence}}:::human
+  end
+  IX --&gt; HS
+  AB --&gt; EV[evaluate.py&lt;br/&gt;20 test questions]:::obs
+  classDef core fill:#004AAD,stroke:#004AAD,color:#fff
+  classDef mid fill:#3257B8,stroke:#3257B8,color:#fff
+  classDef data fill:#E2F2EC,stroke:#A9D7C4,color:#174F3C
+  classDef human fill:#FCEFD9,stroke:#EDC98A,color:#6B4300
+  classDef sec fill:#FBE6E6,stroke:#EBB0B0,color:#8A1C1C
+  classDef obs fill:#EEE8FA,stroke:#C8B8EE,color:#43307A
+  classDef ext fill:#fff,stroke:#9AA6C2,color:#15213F</pre><h2 id="tools">Tools and tech stack</h2><p>Everything is free and open source, and runs on your own laptop.</p><div class="tools"><div><b>Ollama + nomic-embed-text</b><span>embeddings</span></div><div><b>qwen2.5:7b</b><span>grounded answers</span></div><div><b>SQLite</b><span>vector and keyword index</span></div><div><b>pypdf</b><span>reads PDF guidelines</span></div><div><b>Streamlit</b><span>role and site selector UI</span></div><div><b>Qdrant or pgvector (stretch)</b><span>a real vector database</span></div></div><div class="callout warn"><span class="lbl">Note</span><p>All guidelines in this lab are <strong>fictional training documents</strong>. They are not clinical guidance.</p></div>
+<h2 id="the-scenario">The scenario</h2>
+<p><strong>Hospital Group Scheldeland</strong> (fictional) has hundreds of guidelines across two sites (Antwerp and Ghent), with old versions still floating around. Nurses waste time searching, and sometimes follow an <strong>outdated version</strong>. Some guidelines are restricted to pharmacists or physicians.</p>
+<p>The CNIO (Chief Nursing Information Officer) asks for an assistant that:</p>
+<ol>
+<li>answers only from approved, <strong>current</strong> guidelines</li>
+<li><strong>cites</strong> the exact section</li>
+<li>respects <strong>role and site</strong></li>
+<li>says <strong>"I could not find this"</strong> instead of guessing</li>
+</ol>
+<h2 id="what-you-will-achieve">What you will achieve</h2>
+<ul>
+<li>Build a complete <strong>RAG pipeline</strong> with open-source parts: parse (Markdown and PDF) → chunk → embed (local <code>nomic-embed-text</code>) → index (SQLite) → hybrid search → grounded answer.</li>
+<li>Enforce <strong>access control and version control in retrieval</strong>, before ranking and never in the prompt.</li>
+<li>Compare <strong>chunking strategies</strong> and <strong>search modes</strong> with metrics (Recall@1, Recall@5, MRR).</li>
+<li>Measure answer quality: key facts, citations and <strong>refusal correctness</strong>.</li>
+<li>Improve the system with evidence, then demo it in a UI.</li>
+</ul>
+<p><strong>Deliverables:</strong> <code>output/eval_report.md</code> (before and after your improvement), a filled-in <code>RESULTS.md</code> (template below), and a live demo of the UI.</p>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/guidelines/</code></td>
+<td>22 synthetic guidelines (19 Markdown + 3 PDF); front matter includes version, status, site, roles</td>
+</tr>
+<tr>
+<td><code>data/eval_questions.jsonl</code></td>
+<td>20 test questions: answerable, role-restricted and out-of-scope</td>
+</tr>
+<tr>
+<td><code>rag.py</code></td>
+<td>The pipeline: <code>ingest</code>, <code>search</code>, <code>ask</code></td>
+</tr>
+<tr>
+<td><code>evaluate.py</code></td>
+<td>Retrieval grid and answer-quality evaluation</td>
+</tr>
+<tr>
+<td><code>app.py</code></td>
+<td>Streamlit UI with role and site selector</td>
+</tr>
+</tbody>
+</table>
+<h2 id="before-you-start">Before you start</h2>
+<pre><code class="language-bash">ollama pull nomic-embed-text      # embeddings (0.3 GB)
+ollama pull qwen2.5:7b            # if not done yet
+</code></pre>
+<hr />
+<h2 id="step-1-meet-the-corpus-5-min">Step 1: Meet the corpus (5 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>open <code>data/guidelines/G01_v2-0_all.md</code> and <code>G01_v3-0_all.md</code>. What changed between versions? Now open <code>G05_v3-4_Antwerp.md</code> and <code>G05_v3-4-GH_Ghent.md</code>: same topic, different site rules.</p></div>
+<div class="callout think"><span class="lbl">Think</span><p>what goes wrong if a Ghent nurse gets the Antwerp answer? Or an old version?</p></div>
+<h2 id="step-2-ingest-10-min">Step 2: Ingest (10 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python rag.py ingest --chunking structure
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>One line per document: sections → chunks, version, status, site and roles. Then <code>Indexed 58 chunks ... embeddings dim=768</code> (with <code>nomic-embed-text</code>). Fixed chunking gives 40 chunks.</p></div>
+<div class="callout do"><span class="lbl">Do</span><p>read <code>parse()</code> in <code>rag.py</code>. The three PDFs have no Markdown headings; how are sections found? <em>(A heuristic: short lines without a full stop.)</em> This is why layout-aware parsers such as Docling exist.</p></div>
+<h2 id="step-3-inspect-retrieval-before-generation-10-min">Step 3: Inspect retrieval before generation (10 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python rag.py search &quot;observations during blood transfusion&quot; --role nurse
+python rag.py search &quot;falls risk assessment within hours&quot; --role nurse --site Ghent
+python rag.py search &quot;restricted antimicrobials approval&quot; --role nurse
+</code></pre>
+<div class="cmdlabel think">Think</div>
+<ul>
+<li>In the first search, is G01 <strong>v2.0</strong> returned? <em>(No: the superseded version is filtered out.)</em></li>
+<li>In the third, does the nurse see G07? <em>(No: role filter.)</em></li>
+</ul>
+<p><strong>Always look at retrieval first. Most RAG failures start there.</strong></p>
+<h2 id="step-4-ask-questions-10-min">Step 4: Ask questions (10 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python rag.py ask &quot;When do I record observations during a blood transfusion?&quot; --role nurse
+python rag.py ask &quot;Who approves restricted antimicrobials?&quot; --role pharmacist
+python rag.py ask &quot;Who approves restricted antimicrobials?&quot; --role nurse
+python rag.py ask &quot;What is the paediatric dose of amoxicillin?&quot; --role nurse
+</code></pre>
+<div class="cmdlabel check">Checkpoint</div>
+<ul>
+<li>the first answer cites <strong>G01 v3.0</strong> and says <strong>15 minutes</strong>, not 30</li>
+<li>the nurse is told "I could not find this…" for antimicrobials</li>
+<li>the dosing question is refused</li>
+</ul>
+<h2 id="step-5-measure-the-baseline-10-min">Step 5: Measure the baseline (10 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python evaluate.py
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>A table: Recall@1, Recall@5, right version, key facts, correct citation, refusal correctness, plus a list of failed questions.</p></div>
+<div class="callout do"><span class="lbl">Do</span><p>save a copy as <code>output/eval_baseline.md</code>. Write down the two weakest metrics.</p></div>
+<h2 id="step-6-compare-chunking-and-search-modes-15-min">Step 6: Compare chunking and search modes (15 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python evaluate.py --grid
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>A table with 6 rows: chunking (fixed / structure) × search (keyword / vector / hybrid).</p></div>
+<div class="callout think"><span class="lbl">Think</span><p>which combination ranks the right document <strong>first</strong> most often? Why does structure-aware chunking help clinical documents? Why is hybrid the enterprise default?</p></div>
+<h2 id="step-7-improve-one-thing-with-evidence-25-min">Step 7: Improve one thing, with evidence (25 min)</h2>
+<p>Pick <strong>one</strong> improvement, implement it, re-run <code>python evaluate.py</code>, and compare with your baseline:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Where</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Better refusals</td>
+<td><code>ask()</code> → <code>min_overlap</code></td>
+<td>Require more question words in the top chunk; or ask the LLM to answer "NOT_FOUND" and check for it</td>
+</tr>
+<tr>
+<td>B. Better prompt</td>
+<td><code>SYSTEM</code></td>
+<td>Ask for short answers that quote numbers exactly; forbid combining sources</td>
+</tr>
+<tr>
+<td>C. Reranking</td>
+<td><code>search()</code></td>
+<td>After retrieving 8, ask the LLM to rate each chunk's relevance 0–3 and keep the top 3</td>
+</tr>
+<tr>
+<td>D. Contextual chunks</td>
+<td><code>chunk()</code></td>
+<td>Prefix each chunk with title + version + site (already partly done); try adding the section number</td>
+</tr>
+<tr>
+<td>E. Bigger k / smaller k</td>
+<td><code>--k</code></td>
+<td>Test k = 2, 4 and 8: when does more context hurt?</td>
+</tr>
+</tbody>
+</table>
+<div class="callout check"><span class="lbl">Checkpoint</span><p>record the before and after numbers in <code>RESULTS.md</code>. An improvement without a number does not count.</p></div>
+<h2 id="step-8-the-demo-ui-15-min">Step 8: The demo UI (15 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">streamlit run app.py
+</code></pre>
+<div class="callout do"><span class="lbl">Do</span><p>demo these to another pair:</p></div>
+<ol>
+<li>A nurse in Antwerp vs a nurse in Ghent asking the falls question: different answers, both correct.</li>
+<li>A pharmacist vs a nurse asking about restricted antimicrobials.</li>
+<li>The visitor desk asking a clinical question: refused.</li>
+<li>Open "Show retrieved chunks" and explain <strong>why</strong> each answer is trustworthy.</li>
+</ol>
+<h2 id="step-9-reflect-10-min">Step 9: Reflect (10 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>complete <code>RESULTS.md</code>:</p></div>
+<pre><code class="language-markdown"># RESULTS — Module 6
+Baseline: Recall@1 __  Facts __  Citation __  Refusal __
+My improvement: (option, what I changed)
+After:    Recall@1 __  Facts __  Citation __  Refusal __
+Best chunking × search from the grid: __ because __
+One risk that remains before a real hospital could use this: __
+</code></pre>
+<hr />
+<h2 id="self-check">✅ Self-check</h2>
+<div class="callout run"><span class="lbl">Run</span><p><code>python check_lab.py</code> should end with <code>13/13 checks passed</code>.</p></div>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>No index found</code></td>
+<td><code>python rag.py ingest</code></td>
+</tr>
+<tr>
+<td><code>HTTP 404 ... model "nomic-embed-text" not found</code></td>
+<td><code>ollama pull nomic-embed-text</code></td>
+</tr>
+<tr>
+<td>Changed the embedding model</td>
+<td>Re-run <code>ingest</code>. Vectors from different models are not comparable</td>
+</tr>
+<tr>
+<td>Answers lack citations</td>
+<td>Small models forget; strengthen the <code>SYSTEM</code> prompt or use <code>qwen2.5:7b</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="stretch-goals">🚀 Stretch goals</h2>
+<ol>
+<li><strong>Real vector database:</strong> <code>docker run -p 6333:6333 qdrant/qdrant</code>, <code>pip install qdrant-client</code>, and store the vectors in Qdrant (keep the same <code>search()</code> interface). Or use PostgreSQL with <code>pgvector</code> (<code>docker run -e POSTGRES_PASSWORD=pw -p 5432:5432 pgvector/pgvector:pg16</code>).</li>
+<li><strong>Layout-aware parsing:</strong> <code>pip install docling</code> and compare the PDF sections it finds with the heuristic in <code>parse()</code>.</li>
+<li><strong>RAGAS:</strong> <code>pip install ragas</code> and compute faithfulness with your local model as the judge.</li>
+</ol>
+<h2 id="how-you-are-assessed">How you are assessed</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Working pipeline</td>
+<td>Ingest, search, ask and UI demo</td>
+</tr>
+<tr>
+<td>Governance in retrieval</td>
+<td>Role, site and version filters demonstrated and explained</td>
+</tr>
+<tr>
+<td>Evidence-driven improvement</td>
+<td>Before and after metrics in RESULTS.md</td>
+</tr>
+<tr>
+<td>Critical judgement</td>
+<td>A remaining risk identified for real-world use</td>
+</tr>
+</tbody>
+</table><div class="pager"><a href="module-05.html"><small>← Previous</small>Module 5 Lab: Energy Field-Service AI Copilot</a><a href="module-07.html" style="text-align:right"><small>Next →</small>Module 7 Lab: Finance Invoice-Matching Agent with MCP</a></div></article></div>
+<footer><div class="wrap">All companies, people and data in these labs are fictional and synthetic. Regulatory references are for orientation only.</div></footer>
+<script src="assets/labs.js"></script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral"});</script></body></html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Module 11 Lab: Pharmaceutical Knowledge Assistant Deployment Pipeline — Digital Union AI Academy · FDE Labs</title><meta name="description" content="16 practical labs for Forward Deployed Engineers — open-source tools, synthetic data, step-by-step guidance.">
+<link rel="stylesheet" href="assets/labs.css"></head><body>
+<header class="site"><div class="in"><a class="brand" href="index.html">Digital Union AI Academy · FDE Labs</a><nav><a href="index.html">All labs</a><a href="setup.html">Setup</a><a href="https://github.com/aidigitalunion/fde-labs">GitHub</a></nav></div></header>
+<div class="layout"><aside class="toc"><b>On this page</b><a href="#learn">What you will learn</a><a href="#architecture">Architecture</a><a href="#tools">Tools and tech stack</a><a href="#the-scenario">The scenario</a><a href="#what-you-will-achieve">What you will achieve</a><a href="#tools-all-free-and-open-source">Tools (all free and open source)</a><a href="#files">Files</a><a href="#step-1-run-the-service-10-min">Step 1: Run the service (10 min)</a><a href="#step-2-three-layers-of-tests-15-min">Step 2: Three layers of tests (15 min)</a><a href="#step-3-smoke-test-and-release-record-10-min">Step 3: Smoke test and release record (10 min)</a><a href="#step-4-container-20-min">Step 4: Container (20 min)</a><a href="#step-5-kubernetes-with-kind-iac-load-test-rollback-35-min">Step 5: Kubernetes with kind, IaC, load test, rollback (35 min)</a><a href="#step-6-cicd-pipeline-on-github-35-min">Step 6: CI/CD pipeline on GitHub (35 min)</a><a href="#step-7-release-checklist-10-min">Step 7: Release checklist (10 min)</a><a href="#self-check">✅ Self-check</a><a href="#troubleshooting">Troubleshooting</a><a href="#stretch-goals">🚀 Stretch goals</a><a href="#how-you-are-assessed">How you are assessed</a></aside><article><div class="crumb"><a href="index.html">All labs</a> › Module 11</div><h1>Module 11 Lab: Pharmaceutical Knowledge Assistant Deployment Pipeline</h1><div class="meta"><span><b>Industry:</b> Pharma (GxP)</span><span><b>Time:</b> 150 minutes</span><span><b>Work in:</b> pairs</span><span><b>Cost:</b> €0 (GitHub free tier)</span><span><b>Folder:</b> <code>Module11_Pharmaceutical_Knowledge_Assistant_Deployment_Pipeline</code></span></div><div class="callout"><span class="lbl">Before you start</span><p>Complete the <a href="setup.html">setup</a> once (clone the repository, create the virtual environment, choose a model). Then open a terminal in the <code>Module11_Pharmaceutical_Knowledge_Assistant_Deployment_Pipeline</code> folder of the repository, activate the virtual environment, and follow the steps below. Check your work at any time with <code>python check_lab.py</code>.</p></div><h2 id="learn">What you will learn</h2><ul class="learn"><li>Containerise an AI service: multi-stage image, non-root user, health checks.</li><li>Add a quality gate on golden questions so a bad prompt or model can never ship.</li><li>Build a CI/CD pipeline in GitHub Actions with tests, security scan and human approval.</li><li>Deploy to Kubernetes (kind) with manifests or OpenTofu, and load-test with k6.</li><li>Write a release record and demonstrate a rollback, as a GxP auditor expects.</li></ul><h2 id="architecture">Architecture</h2><p>This is the solution you build in this lab, with the file or tool behind each box.</p><div class="legend"><span><i style="background:#004AAD;border:1px solid #c9d1dc"></i>AI and core logic</span><span><i style="background:#3257B8;border:1px solid #c9d1dc"></i>Application code</span><span><i style="background:#E2F2EC;border:1px solid #c9d1dc"></i>Data and systems</span><span><i style="background:#FCEFD9;border:1px solid #c9d1dc"></i>Human decision</span><span><i style="background:#FBE6E6;border:1px solid #c9d1dc"></i>Security control</span><span><i style="background:#EEE8FA;border:1px solid #c9d1dc"></i>Evaluation and observability</span><span><i style="background:#FFFFFF;border:1px solid #c9d1dc"></i>Input or user</span></div><pre class="mermaid">flowchart LR
+  subgraph Pipeline[GitHub Actions pipeline]
+    R[Repository]:::ext --&gt; TS[pytest&lt;br/&gt;8 API tests]:::mid --&gt; QG[Eval gate&lt;br/&gt;11 golden questions]:::obs --&gt; IMG[Docker build&lt;br/&gt;Trivy scan]:::sec --&gt; AP{{Approval&lt;br/&gt;environment gate}}:::human --&gt; RR[Release record]:::data
+  end
+  subgraph Cluster[kind cluster]
+    API[FastAPI pods&lt;br/&gt;/ask, /metrics]:::core --&gt; OL[(Ollama)]:::core
+    API --&gt; HPA[Autoscaler]:::mid
+    K6[k6 load test]:::obs -.-&gt; API
+  end
+  AP --&gt; API
+  classDef core fill:#004AAD,stroke:#004AAD,color:#fff
+  classDef mid fill:#3257B8,stroke:#3257B8,color:#fff
+  classDef data fill:#E2F2EC,stroke:#A9D7C4,color:#174F3C
+  classDef human fill:#FCEFD9,stroke:#EDC98A,color:#6B4300
+  classDef sec fill:#FBE6E6,stroke:#EBB0B0,color:#8A1C1C
+  classDef obs fill:#EEE8FA,stroke:#C8B8EE,color:#43307A
+  classDef ext fill:#fff,stroke:#9AA6C2,color:#15213F</pre><h2 id="tools">Tools and tech stack</h2><p>Everything is free and open source, and runs on your own laptop.</p><div class="tools"><div><b>Docker + Compose</b><span>container and local stack</span></div><div><b>kind + kubectl</b><span>local Kubernetes</span></div><div><b>OpenTofu</b><span>infrastructure as code</span></div><div><b>GitHub Actions</b><span>CI/CD with environments</span></div><div><b>Trivy</b><span>image vulnerability scan</span></div><div><b>k6</b><span>load test with thresholds</span></div></div><div class="callout warn"><span class="lbl">Note</span><p>"Kempen Pharma" and its SOPs are <strong>fictional training documents</strong>, not real GMP procedures.</p></div>
+<h2 id="the-scenario">The scenario</h2>
+<p><strong>Kempen Pharma</strong> (fictional) has a working prototype of an SOP assistant: QA staff ask "within how many hours must a deviation be recorded?" and get an answer with the SOP citation. It runs on a developer's laptop.</p>
+<p>The Head of Quality says: <em>"Nothing runs in a GxP environment unless I can see exactly what was released, how it was tested, who approved it, and how we roll it back."</em></p>
+<p>Your job: take the prototype to a <strong>repeatable, tested, scanned, deployable, roll-back-able</strong> service.</p>
+<h2 id="what-you-will-achieve">What you will achieve</h2>
+<ul>
+<li>Make a service <strong>production-shaped</strong>: health and readiness endpoints, version endpoint, env-based config, structured logs, Prometheus metrics, input limits.</li>
+<li>Use <strong>three test layers</strong>: unit/API tests, an <strong>AI quality gate</strong> on golden questions, and a <strong>post-deploy smoke test</strong>.</li>
+<li><strong>Containerise</strong> it (multi-stage, non-root, healthcheck) and run it with <strong>Docker Compose</strong> next to Ollama.</li>
+<li><strong>Deploy to Kubernetes</strong> locally with <strong>kind</strong>, with probes, resource limits and rolling updates, and <strong>roll back</strong>.</li>
+<li>Describe the same deployment as <strong>infrastructure-as-code</strong> with <strong>OpenTofu</strong>.</li>
+<li>Run a <strong>CI/CD pipeline</strong> in GitHub Actions: lint → tests → quality gate → build → <strong>Trivy</strong> scan → deploy to kind → smoke + <strong>k6</strong> load test → release record with a <strong>human approval gate</strong>.</li>
+</ul>
+<p><strong>Deliverables:</strong> a green pipeline run (screenshot or link), <code>output/release_record_&lt;version&gt;.md</code>, a rollback demonstration, and a completed <code>templates/release_checklist.md</code>.</p>
+<h2 id="tools-all-free-and-open-source">Tools (all free and open source)</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Needed for steps</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python 3.11+</td>
+<td>1–3</td>
+<td>already set up</td>
+</tr>
+<tr>
+<td>Docker Desktop (or Docker Engine / Podman)</td>
+<td>4–5</td>
+<td>docker.com</td>
+</tr>
+<tr>
+<td>kind + kubectl</td>
+<td>5</td>
+<td><code>winget install Kubernetes.kind Kubernetes.kubectl</code> · <code>brew install kind kubectl</code></td>
+</tr>
+<tr>
+<td>OpenTofu</td>
+<td>5 (optional)</td>
+<td><code>winget install OpenTofu.Tofu</code> · <code>brew install opentofu</code></td>
+</tr>
+<tr>
+<td>k6</td>
+<td>5 (optional)</td>
+<td><code>winget install k6</code> · <code>brew install k6</code></td>
+</tr>
+<tr>
+<td>GitHub account</td>
+<td>6</td>
+<td>github.com</td>
+</tr>
+</tbody>
+</table>
+<div class="callout note"><span class="lbl">Note</span><p><strong>What was verified when this lab was built:</strong> Steps 1–3 run offline and pass <code>check_lab.py</code>. The Dockerfile, Compose file, Kubernetes manifests, OpenTofu file and workflow are checked for structure and valid YAML, but <strong>Docker, kind, OpenTofu, k6 and GitHub Actions could not be executed</strong> in the build environment. Do Steps 4–6 once yourself (instructor) before class.</p></div>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app/main.py</code></td>
+<td>FastAPI service: <code>/health</code>, <code>/ready</code>, <code>/version</code>, <code>/ask</code>, <code>/metrics</code></td>
+</tr>
+<tr>
+<td><code>app/llm.py</code></td>
+<td>Copy of <code>../common/llm.py</code> so the image is self-contained</td>
+</tr>
+<tr>
+<td><code>data/sops/</code></td>
+<td>5 SOPs; <code>data/golden_questions.jsonl</code> = 11 golden questions</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td><code>test_api.py</code> (8 tests), <code>test_eval_gate.py</code> (quality gate)</td>
+</tr>
+<tr>
+<td><code>Dockerfile</code>, <code>.dockerignore</code>, <code>docker-compose.yml</code></td>
+<td>Container build and local stack</td>
+</tr>
+<tr>
+<td><code>k8s/</code></td>
+<td>kind cluster config, Namespace, ConfigMap, Deployment, Service, HPA</td>
+</tr>
+<tr>
+<td><code>infra/opentofu/main.tf</code></td>
+<td>Same deployment as infrastructure-as-code</td>
+</tr>
+<tr>
+<td><code>.github/workflows/pipeline.yml</code></td>
+<td>CI/CD pipeline</td>
+</tr>
+<tr>
+<td><code>loadtest/k6.js</code></td>
+<td>Load test with pass/fail thresholds</td>
+</tr>
+<tr>
+<td><code>scripts/smoke_test.py</code>, <code>scripts/release_record.py</code></td>
+<td>Post-deploy check; GxP-style release evidence</td>
+</tr>
+<tr>
+<td><code>templates/</code></td>
+<td>Release checklist and rollback runbook</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="step-1-run-the-service-10-min">Step 1: Run the service (10 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">pip install -r requirements-dev.txt
+uvicorn app.main:app --reload --port 8000
+</code></pre>
+<p>Open <strong>http://localhost:8000/docs</strong> and try <code>POST /ask</code> with <code>{"question": "Within how many hours must a deviation be recorded?"}</code>.</p>
+<div class="callout expect"><span class="lbl">Expected</span><p>An answer containing "24 hours" with the citation <code>[SOP-QA-012 §Recording]</code>, <code>refused: false</code>, and a <code>request_id</code>. Also open <code>/ready</code>, <code>/version</code> and <code>/metrics</code>. In the terminal: one JSON log line per request.</p></div>
+<div class="callout do"><span class="lbl">Do</span><p>ask "What is the canteen menu?" → <code>refused: true</code>. Find <code>MIN_SCORE</code> in <code>app/main.py</code>: what happens to refusals if you set the env var <code>MIN_SCORE=0</code>?</p></div>
+<div class="callout think"><span class="lbl">Think</span><p>why are <code>/health</code> (liveness) and <code>/ready</code> (readiness) different endpoints? What should Kubernetes do when each one fails?</p></div>
+<h2 id="step-2-three-layers-of-tests-15-min">Step 2: Three layers of tests (15 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">pytest -q tests/test_api.py                # 8 passed — fast, offline, every commit
+pytest -q -s tests/test_eval_gate.py       # QUALITY GATE {&quot;citation_accuracy&quot;: 1.0, &quot;fact_recall&quot;: 1.0, &quot;refusal_accuracy&quot;: 1.0}
+</code></pre>
+<div class="callout do"><span class="lbl">Do</span><p>read the thresholds at the top of <code>tests/test_eval_gate.py</code>. Then <strong>break the quality on purpose</strong>: in <code>data/sops/SOP-QA-012_Deviation_Handling.md</code>, change "24 hours" to "48 hours" and re-run the gate. It fails: the golden question still expects 24. Restore the file.</p></div>
+<div class="callout think"><span class="lbl">Think</span><p>in a GxP setting, who owns the golden questions and the thresholds? (QA, not the developers.)</p></div>
+<div class="callout run"><span class="lbl">Run</span><p>With a real model (slower, run before a release):</p></div>
+<pre><code class="language-bash">EVAL_PROVIDER=ollama pytest -q -s tests/test_eval_gate.py         # Windows PowerShell: $env:EVAL_PROVIDER=&quot;ollama&quot;; pytest ...
+</code></pre>
+<h2 id="step-3-smoke-test-and-release-record-10-min">Step 3: Smoke test and release record (10 min)</h2>
+<p>With the service still running from Step 1:
+💻</p>
+<pre><code class="language-bash">python scripts/smoke_test.py http://localhost:8000
+python scripts/release_record.py --version 1.0.0 --image sop-assistant:1.0.0 --approver &quot;Your Name&quot;
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p><code>SMOKE TEST PASSED</code> (4 checks) and <code>output/release_record_1.0.0.md</code> with commit, image, test results, quality-gate scores and a <strong>hash of every SOP file</strong>.</p></div>
+<div class="callout think"><span class="lbl">Think</span><p>why hash the SOP files? (The knowledge base is part of the validated system. A changed SOP changes the answers, just like a code change.)</p></div>
+<h2 id="step-4-container-20-min">Step 4: Container (20 min)</h2>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">docker build -t sop-assistant:1.0.0 --build-arg APP_VERSION=1.0.0 .
+docker run --rm -p 8000:8000 -e LLM_PROVIDER=mock sop-assistant:1.0.0
+python scripts/smoke_test.py http://localhost:8000 --expect-version 1.0.0
+</code></pre>
+<div class="callout do"><span class="lbl">Do</span><p>read the <code>Dockerfile</code> line by line: two stages, <code>USER 10001</code>, <code>HEALTHCHECK</code>, build args written into OCI labels. Check: <code>docker image inspect sop-assistant:1.0.0 --format '{{.Config.User}} {{json .Config.Labels}}'</code>.</p></div>
+<div class="callout run"><span class="lbl">Run</span><p>Full local stack with a real model:</p></div>
+<pre><code class="language-bash">docker compose up --build -d
+docker compose exec ollama ollama pull qwen2.5:3b
+python scripts/smoke_test.py http://localhost:8000
+</code></pre>
+<h2 id="step-5-kubernetes-with-kind-iac-load-test-rollback-35-min">Step 5: Kubernetes with kind, IaC, load test, rollback (35 min)</h2>
+<div class="callout run"><span class="lbl">Run</span><p>Cluster and deploy:</p></div>
+<pre><code class="language-bash">kind create cluster --name pharma --config k8s/kind-config.yaml
+kind load docker-image sop-assistant:1.0.0 --name pharma
+kubectl apply -f k8s/namespace.yaml -f k8s/configmap.yaml -f k8s/deployment.yaml -f k8s/service.yaml
+kubectl -n sop-assistant rollout status deployment/sop-assistant
+kubectl -n sop-assistant get pods
+python scripts/smoke_test.py http://localhost:8080          # kind maps NodePort 30080 → localhost:8080
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>Two pods <code>Running</code> and <code>READY 1/1</code>; smoke test passed.</p></div>
+<div class="callout run"><span class="lbl">Run</span><p>Load test:</p></div>
+<pre><code class="language-bash">k6 run -e BASE_URL=http://localhost:8080 loadtest/k6.js
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>Thresholds <code>http_req_failed</code> and <code>http_req_duration p(95)</code> shown with ✓.</p></div>
+<div class="callout run"><span class="lbl">Run</span><p><strong>Release a bad version and roll back:</strong></p></div>
+<pre><code class="language-bash">docker build -t sop-assistant:1.0.1 --build-arg APP_VERSION=1.0.1 .
+kind load docker-image sop-assistant:1.0.1 --name pharma
+kubectl -n sop-assistant set image deployment/sop-assistant app=sop-assistant:1.0.1
+kubectl -n sop-assistant patch configmap sop-assistant-config -p '{&quot;data&quot;:{&quot;MIN_SCORE&quot;:&quot;99&quot;}}'   # simulate a bad config: everything refused
+kubectl -n sop-assistant rollout restart deployment/sop-assistant &amp;&amp; kubectl -n sop-assistant rollout status deployment/sop-assistant
+python scripts/smoke_test.py http://localhost:8080          # FAIL answer cites SOP-QA-012 → &quot;roll back&quot;
+</code></pre>
+<p>Now follow <code>templates/rollback_runbook.md</code>: restore <code>MIN_SCORE</code> to <code>1.5</code>, <code>kubectl -n sop-assistant rollout undo deployment/sop-assistant</code>, and run the smoke test again until it passes.</p>
+<div class="callout think"><span class="lbl">Think</span><p>the image was fine; the <strong>config</strong> broke it. Is the ConfigMap under change control in your pipeline?</p></div>
+<div class="callout run"><span class="lbl">Run</span><p>Optional, the same deployment with OpenTofu (to a separate namespace):</p></div>
+<pre><code class="language-bash">cd infra/opentofu
+tofu init
+tofu plan  -var image=sop-assistant:1.0.0
+tofu apply -var image=sop-assistant:1.0.0
+kubectl -n sop-assistant-tofu get pods
+tofu destroy -var image=sop-assistant:1.0.0
+</code></pre>
+<h2 id="step-6-cicd-pipeline-on-github-35-min">Step 6: CI/CD pipeline on GitHub (35 min)</h2>
+<ol>
+<li>Create a new <strong>public</strong> GitHub repository (Actions minutes are free for public repos).</li>
+<li>Copy the <strong>contents of this module folder</strong> into the root of that repository (so <code>.github/workflows/pipeline.yml</code> sits at the repo root) and push.</li>
+<li>In GitHub → <strong>Settings → Environments</strong>, create <code>production</code> and add yourself as <strong>required reviewer</strong>.</li>
+<li>Open the <strong>Actions</strong> tab and watch the run.</li>
+</ol>
+<div class="callout expect"><span class="lbl">Expected</span><p>Jobs: <code>test</code> → <code>build-scan</code> → <code>deploy-test-env</code> → <code>release-record</code>. The last job <strong>waits for your approval</strong>: that is the human release gate. After approval, download the <code>release-record</code> artifact.</p></div>
+<div class="callout do"><span class="lbl">Do</span><p><strong>Do (break the pipeline on purpose, one at a time):</strong></p></div>
+<ol>
+<li>Make a unit test fail → the pipeline stops at <code>test</code>; nothing is built.</li>
+<li>Change "24 hours" in the SOP again → the <strong>quality gate</strong> stops it.</li>
+<li>In <code>smoke_test.py</code>, expect <code>SOP-QA-015</code> instead of <code>SOP-QA-012</code> → <code>deploy-test-env</code> fails and the <strong>rollback step</strong> runs.</li>
+</ol>
+<div class="callout think"><span class="lbl">Think</span><p>Trivy fails the build on CRITICAL vulnerabilities only. Who decides that threshold, and what is the procedure when a CRITICAL is found in a base image the night before a release?</p></div>
+<h2 id="step-7-release-checklist-10-min">Step 7: Release checklist (10 min)</h2>
+<div class="callout do"><span class="lbl">Do</span><p>complete <code>templates/release_checklist.md</code> with evidence from your pipeline run.</p></div>
+<hr />
+<h2 id="self-check">✅ Self-check</h2>
+<div class="callout run"><span class="lbl">Run</span><p><code>python check_lab.py</code> should end with <code>14/14 checks passed</code>. It covers Steps 1–3 and validates the structure of the deployment files.</p></div>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind load</code> image not found</td>
+<td>Build first; tag in <code>deployment.yaml</code> must match exactly</td>
+</tr>
+<tr>
+<td>Pods <code>ImagePullBackOff</code></td>
+<td><code>imagePullPolicy: IfNotPresent</code> and <code>kind load docker-image</code> the exact tag</td>
+</tr>
+<tr>
+<td>Pods <code>CrashLoopBackOff</code></td>
+<td><code>kubectl -n sop-assistant logs deploy/sop-assistant</code></td>
+</tr>
+<tr>
+<td>Pods never <code>READY</code></td>
+<td><code>/ready</code> fails: are the SOPs in the image? <code>docker run --rm sop-assistant:1.0.0 ls data/sops</code></td>
+</tr>
+<tr>
+<td>Port 8080 not answering</td>
+<td>The kind cluster must be created <strong>with</strong> <code>k8s/kind-config.yaml</code> (port mapping); or <code>kubectl -n sop-assistant port-forward svc/sop-assistant 8080:80</code></td>
+</tr>
+<tr>
+<td>Real answers in Kubernetes</td>
+<td>The ConfigMap uses <code>mock</code>. For a real model set <code>LLM_PROVIDER=openai</code>, <code>LLM_BASE_URL</code>, and create the secret: <code>kubectl -n sop-assistant create secret generic llm-credentials --from-literal=api_key=...</code> (never commit it)</td>
+</tr>
+<tr>
+<td>Trivy fails on the base image</td>
+<td>Rebuild to pull the latest <code>python:3.12-slim</code>; if still failing, document and decide with QA/security</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stretch-goals">🚀 Stretch goals</h2>
+<ol>
+<li><strong>Observability:</strong> add Prometheus + Grafana (kube-prometheus-stack via Helm) and chart <code>sop_assistant_latency_ms</code>.</li>
+<li><strong>GitOps:</strong> install Argo CD in kind and let it sync <code>k8s/</code> from your repo instead of <code>kubectl apply</code> in CI.</li>
+<li><strong>Signed images and SBOM:</strong> add <code>syft</code> (SBOM) and <code>cosign</code> (signature) to <code>build-scan</code>; attach both to the release record.</li>
+<li><strong>Canary:</strong> run 1.0.0 and 1.0.1 side by side with different labels and shift traffic gradually.</li>
+</ol>
+<h2 id="how-you-are-assessed">How you are assessed</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Production readiness</td>
+<td>Endpoints, config, logs, metrics explained</td>
+</tr>
+<tr>
+<td>Test strategy</td>
+<td>Three test layers; quality gate shown to stop a bad change</td>
+</tr>
+<tr>
+<td>Deployment and rollback</td>
+<td>kind deployment, failed smoke test, successful rollback</td>
+</tr>
+<tr>
+<td>Pipeline and compliance</td>
+<td>Green pipeline with approval gate and release record; completed checklist</td>
+</tr>
+</tbody>
+</table><div class="pager"><a href="module-10.html"><small>← Previous</small>Module 10 Lab: Secure Patient Assistant — Guardrails and Red-Teaming</a><a href="module-12.html" style="text-align:right"><small>Next →</small>Module 12 Lab: IT Service Desk Agent — Observability and Incident Management</a></div></article></div>
+<footer><div class="wrap">All companies, people and data in these labs are fictional and synthetic. Regulatory references are for orientation only.</div></footer>
+<script src="assets/labs.js"></script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral"});</script></body></html>

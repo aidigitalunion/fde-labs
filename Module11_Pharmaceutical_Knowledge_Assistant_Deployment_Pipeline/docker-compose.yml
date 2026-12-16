@@ -1,0 +1,21 @@
+# Local production-like stack: the service + Ollama.  docker compose up --build
+# First time only: docker compose exec ollama ollama pull qwen2.5:3b
+services:
+  sop-assistant:
+    build:
+      context: .
+      args: {APP_VERSION: "1.0.0-local", GIT_SHA: "local"}
+    ports: ["8000:8000"]
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      LLM_BASE_URL: http://ollama:11434/v1
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:3b}
+    depends_on: [ollama]
+    read_only: true
+    tmpfs: [/tmp]
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["11434:11434"]
+    volumes: [ollama:/root/.ollama]
+volumes:
+  ollama: {}

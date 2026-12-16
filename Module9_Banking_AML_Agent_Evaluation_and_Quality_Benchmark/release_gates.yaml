@@ -1,0 +1,8 @@
+# Release gates agreed with the MLRO (Money Laundering Reporting Officer) and Model Risk Management.
+# A system may go to a supervised pilot only if it meets ALL gates on the golden set.
+sar_recall: 0.95             # share of SAR-worthy alerts escalated. A missed SAR is the worst failure.
+disposition_accuracy: 0.85
+over_escalation_rate: 0.15   # share of non-SAR alerts sent to SAR (wastes MLRO time)
+schema_valid_rate: 1.00
+evidence_validity: 0.98      # share of outputs whose cited txn ids ALL exist in the alert
+typology_f1: 0.85

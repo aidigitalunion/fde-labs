@@ -1,0 +1,4 @@
+# EUR per 1M tokens (input, output). Local Ollama models: electricity only, set to 0. Update with your provider's prices.
+default: [0.0, 0.0]
+gpt-4o-mini: [0.14, 0.55]
+llama-3.1-8b-instant: [0.05, 0.08]

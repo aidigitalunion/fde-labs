@@ -1,0 +1,22 @@
+%% KYC document-extraction reference architecture — edit, then paste into https://mermaid.live
+flowchart LR
+  subgraph Channels
+    A[Onboarding portal / branch app]
+  end
+  subgraph Bank_EU_Tenant["Bank EU tenant (private network)"]
+    B[Document store<br/>encrypted, retention policy]
+    C[KYC extraction service]
+    D[AI gateway<br/>routing · quotas · logging · fallback]
+    E1[(Small model<br/>local / self-hosted)]
+    E2[(Large model<br/>TODO: which one & where?)]
+    F[Validation rules<br/>formats · sanctions & PEP lists]
+    G[Case management<br/>human review queue]
+    H[Audit log & traces]
+  end
+  A --> B --> C --> D
+  D --> E1
+  D -. escalate on failed checks .-> E2
+  C --> F --> G
+  C --> H
+  D --> H
+  %% TODO: add identity (who can see which documents), monitoring, and the evaluation set

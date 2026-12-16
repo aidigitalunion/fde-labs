@@ -1,0 +1,14 @@
+# Runs on every push / pull request: tests run offline with the mock LLM (no secrets needed).
+name: copilot-ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install fastapi uvicorn httpx pydantic pytest
+      - name: Tests (mock LLM)
+        env: { LLM_PROVIDER: mock }
+        run: python -m pytest
