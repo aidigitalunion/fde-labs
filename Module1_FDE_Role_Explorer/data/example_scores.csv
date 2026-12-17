@@ -1,0 +1,11 @@
+capability,self_score_1_to_5,evidence_or_example
+Customer discovery & stakeholder management,3,Ran 5 discovery workshops for a logistics client
+Business value & ROI thinking,2,
+Solution architecture,3,Designed the reference architecture for an internal RAG pilot
+"AI engineering (LLM apps, RAG, agents)",4,Built two LLM apps in Python with retrieval
+"Integration (APIs, MCP, enterprise systems)",2,
+Evaluation & quality engineering,2,
+"Security, privacy & AI governance",3,Completed GDPR training; worked with a DPO on one project
+"Deployment & operations (CI/CD, cloud, monitoring)",2,
+Change management & adoption,1,
+Executive communication & storytelling,3,Presented quarterly results to a leadership team

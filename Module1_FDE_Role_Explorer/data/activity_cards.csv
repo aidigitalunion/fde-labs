@@ -1,0 +1,25 @@
+id,activity,reference_role,why
+A01,Runs the product demo that helps win the deal,Solutions engineer,Pre-sales work: the goal is to win the contract. The FDE usually starts once the deal is signed.
+A02,Works inside the customer's environment to connect the AI to their ERP and identity systems,FDE,Integration in the customer's real systems is core FDE work. It is where most pilots get stuck.
+A03,Writes a strategy report with recommendations but does not build them,Consultant,Advising without building is consulting. An FDE turns the recommendation into something that runs.
+A04,Trains a new forecasting model on historical data in a research notebook,Data scientist,Model development in isolation is data science. An FDE may do it but only as a step towards a running solution.
+A05,Owns the outcome from first workshop to production go-live,FDE,End-to-end ownership of the customer outcome is the defining trait of the role.
+A06,Renews the yearly licence and tracks customer health scores,Customer success,Commercial account health and renewal is customer success work.
+A07,Decides the product roadmap for all customers,Product team,Roadmap decisions serve all customers. The FDE feeds field learning into them but does not own them.
+A08,Turns a vague request (we want a chatbot) into one measurable outcome,FDE,Reframing a request into a measurable outcome is a daily FDE skill.
+A09,Answers technical questions in an RFP before the contract,Solutions engineer,RFP answers are pre-sales. The FDE may advise but the owner is the solutions engineer.
+A10,Writes production code that runs in the customer's environment,FDE,The FDE is measured by what runs in production.
+A11,Runs a maturity assessment and presents a transformation roadmap,Consultant,Assessments and roadmaps are consulting deliverables. The FDE uses them as input.
+A12,Builds an evaluation set from the customer's own data to prove quality,FDE,Proving quality on the customer's data is part of owning the outcome.
+A13,Raises a data-protection risk to the sponsor in week two with two options to fix it,FDE,Raising risks early with options is the ownership mindset.
+A14,Reports a missing product feature that three customers needed in the field,FDE,The feedback loop from the field to the product team is a key FDE responsibility.
+A15,Fine-tunes a model to improve a benchmark score for a research paper,Data scientist,Research benchmarks are not customer outcomes.
+A16,Sits with users to see why they do not use the new tool and fixes the workflow,FDE,Adoption is part of the outcome. An FDE does not stop at go-live.
+A17,Negotiates the price and contract terms,Customer success,Commercial negotiation sits with the account or customer success team. The FDE advises on scope and effort.
+A18,Prepares the handover runbook so the customer team can operate the solution,FDE,A solution the customer cannot run without you is not finished.
+A19,Designs the generic platform features used by every deployment,Product team,Generic platform design belongs to product engineering. FDEs build what is specific to one customer.
+A20,Writes a decision log with the reason and owner for each key choice,FDE,Decision logs make ownership visible and prevent repeated debates.
+A21,Presents the business value achieved to the customer's steering committee,FDE,FDEs own the value story of what they delivered. Customer success may join.
+A22,Builds a slide deck of AI trends for a conference keynote,Consultant,Thought leadership is not delivery work.
+A23,Says a kind no to a feature that does not serve the agreed outcome and offers an alternative,FDE,Protecting the outcome sometimes means saying no.
+A24,Monitors the live system and fixes a broken integration at night before users notice,FDE,Owning production includes keeping it running.

@@ -188,13 +188,15 @@ LEGEND = [("#004AAD", "AI and core logic"), ("#3257B8", "Application code"), ("#
           ("#FBE6E6", "Security control"), ("#EEE8FA", "Evaluation and observability"), ("#FFFFFF", "Input or user")]
 
 
-def info_html(n):
+def info_html(n, skip_learn=False):
     i = LAB_INFO[n]
     learn = "".join(f"<li>{html.escape(x)}</li>" for x in i["learn"])
     leg = "".join(f'<span><i style="background:{c};border:1px solid #c9d1dc"></i>{t}</span>' for c, t in LEGEND)
     tools = "".join(f"<div><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div>" for a, b in i["tools"])
-    return (f'<h2 id="learn">What you will learn</h2><ul class="learn">{learn}</ul>'
-            f'<h2 id="architecture">Architecture</h2><p>This is the solution you build in this lab, with the file or tool behind each box.</p>'
+    cap = i.get("arch_caption", "This is the solution you build in this lab, with the file or tool behind each box.")
+    head = "" if skip_learn else f'<h2 id="learn">What you will learn</h2><ul class="learn">{learn}</ul>'
+    return (head +
+            f'<h2 id="architecture">Architecture</h2><p>{html.escape(cap)}</p>'
             f'<div class="legend">{leg}</div><pre class="mermaid">{html.escape(i["arch"] + MERMAID_CLASSES)}</pre>'
             f'<h2 id="tools">Tools and tech stack</h2><p>Everything is free and open source, and runs on your own laptop.</p><div class="tools">{tools}</div>')
 
@@ -226,8 +228,9 @@ def main():
                 (f'<a href="module-{nxt[0]:02d}.html" style="text-align:right"><small>Next →</small>{html.escape(nxt[2])}</a>' if nxt else "<span></span>") + "</div>"
         start = (f'<div class="callout"><span class="lbl">Before you start</span><p>Complete the <a href="setup.html">setup</a> once (clone the repository, create the virtual environment, choose a model). '
                  f'Then open a terminal in the <code>{folder}</code> folder of the repository, activate the virtual environment, and follow the steps below. Check your work at any time with <code>python check_lab.py</code>.</p></div>')
-        info = info_html(n)
-        tochtml = "<b>On this page</b>" + "".join(f'<a href="#{i}">{t}</a>' for i, t in INFO_TOC) + "".join(f'<a href="#{i}">{html.escape(t)}</a>' for i, t in toc)
+        own_learn = any(t == "What you will learn" for _, t in toc)
+        info = info_html(n, own_learn)
+        tochtml = "<b>On this page</b>" + "".join(f'<a href="#{i}">{t}</a>' for i, t in INFO_TOC if not (own_learn and i == "learn")) + "".join(f'<a href="#{i}">{html.escape(t)}</a>' for i, t in toc)
         art = f'<div class="crumb"><a href="index.html">All labs</a> › Module {n}</div><h1>{html.escape(title)}</h1>{metahtml}{start}{info}{body}{pager}'
         (OUT / f"module-{n:02d}.html").write_text(page(title, art, tochtml, True), encoding="utf-8")
 

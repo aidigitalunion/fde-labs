@@ -1,9 +1,10 @@
-"""FDE Role Decoder — what do employers actually expect from a Forward Deployed Engineer, and where are YOUR gaps?
+"""Steps 4 and 5: what do employers expect from an FDE, and where are YOUR gaps?
 
-  python role_decoder.py extract                 # LLM maps 3 job descriptions to 10 FDE capabilities
-  python role_decoder.py gaps --me my_scores.csv # compare your self-assessment with market demand
+  python role_decoder.py extract   # Step 4: the LLM maps 5 job descriptions to 10 FDE capabilities
+  python role_decoder.py gaps      # Step 5: compares my_work/my_scores.csv with market demand
+  python role_decoder.py gaps --me data/example_scores.csv
 
-Outputs: output/role_matrix.json, output/role_matrix.md, output/my_gap_report.md
+Outputs: output/role_matrix.md, output/competency_matrix.md (deliverable 1)
 """
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common.llm import chat_json, describe  # noqa: E402
+from labkit import my_copy  # noqa: E402
 
 HERE = Path(__file__).parent
 OUT = HERE / "output"
@@ -37,6 +39,7 @@ def extract():
         matrix[jd] = {c: _clip(imp.get(c, 1)) for c in CAPS}
         matrix[jd + "_evidence"] = r.get("evidence", {})
         print(f"  {jd} rated")
+    print("\nThe ratings are a model's reading of the text. Check two of them against the job description: do you agree?")
     OUT.mkdir(exist_ok=True)
     (OUT / "role_matrix.json").write_text(json.dumps(matrix, indent=2, ensure_ascii=False), encoding="utf-8")
     ids = [k for k in matrix if not k.endswith("_evidence")]
@@ -48,27 +51,46 @@ def extract():
     print("\n" + "\n".join(lines) + "\n\nWritten: output/role_matrix.md")
 
 
-def gaps(me: Path):
+def gaps(me: Path | None):
+    if not (OUT / "role_matrix.json").exists():
+        print("Run Step 4 first:  python role_decoder.py extract")
+        return
+    if me is None:
+        me = my_copy("competency_self_assessment.csv", "my_scores.csv")
+        if me is None:
+            print("Score each capability 1-5 and add one piece of evidence (a project, a situation, a certificate).")
+            return
     matrix = json.loads((OUT / "role_matrix.json").read_text(encoding="utf-8"))
     ids = [k for k in matrix if not k.endswith("_evidence")]
-    mine = {r["capability"]: r["self_score_1_to_5"] for r in csv.DictReader(open(me, encoding="utf-8"))}
+    rows_in = {r["capability"]: r for r in csv.DictReader(open(me, encoding="utf-8-sig"))}
+    if not any((r.get("self_score_1_to_5") or "").strip() for r in rows_in.values()):
+        print(f"{me.name} has no scores yet. Fill in self_score_1_to_5 and evidence_or_example, then run again.")
+        return
     rows = []
     for c in CAPS:
         demand = sum(matrix[j][c] for j in ids) / len(ids)
+        r = rows_in.get(c, {})
         try:
-            score = float(mine.get(c) or 0)
+            score = float(r.get("self_score_1_to_5") or 0)
         except ValueError:
             score = 0
-        rows.append((c, demand, score, demand - score))
+        rows.append((c, demand, score, demand - score, (r.get("evidence_or_example") or "").strip()))
     rows.sort(key=lambda r: -r[3])
-    lines = ["# My FDE gap report", "", "| Capability | Market demand | My score | Gap | |", "|---|---|---|---|---|"]
-    for c, d, s, g in rows:
+    no_ev = [c for c, _, s, _, e in rows if s >= 3 and not e]
+    lines = ["# My FDE competency matrix", "", "Market demand = average importance across the 5 job descriptions (1-5).", "",
+             "| Capability | Market demand | My score | Gap | My evidence |", "|---|---|---|---|---|"]
+    for c, d, s, g, e in rows:
         bar = "█" * max(0, round(g * 2))
-        lines.append(f"| {c} | {d:.1f} | {s:.0f} | {g:+.1f} | {bar} |")
+        lines.append(f"| {c} | {d:.1f} | {s:.0f} | {g:+.1f} {bar} | {e or '⚠ no evidence'} |")
+    strengths = [r[0] for r in sorted(rows, key=lambda r: r[3])[:2]]
     top = [r[0] for r in rows[:3]]
-    lines += ["", "## My top-3 development priorities", ""] + [f"{i}. {t} — action: … by (date): …" for i, t in enumerate(top, 1)]
-    (OUT / "my_gap_report.md").write_text("\n".join(lines), encoding="utf-8")
-    print("\n".join(lines) + "\n\nWritten: output/my_gap_report.md")
+    lines += ["", f"**Strengths to use on day one:** {', '.join(strengths)}", "",
+              "## My top-3 development priorities (next 90 days)", ""] + [f"{i}. **{t}**: action … · evidence I will create … · by (date) …" for i, t in enumerate(top, 1)]
+    if no_ev:
+        lines += ["", "⚠ You scored these 3 or higher without evidence. Add evidence or lower the score: " + ", ".join(no_ev)]
+    text = "\n".join(lines)
+    (OUT / "competency_matrix.md").write_text(text, encoding="utf-8")
+    print(text + "\n\nWritten: output/competency_matrix.md (deliverable 1). Complete the actions and dates for your top 3.")
 
 
 def _clip(v):
@@ -81,6 +103,6 @@ def _clip(v):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["extract", "gaps"])
-    ap.add_argument("--me", default=str(HERE / "templates" / "competency_self_assessment.csv"))
+    ap.add_argument("--me", help="default: my_work/my_scores.csv")
     a = ap.parse_args()
-    extract() if a.cmd == "extract" else gaps(Path(a.me))
+    extract() if a.cmd == "extract" else gaps(Path(a.me) if a.me else None)

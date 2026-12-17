@@ -165,6 +165,7 @@ python opportunity_synthesis.py
 1. Add a column `customer_effort` to the process mining output (number of customer touches per case).
 2. Find which **channel** has the highest transfer rate.
 3. Change `PROMPT` in `interview_extractor.py` so the output also includes `stakeholder_concerns` (unions, control over money).
+4. **Analyse a customer document with an LLM.** In `stretch_rfp_analyser/`, run `python rfp_analyser.py` on the City of Meerhoven RFP. Fact-check every extracted item against the source, list the hidden needs the RFP does not write down, and improve the prompt with `--prompt`.
 
 ## How you are assessed
 

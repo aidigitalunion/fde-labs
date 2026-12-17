@@ -102,7 +102,7 @@ Fill `assessment/self_assessment.csv` (level 1–4 + **evidence**: which lab art
 ```bash
 python assessment/score_assessment.py --name "Your Name" --quiz "output/quiz_Your_Name.json"
 ```
-By default it compares with your Module 1 file `../Module1_FDE_Role_Decoder_RFP_Analyser/templates/competency_self_assessment.csv` (1–5 scale, converted to 1–4).
+By default it compares with your Module 1 file `../Module1_FDE_Role_Explorer/my_work/my_scores.csv` (created in Module 1, Step 5) (1–5 scale, converted to 1–4).
 
 ▶ **Do:** turn the generated development plan into `templates/development_plan.md`: real actions on a real engagement, with evidence and a mentor.
 

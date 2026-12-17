@@ -25,7 +25,7 @@ ollama pull nomic-embed-text
 
 # 4. Check your setup, then open a lab
 python check_setup.py
-cd Module1_FDE_Role_Decoder_RFP_Analyser
+cd Module1_FDE_Role_Explorer
 ```
 
 No model yet? Run everything offline first with the built-in mock: set `LLM_PROVIDER=mock` (PowerShell: `$env:LLM_PROVIDER="mock"`, cmd: `set LLM_PROVIDER=mock`, macOS/Linux: `export LLM_PROVIDER=mock`). The full setup guide, including the API option for older laptops, is in **[00_LAB_SETUP.md](00_LAB_SETUP.md)**.
@@ -34,7 +34,7 @@ No model yet? Run everything offline first with the built-in mock: set `LLM_PROV
 
 | # | Lab | Industry | Time | Main tools |
 |---|---|---|---|---|
-| 1 | [FDE Role Decoder and Public-Sector RFP Analyser](Module1_FDE_Role_Decoder_RFP_Analyser/README.md) | Public sector | 75 minutes | Python 3.11, Ollama + qwen2.5:7b, pypdf, JSON schema + retry |
+| 1 | [FDE Role Explorer](Module1_FDE_Role_Explorer/README.md) | Cross-industry | 110 minutes | Python 3.11, Ollama + qwen2.5:7b, CSV in Excel or VS Code, Markdown |
 | 2 | [Telecom AI Discovery Assistant](Module2_Telecom_AI_Discovery_Assistant/README.md) | Telecom | 90 minutes | pandas, DuckDB, Mermaid, Ollama + qwen2.5:7b |
 | 3 | [Insurance AI Use-Case Scorer and Transformation Roadmap](Module3_Insurance_AI_Use_Case_Scorer_and_Roadmap/README.md) | Insurance | 90 minutes | pandas, Streamlit, Ollama, Python formulas |
 | 4 | [Banking KYC Model Benchmark and Architecture Designer](Module4_Banking_KYC_Model_Benchmark_and_Architecture/README.md) | Banking | 90 minutes | Ollama, qwen2.5:3b / 7b, llama3.1:8b, models.yaml, Python harness |

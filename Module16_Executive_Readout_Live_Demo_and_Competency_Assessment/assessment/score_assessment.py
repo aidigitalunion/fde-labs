@@ -5,7 +5,7 @@ draws a radar chart and drafts a development plan.
          --assessor data/example_assessor.csv --baseline data/example_module1_baseline.csv --quiz "output/quiz_Example_Student.json"
 
 Your own files: assessment/self_assessment.csv, assessment/peer_reviews.csv, assessment/assessor_scores.csv,
-and Module 1's ../Module1_FDE_Role_Decoder_RFP_Analyser/templates/competency_self_assessment.csv (scale 1-5, converted to 1-4).
+and Module 1's ../Module1_FDE_Role_Explorer/my_work/my_scores.csv (scale 1-5, converted to 1-4).
 """
 import argparse
 import csv
@@ -38,7 +38,7 @@ def main():
     ap.add_argument("--self", dest="self_", default=str(H / "assessment" / "self_assessment.csv"))
     ap.add_argument("--peers", default=str(H / "assessment" / "peer_reviews.csv"))
     ap.add_argument("--assessor", default=str(H / "assessment" / "assessor_scores.csv"))
-    ap.add_argument("--baseline", default=str(H.parent / "Module1_FDE_Role_Decoder_RFP_Analyser" / "templates" / "competency_self_assessment.csv"))
+    ap.add_argument("--baseline", default=str(H.parent / "Module1_FDE_Role_Explorer" / "my_work" / "my_scores.csv"))
     ap.add_argument("--quiz")
     a = ap.parse_args()
     fw = yaml.safe_load((H / "assessment" / "competency_framework.yaml").read_text(encoding="utf-8"))

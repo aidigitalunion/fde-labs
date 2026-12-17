@@ -8,19 +8,31 @@ Edit here, then run:  python build_lab_html.py
 LAB_INFO = {
     1: dict(
         learn=[
-            "Explain what a Forward Deployed Engineer does and how the role differs from consulting and pre-sales.",
-            "Turn a public-sector RFP into structured needs with an LLM, using a JSON schema and retry on invalid output.",
-            "Spot the hidden needs an RFP does not write down: change management, works council, data quality, AI Act duties.",
-            "Rate yourself against 10 FDE capabilities and turn your gaps into a development plan.",
-            "Write a one-page mission brief with outcomes, scope, stakeholders, risks and a 30-60-90 day plan.",
+            "Explain where the FDE role comes from, why it matters now that most AI pilots stall, and how an FDE is measured.",
+            "Tell the FDE apart from the solutions engineer, consultant, data scientist, customer success and product team.",
+            "Describe the capabilities employers ask for, after decoding five FDE job descriptions with an LLM and checking its ratings.",
+            "Assess yourself on 10 FDE capabilities with evidence, and plan your top-3 development priorities.",
+            "Map what the FDE owns, shares and supports in each of the seven delivery stages.",
+            "Write a one-page FDE mission brief for a real customer situation and improve it with a rubric and peer review.",
         ],
-        arch="""flowchart LR
-  RFP[RFP PDF<br/>City of Meerhoven]:::ext --> RD[Read and split<br/>pypdf]:::mid --> EX[Extract needs<br/>LLM, JSON mode]:::core --> VAL[Validate and retry<br/>JSON schema]:::mid --> BR[Mission brief<br/>Markdown + PDF]:::data
-  EX <--> OL[(Ollama<br/>qwen2.5:7b or mock)]:::core
-  JD[3 FDE job descriptions]:::ext --> DEC[role_decoder.py<br/>10 capabilities, gaps]:::core --> BR
-  BR --> YOU{{FDE review<br/>hidden needs, risks}}:::human""",
-        tools=[("Python 3.11", "runs the pipeline"), ("Ollama + qwen2.5:7b", "local LLM, €0"), ("pypdf", "reads the RFP PDF"),
-               ("JSON schema + retry", "reliable structured extraction"), ("reportlab", "turns the brief into a PDF"), ("Markdown templates", "self-assessment and brief")],
+        arch_caption="How the lab flows, part by part, with the script or file behind each step.",
+        arch="""flowchart TB
+  subgraph A[Part A: understand the role]
+    direction LR
+    D1[1 · Your definition<br/>my_definition.md]:::ext --> Q[2 · Origin and purpose<br/>role_quiz.py]:::mid --> S[3 · FDE or not?<br/>sort_roles.py]:::mid
+  end
+  subgraph B[Part B: competencies and gaps]
+    direction LR
+    JD[4 · Decode 5 job descriptions<br/>role_decoder.py extract]:::core --> CM[5 · Competency matrix<br/>deliverable 1]:::data
+  end
+  subgraph C[Part C and D: ownership and your customer]
+    direction LR
+    LM[6 · Lifecycle map<br/>lifecycle_map.py]:::mid --> MB[7 · Mission brief<br/>deliverable 2]:::data --> RV{{review_brief.py<br/>rubric, coach, peer}}:::human --> D2[8 · Rewrite your definition]:::ext
+  end
+  A --> B --> C""",
+        tools=[("Python 3.11", "small scripts that score and explain your answers"), ("Ollama + qwen2.5:7b", "decodes job descriptions; optional coach"),
+               ("CSV in Excel or VS Code", "role sort, self-assessment, lifecycle map"), ("Markdown", "your definition and mission brief"),
+               ("Rubric + peer review", "feedback on the mission brief"), ("Mock mode", "the whole lab works without a model")],
     ),
     2: dict(
         learn=[

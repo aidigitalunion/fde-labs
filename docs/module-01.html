@@ -1,38 +1,52 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Module 1 Lab: FDE Role Decoder and Public-Sector RFP Analyser — Digital Union AI Academy · FDE Labs</title><meta name="description" content="16 practical labs for Forward Deployed Engineers — open-source tools, synthetic data, step-by-step guidance.">
+<title>Module 1 Lab: FDE Role Explorer — Digital Union AI Academy · FDE Labs</title><meta name="description" content="16 practical labs for Forward Deployed Engineers — open-source tools, synthetic data, step-by-step guidance.">
 <link rel="stylesheet" href="assets/labs.css"></head><body>
 <header class="site"><div class="in"><a class="brand" href="index.html">Digital Union AI Academy · FDE Labs</a><nav><a href="index.html">All labs</a><a href="setup.html">Setup</a><a href="https://github.com/aidigitalunion/fde-labs">GitHub</a></nav></div></header>
-<div class="layout"><aside class="toc"><b>On this page</b><a href="#learn">What you will learn</a><a href="#architecture">Architecture</a><a href="#tools">Tools and tech stack</a><a href="#the-scenario">The scenario</a><a href="#what-you-will-achieve">What you will achieve</a><a href="#before-you-start">Before you start</a><a href="#part-a-analyse-the-rfp-35-min">Part A: Analyse the RFP (35 min)</a><a href="#part-b-decode-the-fde-role-30-min">Part B: Decode the FDE role (30 min)</a><a href="#self-check-instructors-and-fast-finishers">✅ Self-check (instructors and fast finishers)</a><a href="#troubleshooting">Troubleshooting</a><a href="#stretch-goals">🚀 Stretch goals</a><a href="#how-you-are-assessed">How you are assessed</a></aside><article><div class="crumb"><a href="index.html">All labs</a> › Module 1</div><h1>Module 1 Lab: FDE Role Decoder and Public-Sector RFP Analyser</h1><div class="meta"><span><b>Industry:</b> Public sector</span><span><b>Time:</b> 75 minutes</span><span><b>Work in:</b> pairs</span><span><b>Cost:</b> €0 (local model)</span><span><b>Folder:</b> <code>Module1_FDE_Role_Decoder_RFP_Analyser</code></span></div><div class="callout"><span class="lbl">Before you start</span><p>Complete the <a href="setup.html">setup</a> once (clone the repository, create the virtual environment, choose a model). Then open a terminal in the <code>Module1_FDE_Role_Decoder_RFP_Analyser</code> folder of the repository, activate the virtual environment, and follow the steps below. Check your work at any time with <code>python check_lab.py</code>.</p></div><h2 id="learn">What you will learn</h2><ul class="learn"><li>Explain what a Forward Deployed Engineer does and how the role differs from consulting and pre-sales.</li><li>Turn a public-sector RFP into structured needs with an LLM, using a JSON schema and retry on invalid output.</li><li>Spot the hidden needs an RFP does not write down: change management, works council, data quality, AI Act duties.</li><li>Rate yourself against 10 FDE capabilities and turn your gaps into a development plan.</li><li>Write a one-page mission brief with outcomes, scope, stakeholders, risks and a 30-60-90 day plan.</li></ul><h2 id="architecture">Architecture</h2><p>This is the solution you build in this lab, with the file or tool behind each box.</p><div class="legend"><span><i style="background:#004AAD;border:1px solid #c9d1dc"></i>AI and core logic</span><span><i style="background:#3257B8;border:1px solid #c9d1dc"></i>Application code</span><span><i style="background:#E2F2EC;border:1px solid #c9d1dc"></i>Data and systems</span><span><i style="background:#FCEFD9;border:1px solid #c9d1dc"></i>Human decision</span><span><i style="background:#FBE6E6;border:1px solid #c9d1dc"></i>Security control</span><span><i style="background:#EEE8FA;border:1px solid #c9d1dc"></i>Evaluation and observability</span><span><i style="background:#FFFFFF;border:1px solid #c9d1dc"></i>Input or user</span></div><pre class="mermaid">flowchart LR
-  RFP[RFP PDF&lt;br/&gt;City of Meerhoven]:::ext --&gt; RD[Read and split&lt;br/&gt;pypdf]:::mid --&gt; EX[Extract needs&lt;br/&gt;LLM, JSON mode]:::core --&gt; VAL[Validate and retry&lt;br/&gt;JSON schema]:::mid --&gt; BR[Mission brief&lt;br/&gt;Markdown + PDF]:::data
-  EX &lt;--&gt; OL[(Ollama&lt;br/&gt;qwen2.5:7b or mock)]:::core
-  JD[3 FDE job descriptions]:::ext --&gt; DEC[role_decoder.py&lt;br/&gt;10 capabilities, gaps]:::core --&gt; BR
-  BR --&gt; YOU{{FDE review&lt;br/&gt;hidden needs, risks}}:::human
+<div class="layout"><aside class="toc"><b>On this page</b><a href="#architecture">Architecture</a><a href="#tools">Tools and tech stack</a><a href="#the-scenario">The scenario</a><a href="#what-you-will-learn">What you will learn</a><a href="#before-you-start">Before you start</a><a href="#part-a-understand-the-role-35-min">Part A: Understand the role (35 min)</a><a href="#part-b-know-the-competencies-and-your-gaps-30-min">Part B: Know the competencies and your gaps (30 min)</a><a href="#part-c-own-the-outcome-across-the-lifecycle-20-min">Part C: Own the outcome across the lifecycle (20 min)</a><a href="#part-d-apply-it-to-your-first-customer-25-min">Part D: Apply it to your first customer (25 min)</a><a href="#self-check-instructors-and-fast-finishers">✅ Self-check (instructors and fast finishers)</a><a href="#troubleshooting">Troubleshooting</a><a href="#stretch-goals">🚀 Stretch goals</a><a href="#how-you-are-assessed">How you are assessed</a><a href="#what-comes-next">What comes next</a></aside><article><div class="crumb"><a href="index.html">All labs</a> › Module 1</div><h1>Module 1 Lab: FDE Role Explorer</h1><div class="meta"><span><b>Industry:</b> Cross-industry</span><span><b>Time:</b> 110 minutes</span><span><b>Work in:</b> pairs</span><span><b>Cost:</b> €0 (local model, or no model at all)</span><span><b>Folder:</b> <code>Module1_FDE_Role_Explorer</code></span></div><div class="callout"><span class="lbl">Before you start</span><p>Complete the <a href="setup.html">setup</a> once (clone the repository, create the virtual environment, choose a model). Then open a terminal in the <code>Module1_FDE_Role_Explorer</code> folder of the repository, activate the virtual environment, and follow the steps below. Check your work at any time with <code>python check_lab.py</code>.</p></div><h2 id="architecture">Architecture</h2><p>How the lab flows, part by part, with the script or file behind each step.</p><div class="legend"><span><i style="background:#004AAD;border:1px solid #c9d1dc"></i>AI and core logic</span><span><i style="background:#3257B8;border:1px solid #c9d1dc"></i>Application code</span><span><i style="background:#E2F2EC;border:1px solid #c9d1dc"></i>Data and systems</span><span><i style="background:#FCEFD9;border:1px solid #c9d1dc"></i>Human decision</span><span><i style="background:#FBE6E6;border:1px solid #c9d1dc"></i>Security control</span><span><i style="background:#EEE8FA;border:1px solid #c9d1dc"></i>Evaluation and observability</span><span><i style="background:#FFFFFF;border:1px solid #c9d1dc"></i>Input or user</span></div><pre class="mermaid">flowchart TB
+  subgraph A[Part A: understand the role]
+    direction LR
+    D1[1 · Your definition&lt;br/&gt;my_definition.md]:::ext --&gt; Q[2 · Origin and purpose&lt;br/&gt;role_quiz.py]:::mid --&gt; S[3 · FDE or not?&lt;br/&gt;sort_roles.py]:::mid
+  end
+  subgraph B[Part B: competencies and gaps]
+    direction LR
+    JD[4 · Decode 5 job descriptions&lt;br/&gt;role_decoder.py extract]:::core --&gt; CM[5 · Competency matrix&lt;br/&gt;deliverable 1]:::data
+  end
+  subgraph C[Part C and D: ownership and your customer]
+    direction LR
+    LM[6 · Lifecycle map&lt;br/&gt;lifecycle_map.py]:::mid --&gt; MB[7 · Mission brief&lt;br/&gt;deliverable 2]:::data --&gt; RV{{review_brief.py&lt;br/&gt;rubric, coach, peer}}:::human --&gt; D2[8 · Rewrite your definition]:::ext
+  end
+  A --&gt; B --&gt; C
   classDef core fill:#004AAD,stroke:#004AAD,color:#fff
   classDef mid fill:#3257B8,stroke:#3257B8,color:#fff
   classDef data fill:#E2F2EC,stroke:#A9D7C4,color:#174F3C
   classDef human fill:#FCEFD9,stroke:#EDC98A,color:#6B4300
   classDef sec fill:#FBE6E6,stroke:#EBB0B0,color:#8A1C1C
   classDef obs fill:#EEE8FA,stroke:#C8B8EE,color:#43307A
-  classDef ext fill:#fff,stroke:#9AA6C2,color:#15213F</pre><h2 id="tools">Tools and tech stack</h2><p>Everything is free and open source, and runs on your own laptop.</p><div class="tools"><div><b>Python 3.11</b><span>runs the pipeline</span></div><div><b>Ollama + qwen2.5:7b</b><span>local LLM, €0</span></div><div><b>pypdf</b><span>reads the RFP PDF</span></div><div><b>JSON schema + retry</b><span>reliable structured extraction</span></div><div><b>reportlab</b><span>turns the brief into a PDF</span></div><div><b>Markdown templates</b><span>self-assessment and brief</span></div></div><h2 id="the-scenario">The scenario</h2>
-<p>The (fictional) City of Meerhoven has published a request for proposal (RFP) for an AI-assisted citizen services platform. Your company wants to bid, and you are the Forward Deployed Engineer who will work on site if you win. Before anyone writes a proposal, your manager asks two questions:</p>
+  classDef ext fill:#fff,stroke:#9AA6C2,color:#15213F</pre><h2 id="tools">Tools and tech stack</h2><p>Everything is free and open source, and runs on your own laptop.</p><div class="tools"><div><b>Python 3.11</b><span>small scripts that score and explain your answers</span></div><div><b>Ollama + qwen2.5:7b</b><span>decodes job descriptions; optional coach</span></div><div><b>CSV in Excel or VS Code</b><span>role sort, self-assessment, lifecycle map</span></div><div><b>Markdown</b><span>your definition and mission brief</span></div><div><b>Rubric + peer review</b><span>feedback on the mission brief</span></div><div><b>Mock mode</b><span>the whole lab works without a model</span></div></div><h2 id="the-scenario">The scenario</h2>
+<p>You have just joined an AI company as a <strong>Forward Deployed Engineer (FDE)</strong>. Next Monday you start at your first customer, the (fictional) City of Meerhoven. Before you go, your manager wants to be sure you understand the job:</p>
 <ol>
-<li><em>"What does this customer really need, including what they did not write down?"</em></li>
-<li><em>"Are you the right FDE for this, and what do you need to learn?"</em></li>
+<li><em>"Can you explain what an FDE is, and what it is not?"</em></li>
+<li><em>"Do you know what you own across the whole delivery, from discovery to adoption?"</em></li>
+<li><em>"Do you know your own gaps, and how you will handle them on this customer?"</em></li>
 </ol>
-<h2 id="what-you-will-achieve">What you will achieve</h2>
+<p>This lab answers those three questions.</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
 <p>By the end of this lab you will be able to:</p>
 <ul>
-<li>Use a local open-source LLM to turn a 10-section PDF into a structured needs analysis.</li>
-<li>Tell explicit requirements apart from <strong>hidden needs</strong> (change management, the works council, data quality).</li>
-<li>Spot where the model is wrong, and improve the prompt with evidence.</li>
-<li>Map real FDE job descriptions to 10 capabilities and produce your personal <strong>gap report</strong>.</li>
+<li><strong>Explain</strong> where the FDE role comes from and why it matters now that most AI pilots stall.</li>
+<li><strong>Tell apart</strong> the FDE from the solutions engineer, consultant, data scientist, customer success and product team.</li>
+<li><strong>Describe</strong> the capabilities employers ask for, using five real-style job descriptions.</li>
+<li><strong>Assess</strong> your own level on 10 FDE capabilities, with evidence, and name your top-3 gaps.</li>
+<li><strong>Map</strong> what the FDE owns, shares and supports in each of the seven delivery stages.</li>
+<li><strong>Write</strong> a one-page FDE mission brief for a real customer situation.</li>
 </ul>
-<p><strong>Deliverables:</strong> <code>output/rfp_brief.md</code> (reviewed and corrected), <code>templates/customer_needs_vs_fde_response.md</code> (filled in), <code>output/my_gap_report.md</code>.</p>
+<p><strong>Deliverables:</strong> your <strong>competency matrix</strong> (<code>output/competency_matrix.md</code>) and your <strong>mission brief</strong> (<code>my_work/mission_brief.md</code>), plus your lifecycle map.</p>
 <h2 id="before-you-start">Before you start</h2>
 <ul>
 <li>You have completed <code>../00_LAB_SETUP.md</code> and <code>python ../check_setup.py</code> passes.</li>
-<li>Open this folder in VS Code and a terminal with <code>.venv</code> activated.</li>
+<li>Open a terminal in this folder with <code>.venv</code> activated.</li>
+<li>No model? Set <code>LLM_PROVIDER=mock</code>. Only Step 4 and the optional coach in Step 7 use a model.</li>
 </ul>
 <table>
 <thead>
@@ -43,102 +57,77 @@
 </thead>
 <tbody>
 <tr>
-<td><code>data/rfp_meerhoven_citizen_services.pdf</code></td>
-<td>The customer's RFP (synthetic)</td>
+<td><code>role_quiz.py</code></td>
+<td>Step 2: ten questions on the origin and purpose of the role, each one explained</td>
 </tr>
 <tr>
-<td><code>data/fde_job_descriptions.md</code></td>
-<td>Three synthetic FDE job descriptions</td>
-</tr>
-<tr>
-<td><code>rfp_analyser.py</code></td>
-<td>Reads the PDF, splits it into sections, extracts structured needs with the LLM</td>
+<td><code>sort_roles.py</code></td>
+<td>Step 3: scores your role sort and explains every difference</td>
 </tr>
 <tr>
 <td><code>role_decoder.py</code></td>
-<td>Rates the job descriptions against 10 FDE capabilities and computes your gaps</td>
+<td>Steps 4–5: decodes job descriptions and builds your competency matrix</td>
 </tr>
 <tr>
-<td><code>templates/</code></td>
-<td>Your self-assessment and the response template</td>
+<td><code>lifecycle_map.py</code></td>
+<td>Step 6: compares your responsibility map with a reference</td>
+</tr>
+<tr>
+<td><code>review_brief.py</code></td>
+<td>Step 7: checks your mission brief against a rubric, with an optional AI coach</td>
+</tr>
+<tr>
+<td><code>my_work/</code></td>
+<td><strong>Your</strong> files. Each script creates its file here the first time you run it</td>
+</tr>
+<tr>
+<td><code>data/</code></td>
+<td>Job descriptions, activity cards, the customer situation and worked examples</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h2 id="part-a-analyse-the-rfp-35-min">Part A: Analyse the RFP (35 min)</h2>
-<h3 id="step-1-read-like-a-human-first-5-min">Step 1: Read like a human first (5 min)</h3>
-<div class="callout do"><span class="lbl">Do</span><p>open <code>data/rfp_meerhoven_citizen_services.md</code> and skim it for 5 minutes. On paper, write down:</p></div>
-<ul>
-<li>the 3 numbers that matter most to this customer</li>
-<li>the people who could <strong>block</strong> the project</li>
-<li>one need the city did <strong>not</strong> write down</li>
-</ul>
-<div class="callout think"><span class="lbl">Think</span><p>why read it yourself before using AI? (Answer: you need a baseline to judge the model's output.)</p></div>
-<h3 id="step-2-run-the-analyser-5-min">Step 2: Run the analyser (5 min)</h3>
+<h2 id="part-a-understand-the-role-35-min">Part A: Understand the role (35 min)</h2>
+<h3 id="step-1-write-your-own-definition-first-5-min">Step 1: Write your own definition first (5 min)</h3>
+<div class="callout goal"><span class="lbl">Goal</span><p>capture what you believe today, so you can see what changes by the end of the lab.</p></div>
+<div class="callout do"><span class="lbl">Do</span><p>create <code>my_work/my_definition.md</code> and write two sentences: <em>"An FDE is … . An FDE is different from a consultant because … ."</em></p></div>
+<div class="callout check"><span class="lbl">Outcome</span><p>your baseline definition. You will come back to it in Step 8.</p></div>
+<h3 id="step-2-where-the-role-comes-from-and-why-it-matters-now-10-min">Step 2: Where the role comes from and why it matters now (10 min)</h3>
+<div class="callout goal"><span class="lbl">Goal</span><p>know the origin of the role, why AI made it essential, and how an FDE is measured.</p></div>
 <div class="cmdlabel run">Run</div>
-<pre><code class="language-bash">python rfp_analyser.py
+<pre><code class="language-bash">python role_quiz.py
 </code></pre>
-<div class="callout expect"><span class="lbl">Expected</span><p>You should see <code>analysing section 1/…</code> for each section, then <code>Written: output/rfp_analysis.json and output/rfp_brief.md</code>. On a laptop with <code>qwen2.5:7b</code> this takes 1–3 minutes.</p></div>
-<div class="callout check"><span class="lbl">Checkpoint</span><p><code>output/rfp_brief.md</code> exists and has 7 headings.</p></div>
-<h3 id="step-3-fact-check-the-model-10-min">Step 3: Fact-check the model (10 min)</h3>
-<div class="callout do"><span class="lbl">Do</span><p>open <code>output/rfp_brief.md</code> next to the source document and mark every line:</p></div>
-<ul>
-<li>✔ correct and in the text</li>
-<li>✖ wrong or invented</li>
-<li>➕ important item that is missing</li>
-</ul>
-<p>Count them in this table:</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>✔ correct</th>
-<th>✖ wrong/invented</th>
-<th>➕ missing</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Your count</td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<div class="callout think"><span class="lbl">Think</span><p>did the model catch these?</p></div>
-<ul>
-<li>the EU data residency requirement</li>
-<li>that humans must take benefit and permit decisions</li>
-<li>the works council consultation</li>
-<li>the €180,000 cap</li>
-<li>the 16-week pilot</li>
-</ul>
-<p>These are the facts that decide whether you win, and whether you can deliver.</p>
-<h3 id="step-4-improve-the-prompt-10-min">Step 4: Improve the prompt (10 min)</h3>
-<div class="callout do"><span class="lbl">Do</span><p>copy the <code>PROMPT</code> text from <code>rfp_analyser.py</code> into a new file <code>prompts/my_prompt.txt</code> (create the folder). Improve it. Ideas:</p></div>
-<ul>
-<li>Ask for a <strong>source quote</strong> next to every item.</li>
-<li>Add a checklist the model must cover: budget, timeline, data residency, human oversight, accessibility, integration, stakeholders who can block.</li>
-<li>Ask it to say "not found" rather than guess.</li>
-</ul>
-<p>Keep <code>{section}</code> in your prompt, then run:</p>
+<div class="callout do"><span class="lbl">Do</span><p>answer the ten questions (A, B, C or D). Read every explanation, also when you were right.</p></div>
+<div class="callout expect"><span class="lbl">Expected</span><p>After each answer you see <em>Correct</em> or <em>Not quite</em>, plus the reason. At the end: your score and <code>output/quiz_result.md</code>.</p></div>
+<div class="callout check"><span class="lbl">Outcome</span><p>you can explain in one minute where the FDE came from (Palantir's embedded engineers), why it matters now (pilots stall on data, integration, ownership, governance and adoption, not on the model), and that an FDE is measured by <strong>what runs in production</strong>.</p></div>
+<div class="callout think"><span class="lbl">Think</span><p>which answer surprised you? Discuss it with your partner.</p></div>
+<h3 id="step-3-fde-or-not-sort-24-activities-20-min">Step 3: FDE or not? Sort 24 activities (20 min)</h3>
+<div class="callout goal"><span class="lbl">Goal</span><p>draw the boundary between the FDE and the roles around it.</p></div>
 <div class="cmdlabel run">Run</div>
-<pre><code class="language-bash">python rfp_analyser.py --prompt prompts/my_prompt.txt
+<pre><code class="language-bash">python sort_roles.py
 </code></pre>
-<div class="callout check"><span class="lbl">Checkpoint</span><p>repeat the count from Step 3. Did ✖ go down and ✔ go up? Record before and after; this is your first evaluation.</p></div>
-<h3 id="step-5-write-the-customer-response-5-min">Step 5: Write the customer response (5 min)</h3>
-<div class="callout do"><span class="lbl">Do</span><p>fill in <code>templates/customer_needs_vs_fde_response.md</code> using your corrected analysis. Keep it to one page.</p></div>
+<div class="callout expect"><span class="lbl">Expected</span><p>The first run creates <code>my_work/role_sort.csv</code> and stops.</p></div>
+<div class="callout do"><span class="lbl">Do</span><p>open <code>my_work/role_sort.csv</code> (Excel or VS Code). For each of the 24 activities, fill in <code>my_role</code> with one of: <strong>FDE, Solutions engineer, Consultant, Data scientist, Customer success, Product team</strong>. Decide as a pair. Save the file, then run the command again.</p></div>
+<div class="callout expect"><span class="lbl">Expected</span><p>Your score, and for every activity where you differ from the reference: your answer, the reference and <strong>why</strong>. The report is in <code>output/role_sort_report.md</code>, with all FDE activities listed together.</p></div>
+<div class="callout check"><span class="lbl">Outcome</span><p>you can state the pattern: <em>the FDE works after the deal, inside the customer's environment, and stays accountable until the solution runs, is used, creates value and can be handed over.</em></p></div>
+<div class="callout think"><span class="lbl">Think</span><p>the most debated cards are usually A14 (feeding gaps back to the product team) and A21 (presenting the value achieved). Why does the reference give them to the FDE?</p></div>
 <hr />
-<h2 id="part-b-decode-the-fde-role-30-min">Part B: Decode the FDE role (30 min)</h2>
-<h3 id="step-6-rate-the-job-descriptions-5-min">Step 6: Rate the job descriptions (5 min)</h3>
+<h2 id="part-b-know-the-competencies-and-your-gaps-30-min">Part B: Know the competencies and your gaps (30 min)</h2>
+<h3 id="step-4-decode-five-job-descriptions-10-min">Step 4: Decode five job descriptions (10 min)</h3>
+<div class="callout goal"><span class="lbl">Goal</span><p>see which capabilities employers really ask for, and how AI can help you read documents faster.</p></div>
 <div class="cmdlabel run">Run</div>
 <pre><code class="language-bash">python role_decoder.py extract
 </code></pre>
-<div class="callout expect"><span class="lbl">Expected</span><p>A table with 10 capabilities × 3 job descriptions (scores 1–5), plus an average. It is saved to <code>output/role_matrix.md</code>.</p></div>
-<div class="callout think"><span class="lbl">Think</span><p>which capabilities appear in <strong>all three</strong> job descriptions? Which ones surprise you?</p></div>
-<h3 id="step-7-assess-yourself-honestly-10-min">Step 7: Assess yourself honestly (10 min)</h3>
-<div class="callout do"><span class="lbl">Do</span><p>copy <code>templates/competency_self_assessment.csv</code> to <code>my_scores.csv</code>. Fill in <code>self_score_1_to_5</code> and one piece of <strong>evidence</strong> for each capability (a project, a certificate, a situation).</p></div>
+<div class="callout expect"><span class="lbl">Expected</span><p>Each job description is rated, then a table of 10 capabilities × 5 job descriptions (scores 1–5) with an average, saved to <code>output/role_matrix.md</code>. With <code>qwen2.5:7b</code> this takes 1–3 minutes.</p></div>
+<div class="callout do"><span class="lbl">Do</span><p>open <code>data/fde_job_descriptions.md</code> and check <strong>two</strong> ratings against the text. Do you agree with the model?</p></div>
+<div class="callout check"><span class="lbl">Outcome</span><p>you know which capabilities appear in every FDE job description, and you have checked a model's output against its source, the first habit of the course.</p></div>
+<h3 id="step-5-assess-yourself-and-build-your-competency-matrix-20-min">Step 5: Assess yourself and build your competency matrix (20 min)</h3>
+<div class="callout goal"><span class="lbl">Goal</span><p>an honest, evidence-based view of your strengths and gaps.</p></div>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python role_decoder.py gaps
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>The first run creates <code>my_work/my_scores.csv</code> and stops.</p></div>
+<div class="callout do"><span class="lbl">Do</span><p>fill in <code>self_score_1_to_5</code> and one piece of <strong>evidence</strong> for each capability (a project, a situation, a certificate). Use this scale, then run the command again.</p></div>
 <table>
 <thead>
 <tr>
@@ -169,52 +158,86 @@
 </tr>
 </tbody>
 </table>
-<h3 id="step-8-compute-your-gaps-5-min">Step 8: Compute your gaps (5 min)</h3>
+<div class="callout expect"><span class="lbl">Expected</span><p><code>output/competency_matrix.md</code>: market demand, your score, the gap with a bar, your evidence, your two strengths and your top-3 priorities. Scores of 3 or more without evidence are flagged.</p></div>
+<div class="callout do"><span class="lbl">Do</span><p>complete the action, the evidence you will create, and the date for each of your top-3 priorities.</p></div>
+<div class="callout check"><span class="lbl">Outcome</span><p><strong>deliverable 1, your competency matrix.</strong> Your partner challenges one score: <em>"What is your evidence?"</em></p></div>
+<hr />
+<h2 id="part-c-own-the-outcome-across-the-lifecycle-20-min">Part C: Own the outcome across the lifecycle (20 min)</h2>
+<h3 id="step-6-map-what-the-fde-owns-in-each-delivery-stage-20-min">Step 6: Map what the FDE owns in each delivery stage (20 min)</h3>
+<div class="callout goal"><span class="lbl">Goal</span><p>understand what "owning the outcome end to end" means in practice, stage by stage.</p></div>
 <div class="cmdlabel run">Run</div>
-<pre><code class="language-bash">python role_decoder.py gaps --me my_scores.csv
+<pre><code class="language-bash">python lifecycle_map.py
 </code></pre>
-<div class="callout expect"><span class="lbl">Expected</span><p>A table sorted by gap with bars, and your top-3 development priorities.</p></div>
-<div class="callout do"><span class="lbl">Do</span><p>complete the actions and dates for your top 3 in <code>output/my_gap_report.md</code>.</p></div>
-<h3 id="step-9-pair-debrief-10-min">Step 9: Pair debrief (10 min)</h3>
-<div class="callout do"><span class="lbl">Do</span><p>present your top 3 gaps to your partner in 2 minutes. Your partner challenges one score: "What is your evidence?"</p></div>
+<div class="callout expect"><span class="lbl">Expected</span><p>The first run creates <code>my_work/lifecycle_map.csv</code> and stops.</p></div>
+<div class="callout do"><span class="lbl">Do</span><p>for each of the 14 activities across the seven stages (Discover, Scope, Design, Build, Validate, Deploy, Operate and adopt), set <code>fde_involvement</code> to <strong>Owns, Shares, Supports</strong> or <strong>Not involved</strong>. Add who else is involved. Save and run again.</p></div>
+<div class="callout expect"><span class="lbl">Expected</span><p>A table with ✔ or ✖ per activity, the stages where you own nothing, whether you under-claimed or over-claimed, and an explanation for every difference. Saved to <code>output/lifecycle_report.md</code>.</p></div>
+<div class="callout check"><span class="lbl">Outcome</span><p>you can explain that the FDE is the only role that owns something in <strong>every</strong> stage, and also what the FDE does <strong>not</strong> own: acceptance sign-off, permit decisions, the product roadmap.</p></div>
+<div class="callout think"><span class="lbl">Think</span><p>new FDEs often stop owning things after Build. What goes wrong for the customer when nobody owns Deploy, adoption and handover?</p></div>
+<hr />
+<h2 id="part-d-apply-it-to-your-first-customer-25-min">Part D: Apply it to your first customer (25 min)</h2>
+<h3 id="step-7-write-your-mission-brief-for-meerhoven-20-min">Step 7: Write your mission brief for Meerhoven (20 min)</h3>
+<div class="callout goal"><span class="lbl">Goal</span><p>turn your understanding of the role into a concrete plan for a real situation.</p></div>
+<div class="callout do"><span class="lbl">Do</span><p>read <code>data/customer_situation.md</code> (one page). Then run:</p></div>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python review_brief.py
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>The first run creates <code>my_work/mission_brief.md</code> from the template and stops.</p></div>
+<div class="callout do"><span class="lbl">Do</span><p>fill in all seven sections. Use your lifecycle map (what you own) and your competency matrix (your gaps). Then run the review again. Add <code>--coach</code> for three improvement points from the AI coach:</p></div>
+<div class="cmdlabel run">Run</div>
+<pre><code class="language-bash">python review_brief.py --coach
+</code></pre>
+<div class="callout expect"><span class="lbl">Expected</span><p>An 11-point rubric with ✔ or ✖, for example <em>outcome is measurable</em>, <em>says what you do not own</em>, <em>names the works council</em>, <em>handles the chatbot promise from sales</em>, plus the coach's advice, in <code>output/brief_review.md</code>.</p></div>
+<div class="callout do"><span class="lbl">Do</span><p>improve the ✖ items. Then swap briefs with your partner: <em>"As the sponsor, would I sign this? What would I ask first?"</em></p></div>
+<div class="callout check"><span class="lbl">Outcome</span><p><strong>deliverable 2, your FDE mission brief.</strong> Stuck? Compare it with the worked example in <code>data/example_mission_brief.md</code>, but only after your own attempt.</p></div>
+<h3 id="step-8-look-back-5-min">Step 8: Look back (5 min)</h3>
+<div class="callout do"><span class="lbl">Do</span><p>reopen <code>my_work/my_definition.md</code> from Step 1. Rewrite your definition in two sentences.</p></div>
+<div class="callout check"><span class="lbl">Outcome</span><p>you can see what you learned. Share the biggest change with the group.</p></div>
 <hr />
 <h2 id="self-check-instructors-and-fast-finishers">✅ Self-check (instructors and fast finishers)</h2>
 <div class="cmdlabel run">Run</div>
 <pre><code class="language-bash">python check_lab.py
 </code></pre>
-<p>This runs the whole lab offline with the mock model and should end with <code>9/9 checks passed</code>.</p>
+<div class="callout expect"><span class="lbl">Expected</span><p><code>14/14 checks passed — lab works end to end.</code> (It uses the worked examples in <code>data/</code>, so it never touches your own files.)</p></div>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <table>
 <thead>
 <tr>
-<th>Symptom</th>
+<th>Problem</th>
 <th>Fix</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>A script says "Created my_work/… from the template" and stops</td>
+<td>That is intended: fill in the file, save it, run the command again</td>
+</tr>
+<tr>
+<td><code>… is still empty</code></td>
+<td>You ran the script before filling in the file, or the file is still open in Excel without being saved</td>
+</tr>
+<tr>
+<td><code>Run Step 4 first</code></td>
+<td>Run <code>python role_decoder.py extract</code> before <code>gaps</code></td>
+</tr>
+<tr>
 <td><code>Cannot reach http://localhost:11434</code></td>
-<td>Start Ollama, or set <code>LLM_PROVIDER=mock</code> to test the flow</td>
+<td>Start Ollama, or set <code>LLM_PROVIDER=mock</code></td>
 </tr>
 <tr>
-<td><code>model did not return valid JSON</code></td>
-<td>Use a bigger model (<code>qwen2.5:7b</code>) or set <code>LLM_MODEL</code>; small models sometimes break JSON</td>
+<td><code>model did not return valid JSON</code> in Step 4</td>
+<td>Use <code>qwen2.5:7b</code> (<code>LLM_MODEL=qwen2.5:7b</code>); small or "thinking" models sometimes break JSON</td>
 </tr>
 <tr>
-<td>The analysis is very short</td>
-<td>The section is too long for a small model; lower <code>max_chars</code> in <code>split_sections()</code> to 1500</td>
-</tr>
-<tr>
-<td>Text from the PDF looks garbled</td>
-<td>Use the <code>.md</code> version: <code>python rfp_analyser.py --file data/rfp_meerhoven_citizen_services.md</code></td>
+<td>Excel saves the CSV with semicolons</td>
+<td>Use <em>Save As → CSV UTF-8 (comma delimited)</em>, or edit the file in VS Code</td>
 </tr>
 </tbody>
 </table>
 <h2 id="stretch-goals">🚀 Stretch goals</h2>
 <ol>
-<li>Run the analysis with two different models (<code>LLM_MODEL=llama3.1:8b</code>) and compare their ✔/✖ counts.</li>
-<li>Add a <code>"compliance_requirements"</code> field to <code>SCHEMA</code> (GDPR, the EU AI Act transparency duty, the algorithm register).</li>
-<li>Try a real public tender from your country (public documents only).</li>
+<li>Add a job description you found online to <code>data/fde_job_descriptions.md</code> (as <code>## JD-F · …</code>) and run Step 4 again. Does the demand profile change?</li>
+<li>Add two activity cards of your own to <code>data/activity_cards.csv</code> that your group disagreed on, with a reference role and a reason.</li>
+<li>Run Step 4 with two models (<code>LLM_MODEL=llama3.1:8b</code>) and compare the ratings. Where do they disagree?</li>
 </ol>
 <h2 id="how-you-are-assessed">How you are assessed</h2>
 <table>
@@ -226,22 +249,28 @@
 </thead>
 <tbody>
 <tr>
-<td>Critical review of AI output</td>
-<td>Your ✔/✖/➕ counts, before and after</td>
+<td>Can explain the role, its origin and how it is measured</td>
+<td>Quiz score 8/10 or better; your rewritten definition</td>
 </tr>
 <tr>
-<td>Hidden needs identified</td>
-<td>At least 3 inferred needs with a rationale</td>
+<td>Knows the boundaries with adjacent roles</td>
+<td>Role sort report and your reasons for the cards you debated</td>
 </tr>
 <tr>
-<td>Quality of the customer response</td>
-<td>Clear, one page, tied to the customer's numbers</td>
+<td>Honest, evidence-based self-assessment</td>
+<td>Competency matrix with evidence and a dated 90-day plan</td>
 </tr>
 <tr>
-<td>Honest self-assessment</td>
-<td>Evidence column filled; top 3 with dated actions</td>
+<td>Understands end-to-end ownership</td>
+<td>Lifecycle map with no ownership gaps, and correct "not owned" items</td>
+</tr>
+<tr>
+<td>Can apply it to a customer</td>
+<td>Mission brief scoring 9/11 or more, and the partner's sponsor question answered</td>
 </tr>
 </tbody>
-</table><div class="pager"><span></span><a href="module-02.html" style="text-align:right"><small>Next →</small>Module 2 Lab: Telecom AI Discovery Assistant</a></div></article></div>
+</table>
+<h2 id="what-comes-next">What comes next</h2>
+<p>Your competency matrix comes back in <strong>Module 16</strong>, where you measure how far you have grown. Your mission brief is the starting point for <strong>Module 2, customer discovery</strong>, where you find the customer's real problem with evidence.</p><div class="pager"><span></span><a href="module-02.html" style="text-align:right"><small>Next →</small>Module 2 Lab: Telecom AI Discovery Assistant</a></div></article></div>
 <footer><div class="wrap">All companies, people and data in these labs are fictional and synthetic. Regulatory references are for orientation only.</div></footer>
 <script src="assets/labs.js"></script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral"});</script></body></html>

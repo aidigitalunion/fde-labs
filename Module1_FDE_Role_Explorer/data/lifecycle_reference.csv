@@ -1,0 +1,15 @@
+stage,activity,reference,also_involved,why
+1 Discover,Understand the business problem and who feels the pain,Shares,Consultant or business analyst,The FDE joins discovery so the problem is understood by the person who will build the solution.
+1 Discover,Collect evidence from data and systems,Owns,Customer IT,Only someone with technical access and skills can turn system data into evidence.
+2 Scope,Agree one measurable outcome and success criteria,Owns,Sponsor,The FDE proposes and owns the outcome definition; the sponsor approves it.
+2 Scope,Decide what is out of scope,Owns,Sponsor,Saying what you will not build protects the outcome.
+3 Design,Choose models and architecture,Owns,Customer architects,The FDE designs within the customer's standards and records decisions.
+3 Design,Pass security and data-protection review,Shares,CISO and DPO,The FDE prepares evidence; the customer's reviewers decide.
+4 Build,Integrate with the customer's systems,Owns,Customer IT,Integration in the real environment is core FDE work.
+4 Build,Build generic platform features,Supports,Product team,The FDE reports needs; the product team builds features for all customers.
+5 Validate,Prove quality on the customer's own data,Owns,Subject matter experts,The FDE builds the evaluation; experts label what good looks like.
+5 Validate,Sign off acceptance,Supports,Business owner,The business owner decides; the FDE provides the evidence.
+6 Deploy,Release to production safely with rollback,Owns,Customer operations,Getting it to run in production is what the FDE is measured on.
+7 Operate and adopt,Drive adoption and redesign the workflow with users,Shares,Change lead and team leads,Usage is part of the outcome; the business leads the change.
+7 Operate and adopt,Hand over to the customer team with runbooks,Owns,Customer operations,The FDE makes sure the customer can run it without them.
+7 Operate and adopt,Report value achieved to the steering committee,Owns,Customer success,The FDE owns the value story of what was delivered.
