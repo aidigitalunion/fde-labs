@@ -95,7 +95,7 @@ fde-labs/
 └── docs/                    the website, served by GitHub Pages
 ```
 
-## For instructors
+## 
 
 - `python run_all_checks.py` runs all sixteen self-checks offline. The GitHub Actions workflow does the same on Windows, macOS and Linux for every push.
 - Module 8 contains an `instructor/` answer key. Remove it from the participant copy, or ask participants not to open it before Step 5.
